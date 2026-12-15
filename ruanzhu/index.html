@@ -1,0 +1,1646 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>软著通 AI — 软著60页源码 + 30页带真图操作说明书 3分钟云端自助生成站</title>
+  <meta name="description" content="严格对齐中国版权保护中心(CPCC)审查标准：输入软件名称与3~5个功能模块词，免费试看第1页源码与2张专属真界面图，3分钟一键导出60页无空行源程序Word + 30页嵌12张高清界面图说明书Word压缩包，自带免费微调重刷额度。" />
+  <style>
+    :root {
+      --navy-900: #0f172a;
+      --navy-800: #1e293b;
+      --blue-800: #1e3a8a;
+      --blue-700: #1d4ed8;
+      --blue-600: #2563eb;
+      --blue-500: #3b82f6;
+      --blue-50: #eff6ff;
+      --blue-100: #dbeafe;
+      --gold-600: #d97706;
+      --gold-500: #f59e0b;
+      --gold-100: #fef3c7;
+      --gold-50: #fffbeb;
+      --emerald-600: #059669;
+      --emerald-50: #ecfdf5;
+      --slate-50: #f8fafc;
+      --slate-100: #f1f5f9;
+      --slate-200: #e2e8f0;
+      --slate-300: #cbd5e1;
+      --slate-500: #64748b;
+      --slate-600: #475569;
+      --slate-700: #334155;
+      --slate-900: #0f172a;
+      --radius-lg: 16px;
+      --radius-md: 11px;
+      --shadow-card: 0 10px 30px -8px rgba(15, 23, 42, 0.08), 0 4px 12px -4px rgba(30, 58, 138, 0.05);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif;
+      background: linear-gradient(180deg, #eff6ff 0%, #f8fafc 360px, #f1f5f9 100%);
+      color: var(--slate-900);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    /* Top Header Bar */
+    .topbar {
+      background: linear-gradient(90deg, #0f172a 0%, #1e3a8a 60%, #1d4ed8 100%);
+      color: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.18);
+    }
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 13px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #fbbf24, #d97706);
+      color: #0f172a;
+      font-weight: 900;
+      font-size: 1.15rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 10px rgba(245, 158, 11, 0.35);
+    }
+    .brand-title {
+      font-size: 1.12rem;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+    }
+    .brand-sub {
+      font-size: 0.76rem;
+      color: #bfdbfe;
+    }
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .quota-badge {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(191, 219, 254, 0.35);
+      color: #eff6ff;
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.81rem;
+      font-weight: 600;
+    }
+    .btn-top-gold {
+      background: linear-gradient(135deg, #fbbf24, #d97706);
+      color: #0f172a;
+      border: none;
+      padding: 7px 15px;
+      border-radius: 999px;
+      font-size: 0.83rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .btn-top-gold:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.4);
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    /* Hero Banner */
+    .hero {
+      text-align: center;
+      max-width: 920px;
+      margin: 0 auto 26px;
+    }
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--gold-50);
+      border: 1px solid #fcd34d;
+      color: #92400e;
+      padding: 5px 15px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .hero h1 {
+      font-size: 2.05rem;
+      font-weight: 900;
+      color: var(--navy-900);
+      line-height: 1.28;
+      margin-bottom: 10px;
+    }
+    .hero h1 .hl-blue { color: var(--blue-700); }
+    .hero h1 .hl-gold {
+      background: linear-gradient(90deg, #b45309, #d97706);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero p {
+      font-size: 0.98rem;
+      color: var(--slate-600);
+      max-width: 780px;
+      margin: 0 auto 16px;
+    }
+    .trust-strip {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .trust-chip {
+      background: #fff;
+      border: 1px solid var(--blue-100);
+      color: var(--blue-800);
+      padding: 5px 13px;
+      border-radius: 8px;
+      font-size: 0.81rem;
+      font-weight: 700;
+      box-shadow: 0 2px 6px rgba(30, 58, 138, 0.04);
+    }
+
+    /* Main Form Card */
+    .card {
+      background: #fff;
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      padding: 26px 28px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 24px;
+    }
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-bottom: 16px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--slate-100);
+    }
+    .card-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--blue-800);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .preset-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .preset-label {
+      font-size: 0.8rem;
+      color: var(--slate-500);
+      font-weight: 600;
+    }
+    .preset-btn {
+      background: var(--blue-50);
+      border: 1px solid #bfdbfe;
+      color: var(--blue-700);
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .preset-btn:hover {
+      background: var(--blue-600);
+      border-color: var(--blue-600);
+      color: #fff;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 2.2fr 0.9fr 1.2fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: 2.2fr 1.1fr;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    @media (max-width: 820px) {
+      .form-grid, .form-grid-2 { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 1.56rem; }
+    }
+    .field label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--slate-700);
+      margin-bottom: 6px;
+    }
+    .field label .req { color: #dc2626; }
+    .field input, .field select {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid var(--slate-300);
+      border-radius: 10px;
+      font-size: 0.94rem;
+      color: var(--slate-900);
+      background: #fff;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .field input:focus, .field select:focus {
+      border-color: var(--blue-600);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+    .field-hint {
+      font-size: 0.75rem;
+      color: var(--slate-500);
+      margin-top: 4px;
+    }
+
+    .cta-bar {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 14px;
+      align-items: stretch;
+    }
+    @media (max-width: 820px) {
+      .cta-bar { grid-template-columns: 1fr; }
+    }
+    .btn-preview {
+      background: var(--blue-50);
+      border: 2px solid var(--blue-600);
+      color: var(--blue-700);
+      padding: 14px 20px;
+      border-radius: 12px;
+      font-size: 0.98rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.15s;
+    }
+    .btn-preview:hover:not(:disabled) {
+      background: #dbeafe;
+      transform: translateY(-1px);
+    }
+    .btn-export {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 55%, #1d4ed8 100%);
+      border: none;
+      color: #fff;
+      padding: 14px 22px;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 8px 20px -4px rgba(37, 99, 235, 0.42);
+      transition: all 0.15s;
+    }
+    .btn-export:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 24px -4px rgba(37, 99, 235, 0.55);
+    }
+    button:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    /* Preview Results Area */
+    #previewSection { display: none; }
+    .preview-banner {
+      background: linear-gradient(90deg, #ecfdf5, #eff6ff);
+      border: 1px solid #6ee7b7;
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .shots-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-bottom: 22px;
+    }
+    @media (max-width: 860px) {
+      .shots-grid { grid-template-columns: 1fr; }
+    }
+    .shot-card {
+      border: 1px solid var(--slate-200);
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--slate-50);
+    }
+    .shot-card-head {
+      padding: 10px 14px;
+      background: var(--navy-900);
+      color: #f8fafc;
+      font-size: 0.84rem;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .shot-card img {
+      width: 100%;
+      height: auto;
+      display: block;
+      cursor: zoom-in;
+    }
+
+    .preview-split {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 18px;
+    }
+    @media (max-width: 920px) {
+      .preview-split { grid-template-columns: 1fr; }
+    }
+
+    /* Simulated Word Page 1 Source Code Box */
+    .word-page-box {
+      border: 1px solid var(--slate-300);
+      border-radius: 12px;
+      background: #fff;
+      overflow: hidden;
+    }
+    .word-header-sim {
+      background: #f8fafc;
+      border-bottom: 2px solid #94a3b8;
+      padding: 10px 16px;
+      display: flex;
+      justify-content: space-between;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 0.82rem;
+      color: var(--slate-700);
+      font-weight: 700;
+    }
+    .code-scroll {
+      max-height: 450px;
+      overflow-y: auto;
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 12px 0;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 0.78rem;
+      line-height: 1.52;
+    }
+    .code-line {
+      display: flex;
+      padding: 0 14px;
+    }
+    .code-line:hover { background: rgba(59, 130, 246, 0.14); }
+    .ln-num {
+      width: 34px;
+      color: #64748b;
+      user-select: none;
+      flex-shrink: 0;
+    }
+    .ln-txt {
+      white-space: pre;
+      overflow-x: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .outline-box {
+      border: 1px solid var(--slate-200);
+      border-radius: 12px;
+      padding: 16px 18px;
+      background: var(--slate-50);
+    }
+    .outline-box h4 {
+      font-size: 0.96rem;
+      color: var(--blue-800);
+      margin-bottom: 10px;
+    }
+    .outline-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 0.83rem;
+      color: var(--slate-700);
+    }
+    .outline-list li {
+      padding: 7px 10px;
+      background: #fff;
+      border-radius: 7px;
+      border-left: 3px solid var(--blue-600);
+    }
+
+    /* Comparison & Pricing Section */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 20px;
+      margin-top: 8px;
+    }
+    @media (max-width: 860px) {
+      .compare-grid { grid-template-columns: 1fr; }
+    }
+    .cmp-box {
+      border-radius: 14px;
+      padding: 22px 24px;
+      border: 1px solid var(--slate-200);
+      background: #fff;
+    }
+    .cmp-box.old {
+      background: #fafafa;
+      color: var(--slate-600);
+    }
+    .cmp-box.pro {
+      background: linear-gradient(180deg, #ffffff 0%, #eff6ff 100%);
+      border: 2px solid var(--blue-600);
+      position: relative;
+    }
+    .pro-ribbon {
+      position: absolute;
+      top: -12px;
+      right: 20px;
+      background: linear-gradient(90deg, #d97706, #f59e0b);
+      color: #fff;
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 3px 12px;
+      border-radius: 999px;
+    }
+    .cmp-list {
+      list-style: none;
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 0.9rem;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(3px);
+      z-index: 200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-panel {
+      background: #fff;
+      width: 100%;
+      max-width: 720px;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 25px 60px rgba(15, 23, 42, 0.35);
+      max-height: 94vh;
+      overflow-y: auto;
+    }
+    .modal-head {
+      background: linear-gradient(90deg, #0f172a, #1e3a8a);
+      color: #fff;
+      padding: 18px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .modal-close {
+      background: rgba(255,255,255,0.14);
+      border: none;
+      color: #fff;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+    .modal-body { padding: 22px 24px 26px; }
+    .tier-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    @media (max-width: 600px) {
+      .tier-tabs { grid-template-columns: 1fr; }
+    }
+    .tier-opt {
+      border: 2px solid var(--slate-200);
+      border-radius: 12px;
+      padding: 14px 16px;
+      cursor: pointer;
+      transition: all 0.15s;
+      position: relative;
+    }
+    .tier-opt.active {
+      border-color: var(--blue-600);
+      background: var(--blue-50);
+    }
+    .tier-opt-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--gold-100);
+      color: #92400e;
+      margin-bottom: 4px;
+    }
+    .tier-price {
+      font-size: 1.55rem;
+      font-weight: 900;
+      color: var(--blue-800);
+    }
+    .tier-price del {
+      font-size: 0.85rem;
+      color: var(--slate-500);
+      font-weight: 500;
+      margin-left: 6px;
+    }
+    .pay-box {
+      display: flex;
+      gap: 18px;
+      align-items: center;
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+    @media (max-width: 600px) {
+      .pay-box { flex-direction: column; text-align: center; }
+    }
+    .qr-wrap {
+      width: 158px;
+      height: 158px;
+      background: #fff;
+      border: 1px solid var(--slate-200);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      padding: 6px;
+    }
+    .btn-buy-jump {
+      display: inline-block;
+      margin-top: 10px;
+      background: linear-gradient(135deg, #d97706, #f59e0b);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.9rem;
+      padding: 9px 18px;
+      border-radius: 9px;
+    }
+    .redeem-box {
+      border-top: 1px dashed var(--slate-300);
+      padding-top: 18px;
+    }
+    .redeem-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+    .redeem-input {
+      flex: 1;
+      min-width: 220px;
+      padding: 12px 14px;
+      border: 2px solid var(--blue-500);
+      border-radius: 10px;
+      font-family: Consolas, monospace;
+      font-size: 0.96rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    /* Zoom Image Modal */
+    .img-zoom-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.86);
+      z-index: 300;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      cursor: zoom-out;
+    }
+    .img-zoom-modal.open { display: flex; }
+    .img-zoom-modal img {
+      max-width: 95vw;
+      max-height: 92vh;
+      border-radius: 10px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+    }
+
+    .spinner {
+      display: inline-block;
+      width: 16px;
+      height: 16px;
+      border: 2.5px solid rgba(255,255,255,0.35);
+      border-top-color: currentColor;
+      border-radius: 50%;
+      animation: spin 0.75s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .toast {
+      position: fixed;
+      bottom: 26px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--navy-900);
+      color: #fff;
+      padding: 11px 22px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s;
+      z-index: 400;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.35);
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+    footer {
+      text-align: center;
+      color: var(--slate-500);
+      font-size: 0.8rem;
+      margin-top: 38px;
+      padding-top: 20px;
+      border-top: 1px solid var(--slate-200);
+    }
+  </style>
+</head>
+<body>
+  <!-- Top Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark">软</div>
+        <div>
+          <div class="brand-title">软著通 AI · 计算机软件著作权全套材料云端自助生成站</div>
+          <div class="brand-sub">中国版权保护中心（CPCC）标准排版 · 60页0空行源程序 + 30页嵌12张真图说明书</div>
+        </div>
+      </div>
+      <div class="top-actions">
+        <span id="previewQuotaBadge" class="quota-badge">免费试看额度：今日剩 5 / 5 次</span>
+        <button class="btn-top-gold" onclick="openExportModal('199')">输入卡密 / 导出全套 Word</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-pill">零官费线上直报配套 · 先免费看专属源码与真界面图，满意再导出全套可编辑 Word</div>
+      <h1>
+        输入软件名称，3 分钟直出<br />
+        <span class="hl-blue">60页无空行源码</span> + <span class="hl-gold">30页带12张真图说明书</span>
+      </h1>
+      <p>
+        告别淘宝人工代写 ¥120 苦等 3 天与套模板补正！云端引擎按您的软件名与核心模块实时绘制 12 张高清软件界面图、编译 3,000 行非重复有效代码，单卡自带 1 次免费改名/微调重刷额度。
+      </p>
+      <div class="trust-strip">
+        <span class="trust-chip">✓ 整整 60 页 × 50 行 = 3,000 行有效代码</span>
+        <span class="trust-chip">✓ 全文严格 0 空行 · 页眉页码 1~60 自动对齐</span>
+        <span class="trust-chip">✓ 说明书真实内嵌 12 张高清专属软件截图</span>
+        <span class="trust-chip">✓ 自带 1 次免费微调重刷 · 0 人工扯皮</span>
+      </div>
+    </section>
+
+    <!-- Step 1: Generator Form -->
+    <section class="card">
+      <div class="card-header">
+        <div class="card-title">📝 第一步：填写申报软件信息（支持一键填入行业样例试看）</div>
+        <div class="preset-row">
+          <span class="preset-label">一键试填样例：</span>
+          <button type="button" class="preset-btn" onclick="fillPreset('wms')">智能库存管理系统</button>
+          <button type="button" class="preset-btn" onclick="fillPreset('edu')">校园考勤教务小程序</button>
+          <button type="button" class="preset-btn" onclick="fillPreset('fin')">企业预算报销平台</button>
+          <button type="button" class="preset-btn" onclick="fillPreset('iot')">产线设备巡检系统</button>
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <div class="field">
+          <label for="swNameInput">软件全称 <span class="req">*</span>（将精确印在每页 Word 页眉与 12 张软件界面图顶部）</label>
+          <input id="swNameInput" type="text" maxlength="42" value="星图智能库存管理系统" placeholder="例如：星图智能库存管理系统" />
+          <div class="field-hint">建议以“系统 / 平台 / 软件 / 小程序”结尾，须与版权中心网报填写的软件全称一致</div>
+        </div>
+        <div class="field">
+          <label for="swVerInput">版本号 <span class="req">*</span></label>
+          <input id="swVerInput" type="text" maxlength="16" value="V1.0" placeholder="例如：V1.0" />
+          <div class="field-hint">首次登记推荐填 V1.0</div>
+        </div>
+        <div class="field">
+          <label for="swStackSelect">开发编程语言 / 技术栈 <span class="req">*</span></label>
+          <select id="swStackSelect">
+            <option value="Python">Python (企业服务/数据系统)</option>
+            <option value="Web">Web (Vue3 + TypeScript 全栈)</option>
+            <option value="小程序">微信小程序 (云原生双端架构)</option>
+            <option value="Java">Java (SpringBoot 企业架构)</option>
+            <option value="C#">C# (.NET 桌面与工控工作站)</option>
+          </select>
+          <div class="field-hint">源码语法与界面壳层自动适配所选技术栈</div>
+        </div>
+      </div>
+
+      <div class="form-grid-2">
+        <div class="field">
+          <label for="swFeaturesInput">核心功能模块词（3~5 个模块，用逗号分隔） <span class="req">*</span></label>
+          <input id="swFeaturesInput" type="text" maxlength="120" value="入库扫码登记，库存预警监控，多仓调拨审批，批次溯源查询，出入库财务报表" placeholder="例如：入库扫码登记，库存预警监控，多仓调拨审批，批次溯源查询" />
+          <div class="field-hint">系统将按您填写的功能词定制源码模块、界面左侧导航菜单及说明书第 3~7 章实操步骤</div>
+        </div>
+        <div class="field">
+          <label for="swApplicantInput">著作权人名称（选填，用于说明书封面）</label>
+          <input id="swApplicantInput" type="text" maxlength="40" placeholder="可填公司或个人姓名，留空可下载Word后自行填" />
+          <div class="field-hint">导出的两份文件均为纯正可编辑 .docx 格式</div>
+        </div>
+      </div>
+
+      <div class="cta-bar">
+        <button id="btnRunPreview" type="button" class="btn-preview" onclick="runFreePreview()">
+          🔍 免费先看第1页源码与2张真界面图（无需登录）
+        </button>
+        <button id="btnOpenExport" type="button" class="btn-export" onclick="openExportModal('199')">
+          📦 3 分钟一键导出全套 60 页源码 + 30 页带图说明书（Word）
+        </button>
+      </div>
+    </section>
+
+    <!-- Step 2: Live Free Preview Output -->
+    <section id="previewSection" class="card">
+      <div class="preview-banner">
+        <div>
+          <div style="font-weight:800;color:#065f46;font-size:1rem;" id="pvHeadline">
+            ✅ 已为您实时生成专属实样预览（先看货后付款，所见即所得！）
+          </div>
+          <div style="font-size:0.83rem;color:#334155;" id="pvPurpose"></div>
+        </div>
+        <button type="button" class="btn-export" style="padding:10px 18px;font-size:0.9rem;" onclick="openExportModal('199')">
+          🚀 满意实样！立即导出全套 Word (.zip)
+        </button>
+      </div>
+
+      <h3 style="font-size:1.02rem;color:var(--blue-800);margin-bottom:12px;">
+        🖼️ 服务器实时绘制的专属高清软件界面截图实样（正式版说明书共内嵌 12 张不同功能页真图，点击图片可放大核验文字细节）：
+      </h3>
+      <div class="shots-grid" id="pvShotsGrid"></div>
+
+      <div class="preview-split">
+        <div>
+          <h3 style="font-size:0.98rem;color:var(--blue-800);margin-bottom:10px;">
+            📄 60页源程序文档 · 第 1 页（前 50 行 0 空行）定制实样：
+          </h3>
+          <div class="word-page-box">
+            <div class="word-header-sim">
+              <span id="pvHeaderLeft">星图智能库存管理系统 V1.0</span>
+              <span>页码：1 / 60（每页严格 50 行 · 0 空行）</span>
+            </div>
+            <div class="code-scroll" id="pvCodeBox"></div>
+          </div>
+        </div>
+
+        <div>
+          <h3 style="font-size:0.98rem;color:var(--blue-800);margin-bottom:10px;">
+            📑 压缩包交付清单与 CPCC 章节结构核对：
+          </h3>
+          <div class="outline-box">
+            <h4 id="pvFilesTitle">全套 .zip 内含 2 份可编辑 Word + 1 份网报清单</h4>
+            <ul class="outline-list" id="pvOutlineList"></ul>
+            <div style="margin-top:16px;padding:12px;background:#fffbeb;border:1px solid #fde68a;border-radius:9px;font-size:0.82rem;color:#92400e;">
+              <strong>💡 零售后顾虑保障：</strong>每张单套卡（¥19.9）均包含 <strong>2 次完整导出额度</strong>（1 次正式下载 + 1 次免费改名/改模块重刷额度），写错字随时自己重刷，彻底无需求人！
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 3: Price Anchor Comparison -->
+    <section class="card">
+      <div class="card-header" style="margin-bottom:12px;">
+        <div class="card-title">⚖️ 为什么高企申报、评职称、高校毕设用户都在用云端自助直出？</div>
+      </div>
+      <div class="compare-grid">
+        <div class="cmp-box old">
+          <div style="font-size:1.08rem;font-weight:800;color:var(--slate-700);">传统淘宝 / 中介人工代写材料</div>
+          <div style="font-size:1.6rem;font-weight:900;color:#64748b;margin-top:4px;">¥80 ~ ¥150 <span style="font-size:0.85rem;font-weight:500;">/ 单套材料</span></div>
+          <ul class="cmp-list">
+            <li>❌ 拍下后排队苦等 2 ~ 3 天才能拿稿，急用赶不上截止日</li>
+            <li>❌ 说明书多为纯文字凑页数或盗用网图，软件名对不上极易被退回补正</li>
+            <li>❌ 源程序经常夹杂空行或前后不是同一套代码，人工删空行删到崩溃</li>
+            <li>❌ 临时想改一下软件名称或版本号，客服还要额外加收 ¥30~¥50 修改费</li>
+          </ul>
+        </div>
+
+        <div class="cmp-box pro">
+          <span class="pro-ribbon">早鸟特惠 · 立省 85% 费用</span>
+          <div style="font-size:1.08rem;font-weight:800;color:var(--blue-800);">软著通 AI 云端合规引擎自助直出</div>
+          <div style="font-size:1.65rem;font-weight:900;color:var(--blue-700);margin-top:4px;">
+            ¥19.9 <span style="font-size:0.88rem;font-weight:700;color:var(--gold-600);">/ 单套（3套组合卡仅 ¥49.9 ≈ ¥16.6/套）</span>
+          </div>
+          <ul class="cmp-list" style="color:var(--slate-900);">
+            <li>✅ <strong>3 分钟立等可取</strong>：付款自动弹出卡密，粘贴即刻下载全套 `.zip` 压缩包</li>
+            <li>✅ <strong>60 页源码死卡标准</strong>：整整 60 页 × 50 行 = 3,000 行定制非重复代码，严格 0 空行</li>
+            <li>✅ <strong>30 页说明书真图实嵌</strong>：实时绘制并内嵌 12 张印有您软件全称与版本号的高清界面图</li>
+            <li>✅ <strong>自带 1 次免费微调重刷</strong>：单套卡含 2 次导出（3 套卡含 6 次），改名改功能自己随时重刷</li>
+          </ul>
+          <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;">
+            <button type="button" class="btn-export" style="padding:10px 18px;font-size:0.9rem;" onclick="openExportModal('199')">
+              获取 ¥19.9 单套早鸟卡（含2次导出）
+            </button>
+            <button type="button" class="btn-preview" style="padding:10px 16px;font-size:0.88rem;" onclick="openExportModal('499')">
+              获取 ¥49.9 三套组合卡（含6次导出）
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      软著通 AI 云端申报辅助工作台 · 严格遵循中国版权保护中心《计算机软件著作权登记指南》文档排版规范 · 客服邮箱：<span id="footerEmail">a29198147@gmail.com</span>
+    </footer>
+  </main>
+
+  <!-- Unlock & Instant Download Modal -->
+  <div id="exportModal" class="modal-backdrop" onclick="if(event.target===this)closeExportModal()">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <div>
+          <div style="font-size:1.08rem;font-weight:800;">📦 一键导出全套软著合规 Word 申报压缩包 (.zip)</div>
+          <div style="font-size:0.78rem;color:#bfdbfe;" id="modalSwSummary">即将生成：星图智能库存管理系统 V1.0</div>
+        </div>
+        <button class="modal-close" onclick="closeExportModal()">×</button>
+      </div>
+
+      <div class="modal-body">
+        <!-- Tier Selector -->
+        <div class="tier-tabs">
+          <div id="tierCard199" class="tier-opt active" onclick="selectTier('199')">
+            <span class="tier-opt-badge">🔥 个人/毕设/单项目首选</span>
+            <div style="font-weight:800;font-size:0.96rem;color:var(--slate-900);">单套全套材料自助生成卡</div>
+            <div class="tier-price">¥19.9 <del>人工代写 ¥120</del></div>
+            <div style="font-size:0.78rem;color:var(--slate-600);margin-top:4px;">
+              含 <strong>2 次</strong>全套生成（1 次正式导出 + <strong>1 次免费改名/微调重刷</strong>）
+            </div>
+          </div>
+
+          <div id="tierCard499" class="tier-opt" onclick="selectTier('499')">
+            <span class="tier-opt-badge">👑 高企申报/工作室囤货立省</span>
+            <div style="font-weight:800;font-size:0.96rem;color:var(--slate-900);">3 套全套材料组合优惠卡</div>
+            <div class="tier-price">¥49.9 <del>折仅 ¥16.6/套</del></div>
+            <div style="font-size:0.78rem;color:var(--slate-600);margin-top:4px;">
+              含 <strong>6 次</strong>全套生成额度（365 天有效，可生成 3~6 个不同软著项目）
+            </div>
+          </div>
+        </div>
+
+        <!-- QR & Direct Buy Link -->
+        <div class="pay-box">
+          <div class="qr-wrap" id="qrSvgBox"></div>
+          <div>
+            <div style="font-weight:800;color:var(--blue-800);font-size:0.98rem;" id="payTierTitle">
+              ¥19.9 软著全套材料自助生成卡（单套·含1次免费微调重刷）
+            </div>
+            <div style="font-size:0.83rem;color:var(--slate-600);margin-top:4px;" id="payTierDesc">
+              手机微信 / 支付宝扫码（或点击下方按钮），付款成功后页面<strong>当场自动显示 RZ199-... 专属卡密</strong>，无需等待人工客服！
+            </div>
+            <a id="btnDirectBuy" href="#" target="_blank" rel="noopener noreferrer" class="btn-buy-jump">
+              💳 微信 / 支付宝在线购买自动取码 ↗
+            </a>
+          </div>
+        </div>
+
+        <!-- Card Input & Instant ZIP Download -->
+        <div class="redeem-box">
+          <div style="font-weight:800;font-size:0.92rem;color:var(--slate-900);">
+            🔑 已有卡密？（面包多自动发码或闲鱼购买的卡密直接粘贴到下方即刻下载 .zip）：
+          </div>
+          <div class="redeem-row">
+            <input id="cardCodeInput" type="text" class="redeem-input" placeholder="粘贴卡密，如 RZ199-XXXX-XXXX-XXXX" />
+            <button id="btnCheckCard" type="button" class="btn-preview" style="padding:10px 15px;font-size:0.86rem;" onclick="checkCardRemaining()">
+              查询余量
+            </button>
+            <button id="btnDownloadZip" type="button" class="btn-export" style="padding:11px 20px;font-size:0.94rem;" onclick="runFullGenerateAndDownload()">
+              ⚡ 验证卡密并立即下载全套 Word (.zip)
+            </button>
+          </div>
+          <div id="downloadStatusMsg" style="display:none;margin-top:11px;padding:10px 14px;border-radius:9px;font-size:0.85rem;font-weight:600;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fullscreen Image Zoom Modal -->
+  <div id="imgZoomModal" class="img-zoom-modal" onclick="this.classList.remove('open')">
+    <img id="imgZoomTarget" src="" alt="软件界面高清大图预览" />
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    // =========================================================================
+    // 1. 行业热门样例库 & 全局配置状态
+    // =========================================================================
+    const PRESETS = {
+      wms: {
+        name: "星图智能库存管理系统",
+        ver: "V1.0",
+        stack: "Python",
+        features: "入库扫码登记，库存预警监控，多仓调拨审批，批次溯源查询，出入库财务报表"
+      },
+      edu: {
+        name: "智教云校园考勤与教务管理小程序",
+        ver: "V1.0",
+        stack: "小程序",
+        features: "师生扫码签到，请假销假审批，课程排班管理，异常考勤预警，学情出勤统计"
+      },
+      fin: {
+        name: "慧算企业预算与费用报销管控平台",
+        ver: "V2.0",
+        stack: "Java",
+        features: "预算编制申报，票据合规核验，多级报销审批，成本中心台账，财务核算报表"
+      },
+      iot: {
+        name: "远航产线设备巡检与维保监控系统",
+        ver: "V1.0",
+        stack: "C#",
+        features: "巡检任务派发，实时阈值监控，故障工单流转，备件领用台账，效能统计分析"
+      }
+    };
+
+    const RZ_CONFIG = {
+      ruanzhu_199: "",
+      ruanzhu_499: "",
+      support_email: "a29198147@gmail.com"
+    };
+
+    let DEVICE_FP = "rz_init";
+    let SELECTED_TIER = "199";
+
+    // =========================================================================
+    // 2. 设备指纹与纯原生 ISO-18004 矢量二维码引擎 (0 外部 CDN 依赖)
+    // =========================================================================
+    async function initDeviceFp() {
+      const KEY = "ruanzhu_device_fp_v1";
+      try {
+        const saved = localStorage.getItem(KEY);
+        if (saved && saved.length >= 10) {
+          DEVICE_FP = saved;
+          return;
+        }
+      } catch (_) {}
+      const raw = [navigator.userAgent, navigator.language, screen.width + "x" + screen.height, Intl.DateTimeFormat().resolvedOptions().timeZone || ""].join("|");
+      let hex = "";
+      try {
+        const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(raw));
+        hex = Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("").slice(0, 24);
+      } catch (_) {
+        hex = Math.random().toString(36).slice(2, 14) + Date.now().toString(36);
+      }
+      DEVICE_FP = "rz_" + hex;
+      try { localStorage.setItem(KEY, DEVICE_FP); } catch (_) {}
+    }
+
+    function generateQrSvg(text, sizePx = 146) {
+      if (!text) return "";
+      const bytes = Array.from(new TextEncoder().encode(text));
+      const VTAB = [
+        [1, 19, 7, 1, []],
+        [2, 34, 10, 1, [6, 18]],
+        [3, 55, 15, 1, [6, 22]],
+        [4, 80, 20, 1, [6, 26]],
+        [5, 108, 26, 1, [6, 30]],
+        [6, 136, 18, 2, [6, 34]],
+        [7, 156, 20, 2, [6, 22, 38]],
+        [8, 192, 24, 2, [6, 24, 42]]
+      ];
+      const cfg = VTAB.find(v => bytes.length + 2 <= v[1]);
+      if (!cfg) return '<div style="font-size:12px;color:#475569;padding:10px;">请点击右侧橙色按钮直达收银台</div>';
+      const [ver, dataCap, ecLen, numBlocks, align] = cfg;
+      const dim = ver * 4 + 17;
+
+      const bits = [];
+      const pushBits = (val, len) => { for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1); };
+      pushBits(0b0100, 4);
+      pushBits(bytes.length, 8);
+      for (const b of bytes) pushBits(b, 8);
+      const maxBits = dataCap * 8;
+      for (let i = 0; i < 4 && bits.length < maxBits; i++) bits.push(0);
+      while (bits.length % 8 !== 0) bits.push(0);
+      const dataWords = [];
+      for (let i = 0; i < bits.length; i += 8) {
+        let w = 0;
+        for (let j = 0; j < 8; j++) w = (w << 1) | bits[i + j];
+        dataWords.push(w);
+      }
+      let padIdx = 0;
+      while (dataWords.length < dataCap) dataWords.push((padIdx++ % 2 === 0) ? 0xEC : 0x11);
+
+      const EXP = new Uint8Array(512), LOG = new Uint8Array(256);
+      let x = 1;
+      for (let i = 0; i < 255; i++) { EXP[i] = x; LOG[x] = i; x = (x << 1) ^ ((x & 128) ? 0x11d : 0); }
+      for (let i = 255; i < 512; i++) EXP[i] = EXP[i - 255];
+      const gfMul = (a, b) => (a && b) ? EXP[LOG[a] + LOG[b]] : 0;
+
+      let gen = [1];
+      for (let i = 0; i < ecLen; i++) {
+        const next = new Array(gen.length + 1).fill(0);
+        for (let j = 0; j < gen.length; j++) {
+          next[j] ^= gen[j];
+          next[j + 1] ^= gfMul(gen[j], EXP[i]);
+        }
+        gen = next;
+      }
+      const rsEncode = (msg) => {
+        const rem = new Array(ecLen).fill(0);
+        for (const b of msg) {
+          const factor = b ^ rem.shift();
+          rem.push(0);
+          for (let j = 0; j < ecLen; j++) rem[j] ^= gfMul(gen[j + 1], factor);
+        }
+        return rem;
+      };
+
+      const blockSize = dataCap / numBlocks;
+      const dBlocks = [], eBlocks = [];
+      for (let b = 0; b < numBlocks; b++) {
+        const slice = dataWords.slice(b * blockSize, (b + 1) * blockSize);
+        dBlocks.push(slice);
+        eBlocks.push(rsEncode(slice));
+      }
+      const codewords = [];
+      for (let i = 0; i < blockSize; i++) for (let b = 0; b < numBlocks; b++) codewords.push(dBlocks[b][i]);
+      for (let i = 0; i < ecLen; i++) for (let b = 0; b < numBlocks; b++) codewords.push(eBlocks[b][i]);
+
+      const grid = Array.from({ length: dim }, () => new Int8Array(dim));
+      const isFunc = Array.from({ length: dim }, () => new Uint8Array(dim));
+      const setMod = (r, c, val) => { if (r >= 0 && r < dim && c >= 0 && c < dim) { grid[r][c] = val ? 1 : 0; isFunc[r][c] = 1; } };
+
+      const drawFinder = (r0, c0) => {
+        for (let dr = -1; dr <= 7; dr++) {
+          for (let dc = -1; dc <= 7; dc++) {
+            const on = (dr >= 0 && dr <= 6 && (dc === 0 || dc === 6)) ||
+                       (dc >= 0 && dc <= 6 && (dr === 0 || dr === 6)) ||
+                       (dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4);
+            setMod(r0 + dr, c0 + dc, on);
+          }
+        }
+      };
+      drawFinder(0, 0);
+      drawFinder(0, dim - 7);
+      drawFinder(dim - 7, 0);
+
+      for (let i = 8; i < dim - 8; i++) {
+        setMod(6, i, i % 2 === 0);
+        setMod(i, 6, i % 2 === 0);
+      }
+      for (const ar of align) {
+        for (const ac of align) {
+          if ((ar === 6 && ac === 6) || (ar === 6 && ac === dim - 7) || (ar === dim - 7 && ac === 6)) continue;
+          for (let dr = -2; dr <= 2; dr++)
+            for (let dc = -2; dc <= 2; dc++)
+              setMod(ar + dr, ac + dc, Math.max(Math.abs(dr), Math.abs(dc)) !== 1);
+        }
+      }
+      for (let i = 0; i <= 8; i++) {
+        if (!isFunc[8][i]) isFunc[8][i] = 1;
+        if (!isFunc[i][8]) isFunc[i][8] = 1;
+        if (i < 8) { isFunc[8][dim - 1 - i] = 1; isFunc[dim - 1 - i][8] = 1; }
+      }
+      setMod(dim - 8, 8, 1);
+
+      if (ver >= 7) {
+        let rem = ver;
+        for (let i = 0; i < 12; i++) rem = (rem << 1) ^ ((rem >> 11) * 0x1F25);
+        const vBits = (ver << 12) | rem;
+        for (let i = 0; i < 18; i++) {
+          const bit = (vBits >> i) & 1;
+          const a = Math.floor(i / 3), b = (i % 3) + dim - 11;
+          setMod(a, b, bit); setMod(b, a, bit);
+        }
+      }
+
+      let bitIdx = 0, totalCwBits = codewords.length * 8, upward = true;
+      for (let right = dim - 1; right >= 1; right -= 2) {
+        if (right === 6) right = 5;
+        for (let vert = 0; vert < dim; vert++) {
+          const r = upward ? (dim - 1 - vert) : vert;
+          for (let j = 0; j < 2; j++) {
+            const c = right - j;
+            if (!isFunc[r][c]) {
+              let bit = 0;
+              if (bitIdx < totalCwBits) {
+                bit = (codewords[bitIdx >> 3] >> (7 - (bitIdx & 7))) & 1;
+                bitIdx++;
+              }
+              if ((r + c) % 2 === 0) bit ^= 1;
+              grid[r][c] = bit;
+            }
+          }
+        }
+        upward = !upward;
+      }
+
+      const fmt = 0x77C4;
+      for (let i = 0; i <= 5; i++) grid[8][i] = (fmt >> (14 - i)) & 1;
+      grid[8][7] = (fmt >> 8) & 1;
+      grid[8][8] = (fmt >> 7) & 1;
+      grid[7][8] = (fmt >> 6) & 1;
+      for (let i = 9; i < 15; i++) grid[14 - i][8] = (fmt >> (14 - i)) & 1;
+      for (let i = 0; i < 8; i++) grid[8][dim - 1 - i] = (fmt >> i) & 1;
+      for (let i = 0; i < 7; i++) grid[dim - 7 + i][8] = (fmt >> (14 - i)) & 1;
+
+      let path = "";
+      for (let r = 0; r < dim; r++) {
+        for (let c = 0; c < dim; c++) {
+          if (grid[r][c]) path += `M${c + 2},${r + 2}h1v1h-1z`;
+        }
+      }
+      const vb = dim + 4;
+      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${vb} ${vb}" width="${sizePx}" height="${sizePx}" shape-rendering="crispEdges"><rect width="${vb}" height="${vb}" fill="#fff"/><path d="${path}" fill="#0f172a"/></svg>`;
+    }
+
+    // =========================================================================
+    // 3. 动态云网关解析 (GitHub Pages <-> Cloudflare Tunnel 加密连接, 0 真 IP)
+    // =========================================================================
+    const GW_CACHE_KEY = "exilelens_dynamic_gw_v1";
+    const GW_SOURCES = [
+      "../gateway.json",
+      "https://raw.githubusercontent.com/Aa8601213213/exilelens/main/gateway.json",
+      "https://gist.githubusercontent.com/Aa8601213213/3399e59f3e4fb073d78fd8d0d5513951/raw/poe2_cloud_gateway.json"
+    ];
+    let API_BASE = "";
+    let gwPromise = null;
+
+    function isStaticHost() {
+      const h = (location.hostname || "").toLowerCase();
+      return h.endsWith(".github.io") || h.endsWith(".pages.dev") || location.protocol === "file:";
+    }
+
+    function sanitizeGw(u) {
+      const s = String(u || "").trim().replace(/\/+$/, "");
+      return /^https:\/\/[a-z0-9.-]+\.[a-z]{2,}(?::\d+)?$/i.test(s) ? s : "";
+    }
+
+    function applyRuanzhuLinks(obj) {
+      if (!obj || typeof obj !== "object") return;
+      const rz = obj.ruanzhu || {};
+      const u199 = obj.ruanzhu_199 || rz.single_199 || rz.ruanzhu_199 || "";
+      const u499 = obj.ruanzhu_499 || rz.pack3_499 || rz.ruanzhu_499 || "";
+      if (u199) RZ_CONFIG.ruanzhu_199 = u199;
+      if (u499) RZ_CONFIG.ruanzhu_499 = u499;
+      if (obj.support_email) {
+        RZ_CONFIG.support_email = obj.support_email;
+        document.getElementById("footerEmail").textContent = obj.support_email;
+      }
+    }
+
+    async function fetchGwCandidate(url) {
+      const ts = Math.floor(Date.now() / 60000);
+      const sep = url.includes("?") ? "&" : "?";
+      const r = await fetch(`${url}${sep}t=${ts}`, { cache: "no-store" });
+      if (!r.ok) throw new Error("gw_" + r.status);
+      const j = await r.json();
+      const gw = sanitizeGw(j && j.gateway_url);
+      if (!gw) throw new Error("empty_gw");
+      return { gw, ts: Date.parse(j.updated_at || "") || 0, cfg: j };
+    }
+
+    async function resolveGateway(forceGistApi = false) {
+      if (!isStaticHost()) {
+        API_BASE = "";
+        return "";
+      }
+      if (!forceGistApi) {
+        try {
+          const c = sanitizeGw(localStorage.getItem(GW_CACHE_KEY));
+          if (c && !API_BASE) API_BASE = c;
+        } catch (_) {}
+        const settled = await Promise.allSettled(GW_SOURCES.map(fetchGwCandidate));
+        const oks = settled.filter(x => x.status === "fulfilled").map(x => x.value);
+        if (oks.length > 0) {
+          oks.sort((a, b) => b.ts - a.ts);
+          API_BASE = oks[0].gw;
+          applyRuanzhuLinks(oks[0].cfg);
+          try { localStorage.setItem(GW_CACHE_KEY, API_BASE); } catch (_) {}
+          return API_BASE;
+        }
+      }
+      try {
+        const r = await fetch("https://api.github.com/gists/3399e59f3e4fb073d78fd8d0d5513951?t=" + Date.now(), { cache: "no-store" });
+        if (r.ok) {
+          const g = await r.json();
+          const raw = g && g.files && g.files["poe2_cloud_gateway.json"] && g.files["poe2_cloud_gateway.json"].content;
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            applyRuanzhuLinks(parsed);
+            const gw = sanitizeGw(parsed.gateway_url);
+            if (gw) {
+              API_BASE = gw;
+              try { localStorage.setItem(GW_CACHE_KEY, API_BASE); } catch (_) {}
+              return API_BASE;
+            }
+          }
+        }
+      } catch (_) {}
+      return API_BASE;
+    }
+
+    function ensureGateway() {
+      if (!gwPromise) gwPromise = resolveGateway(false);
+      return gwPromise;
+    }
+
+    async function apiFetch(path, opts = {}) {
+      await ensureGateway();
+      const url = (isStaticHost() && API_BASE) ? `${API_BASE}${path}` : path;
+      try {
+        return await fetch(url, opts);
+      } catch (err) {
+        if (isStaticHost()) {
+          const oldGw = API_BASE;
+          const newGw = await resolveGateway(true);
+          if (newGw && newGw !== oldGw) {
+            return await fetch(`${newGw}${path}`, opts);
+          }
+        }
+        throw err;
+      }
+    }
+
+    // =========================================================================
+    // 4. 初始化配额与发卡链接配置
+    // =========================================================================
+    async function loadCloudConfigAndQuota() {
+      try {
+        const [rCfg, rPub, rQuota] = await Promise.allSettled([
+          apiFetch("/api/v1/ruanzhu/config", { cache: "no-store" }),
+          apiFetch("/api/v1/public-config", { cache: "no-store" }),
+          apiFetch(`/api/v1/ruanzhu/quota?device_fp=${encodeURIComponent(DEVICE_FP)}`, {
+            headers: { "X-Device-FP": DEVICE_FP }
+          })
+        ]);
+        if (rPub.status === "fulfilled" && rPub.value.ok) {
+          applyRuanzhuLinks(await rPub.value.json());
+        }
+        if (rCfg.status === "fulfilled" && rCfg.value.ok) {
+          applyRuanzhuLinks(await rCfg.value.json());
+        }
+        if (rQuota.status === "fulfilled" && rQuota.value.ok) {
+          const qData = await rQuota.value.json();
+          if (qData && qData.preview_quota) updatePreviewBadge(qData.preview_quota);
+        }
+      } catch (_) {}
+      renderPayTierUI();
+    }
+
+    function updatePreviewBadge(pq) {
+      if (!pq) return;
+      const el = document.getElementById("previewQuotaBadge");
+      el.textContent = `免费试看额度：今日剩 ${pq.remaining} / ${pq.daily_limit || 5} 次`;
+    }
+
+    // =========================================================================
+    // 5. 表单读取、一键填样与免费试看实样
+    // =========================================================================
+    function getFormPayload() {
+      const software_name = document.getElementById("swNameInput").value.trim();
+      const version = document.getElementById("swVerInput").value.trim() || "V1.0";
+      const tech_stack = document.getElementById("swStackSelect").value;
+      const features = document.getElementById("swFeaturesInput").value.trim();
+      const applicant = document.getElementById("swApplicantInput").value.trim();
+      return { software_name, version, tech_stack, features, applicant, device_fp: DEVICE_FP };
+    }
+
+    function fillPreset(key) {
+      const p = PRESETS[key];
+      if (!p) return;
+      document.getElementById("swNameInput").value = p.name;
+      document.getElementById("swVerInput").value = p.ver;
+      document.getElementById("swStackSelect").value = p.stack;
+      document.getElementById("swFeaturesInput").value = p.features;
+      showToast(`已填入「${p.name}」样例，正在为您生成专属源码与真界面图...`);
+      runFreePreview();
+    }
+
+    async function runFreePreview() {
+      const payload = getFormPayload();
+      if (payload.software_name.length < 2) {
+        showToast("请先输入软件全称（至少 2 个字）");
+        document.getElementById("swNameInput").focus();
+        return;
+      }
+
+      const btn = document.getElementById("btnRunPreview");
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner"></span> 正在实时绘制软件界面图与定制第1页源码...';
+
+      try {
+        const res = await apiFetch("/api/v1/ruanzhu/preview", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "X-Device-FP": DEVICE_FP },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.ok) {
+          if (data.preview_quota) updatePreviewBadge(data.preview_quota);
+          if (res.status === 429) {
+            showToast(data.message || "今日 5 次免费试看已用完，可直接导出全套 Word！");
+            openExportModal("199");
+            return;
+          }
+          throw new Error(data.message || "预览服务瞬时繁忙，请重试");
+        }
+
+        if (data.preview_quota) updatePreviewBadge(data.preview_quota);
+        renderPreviewResult(data);
+        document.getElementById("previewSection").scrollIntoView({ behavior: "smooth", block: "start" });
+      } catch (err) {
+        showToast("⚠️ " + (err.message || "网络连接异常，请稍后重试"));
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = "🔍 免费先看第1页源码与2张真界面图（无需登录）";
+      }
+    }
+
+    function renderPreviewResult(d) {
+      const sec = document.getElementById("previewSection");
+      sec.style.display = "block";
+      document.getElementById("pvHeadline").textContent =
+        `✅ 《${d.software_name} ${d.version}》(${d.tech_stack}) 专属实样已生成！`;
+      document.getElementById("pvPurpose").textContent = d.purpose_summary || "";
+      document.getElementById("pvHeaderLeft").textContent = d.page1_header_left || `${d.software_name} ${d.version}`;
+
+      // Render 2 HD UI Screenshots
+      const shotsGrid = document.getElementById("pvShotsGrid");
+      shotsGrid.innerHTML = (d.preview_screenshots || []).map(s => `
+        <div class="shot-card">
+          <div class="shot-card-head">
+            <span>${escapeHtml(s.title)}</span>
+            <span style="font-size:0.74rem;color:#93c5fd;">点击放大核验</span>
+          </div>
+          <img src="${escapeAttr(s.image_base64)}" alt="${escapeAttr(s.title)}" onclick="zoomImage(this.src)" />
+        </div>
+      `).join("");
+
+      // Render Page 1 exact 50 lines
+      const lines = d.page1_code_lines || [];
+      const codeBox = document.getElementById("pvCodeBox");
+      codeBox.innerHTML = lines.map((ln, idx) => `
+        <div class="code-line">
+          <span class="ln-num">${String(idx + 1).padStart(2, "0")}</span>
+          <span class="ln-txt">${escapeHtml(ln)}</span>
+        </div>
+      `).join("");
+
+      // Render CPCC Outline
+      const ol = d.cpcc_outline || {};
+      document.getElementById("pvFilesTitle").textContent =
+        `打包交付：${ol.source_doc_name || "60页源码.docx"} + ${ol.manual_doc_name || "30页说明书.docx"}`;
+      const items = [...(ol.source_specs || []), ...(ol.manual_chapters || [])];
+      document.getElementById("pvOutlineList").innerHTML = items.map(it => `<li>${escapeHtml(it)}</li>`).join("");
+    }
+
+    function zoomImage(src) {
+      document.getElementById("imgZoomTarget").src = src;
+      document.getElementById("imgZoomModal").classList.add("open");
+    }
+
+    // =========================================================================
+    // 6. 购买弹窗、卡密余量查询与一键流式下载全套 .zip
+    // =========================================================================
+    function openExportModal(tier = "199") {
+      const p = getFormPayload();
+      if (p.software_name.length < 2) {
+        showToast("请先在上方填写您的软件全称，再导出全套材料！");
+        document.getElementById("swNameInput").focus();
+        return;
+      }
+      document.getElementById("modalSwSummary").textContent =
+        `即将为您定制打包：《${p.software_name} ${p.version}》（${p.tech_stack} · 60页源码Word + 30页12真图说明书Word）`;
+      document.getElementById("exportModal").classList.add("open");
+      selectTier(tier);
+      loadCloudConfigAndQuota();
+    }
+
+    function closeExportModal() {
+      document.getElementById("exportModal").classList.remove("open");
+    }
+
+    function selectTier(tier) {
+      SELECTED_TIER = tier;
+      document.getElementById("tierCard199").classList.toggle("active", tier === "199");
+      document.getElementById("tierCard499").classList.toggle("active", tier === "499");
+      renderPayTierUI();
+    }
+
+    function renderPayTierUI() {
+      const is199 = SELECTED_TIER === "199";
+      const titleEl = document.getElementById("payTierTitle");
+      const descEl = document.getElementById("payTierDesc");
+      const qrBox = document.getElementById("qrSvgBox");
+      const btnBuy = document.getElementById("btnDirectBuy");
+
+      if (is199) {
+        titleEl.textContent = "¥19.9 软著全套材料自助生成卡（单套 · 含 1 次免费微调重刷）";
+        descEl.innerHTML = "微信 / 支付宝付款后页面<strong>当场自动显示 RZ199-... 专属卡密</strong>（共 2 次完整导出额度，改名改模块随时免费重刷）！";
+      } else {
+        titleEl.textContent = "¥49.9 软著 3 套组合优惠卡（含 6 次全套生成额度 · 折 ¥16.6/套）";
+        descEl.innerHTML = "微信 / 支付宝付款后页面<strong>当场自动显示 RZ499-... 专属卡密</strong>（共 6 次完整导出额度，适合高企多软著与团队申报）！";
+      }
+
+      const buyUrl = is199 ? RZ_CONFIG.ruanzhu_199 : RZ_CONFIG.ruanzhu_499;
+      if (buyUrl && /^https?:\/\//i.test(buyUrl)) {
+        qrBox.innerHTML = generateQrSvg(buyUrl, 144);
+        btnBuy.href = buyUrl;
+        btnBuy.onclick = null;
+      } else {
+        qrBox.innerHTML = generateQrSvg(location.href.split("#")[0], 144);
+        btnBuy.href = `mailto:${RZ_CONFIG.support_email}?subject=${encodeURIComponent("获取软著自助生成卡密")}`;
+        btnBuy.onclick = (e) => {
+          e.preventDefault();
+          loadCloudConfigAndQuota();
+          showToast("正在同步自动发卡链接，若已有卡密请直接在下方输入框粘贴下载！");
+        };
+      }
+    }
+
+    function setStatusBanner(type, msg) {
+      const el = document.getElementById("downloadStatusMsg");
+      el.style.display = "block";
+      if (type === "ok") {
+        el.style.background = "#ecfdf5";
+        el.style.border = "1px solid #6ee7b7";
+        el.style.color = "#065f46";
+      } else if (type === "loading") {
+        el.style.background = "#eff6ff";
+        el.style.border = "1px solid #93c5fd";
+        el.style.color = "#1e3a8a";
+      } else {
+        el.style.background = "#fef2f2";
+        el.style.border = "1px solid #fca5a5";
+        el.style.color = "#991b1b";
+      }
+      el.textContent = msg;
+    }
+
+    async function checkCardRemaining() {
+      const code = document.getElementById("cardCodeInput").value.trim().toUpperCase();
+      if (!code) {
+        showToast("请先输入或粘贴软著卡密");
+        document.getElementById("cardCodeInput").focus();
+        return;
+      }
+      setStatusBanner("loading", "正在核验卡密剩余生成次数...");
+      try {
+        const res = await apiFetch("/api/v1/ruanzhu/check-card", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ card_code: code })
+        });
+        const d = await res.json().catch(() => ({}));
+        if (!res.ok || !d.ok) {
+          setStatusBanner("err", "❌ " + (d.message || "卡密无效或额度已用完"));
+          return;
+        }
+        setStatusBanner("ok", `✅ 卡密有效！【${d.plan_name}】当前剩余可用导出次数：${d.remaining} / ${d.total_quota} 次`);
+      } catch (_) {
+        setStatusBanner("err", "❌ 网络连接异常，请重试");
+      }
+    }
+
+    async function runFullGenerateAndDownload() {
+      const code = document.getElementById("cardCodeInput").value.trim().toUpperCase();
+      if (!code) {
+        showToast("请先在输入框粘贴您的软著卡密（如 RZ199-...）");
+        document.getElementById("cardCodeInput").focus();
+        return;
+      }
+      const payload = getFormPayload();
+      if (payload.software_name.length < 2) {
+        showToast("请先填写软件全称");
+        return;
+      }
+      payload.card_code = code;
+
+      const btn = document.getElementById("btnDownloadZip");
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner"></span> 正在生成60页源码+12张真图30页说明书...';
+      setStatusBanner("loading", "⏳ 正在云端实时编译 3,000 行无空行源码、绘制 12 张专属软件界面截图并打包两份 Word 文档，约需 3~6 秒，请勿关闭窗口...");
+
+      try {
+        const res = await apiFetch("/api/v1/ruanzhu/generate", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "X-Device-FP": DEVICE_FP },
+          body: JSON.stringify(payload)
+        });
+
+        const ct = (res.headers.get("Content-Type") || "").toLowerCase();
+        if (!res.ok || ct.includes("application/json")) {
+          const errObj = await res.json().catch(() => ({}));
+          setStatusBanner("err", "❌ " + (errObj.message || "卡密校验未通过，本次未扣任何次数"));
+          return;
+        }
+
+        const blob = await res.blob();
+        const rem = res.headers.get("X-Card-Remaining") ?? "?";
+        const tot = res.headers.get("X-Card-Total") ?? "?";
+        const safeSw = payload.software_name.replace(/[\\/:*?"<>|]+/g, "_");
+        const safeVer = payload.version.replace(/[\\/:*?"<>|]+/g, "_");
+        const dlName = `${safeSw}_${safeVer}_软著全套合规申报材料包.zip`;
+
+        const objUrl = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = objUrl;
+        a.download = dlName;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(objUrl), 15000);
+
+        setStatusBanner(
+          "ok",
+          `🎉 已成功导出并开始下载《${dlName}》！内含 60页源程序.docx + 30页带12真图说明书.docx + 网报核对清单.txt。当前卡密剩余免费重刷额度：${rem} / ${tot} 次。`
+        );
+        showToast("🎉 全套软著 Word 压缩包下载已启动！");
+      } catch (err) {
+        setStatusBanner("err", "❌ 生成请求网络中断，请点击重试（未成功下载不扣额度）");
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = "⚡ 验证卡密并立即下载全套 Word (.zip)";
+      }
+    }
+
+    // =========================================================================
+    // 7. 工具函数与启动引导
+    // =========================================================================
+    let toastTimer = null;
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove("show"), 3400);
+    }
+
+    function escapeHtml(s) {
+      return String(s ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+    function escapeAttr(s) {
+      const v = String(s ?? "").trim();
+      if (/^javascript:/i.test(v)) return "#";
+      return escapeHtml(v);
+    }
+
+    ensureGateway();
+    (async function boot() {
+      await initDeviceFp();
+      await loadCloudConfigAndQuota();
+    })();
+  </script>
+</body>
+</html>
