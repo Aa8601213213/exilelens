@@ -1071,6 +1071,11 @@
       <div class="hero-eyebrow">🛡️ 告别 1 崇高石黑商脚本骗局 · 新设备默认免费送 10 次真查价</div>
       <h1>黄装别再当废铁卖亏！1.5 秒算清真实神圣价</h1>
       <p>直连《流放之路2》国际服实时在售池，<strong>自动剔除前排 1E 钓鱼假单</strong>，红黄绿逐条评级词缀含金量，4 句大白话告诉你<strong>值多少、谁在买、要不要继续砸石头做装</strong>。</p>
+      <div style="margin:14px auto 0;max-width:860px;background:linear-gradient(90deg,rgba(224,79,79,0.14),rgba(212,175,55,0.18),rgba(52,211,153,0.14));border:1px solid rgba(245,217,130,0.38);border-radius:12px;padding:9px 16px;font-size:0.86rem;color:#fff4ce;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;">
+        <span>🔥 <strong>真实防卖亏实录</strong>：集市前 3 单黑商全挂 <code style="color:#ff9494;">1 崇高石</code> 压价钓鱼</span>
+        <span>➔</span>
+        <span style="color:#6ee7b7;font-weight:800;">去钓鱼真价 4.5 ~ 6.2 神圣石（1 次查价直接少卖亏 650+ 崇高石！）</span>
+      </div>
     </section>
 
     <!-- ===== Dual Core Workbench ===== -->
@@ -1100,13 +1105,23 @@
       <div id="paneAppraise" class="tab-pane active">
         <div class="quick-bar">
           <div class="sample-group">
-            <span class="sample-label">⚡ 没开游戏？1 秒体验真黄装爽感：</span>
-            <button type="button" class="btn-sample" onclick="loadSampleAndRun('bow')">🏹 体验样例1：极品双暴物理双弦弓</button>
-            <button type="button" class="btn-sample" onclick="loadSampleAndRun('boots')">🥾 体验样例2：35移速高护盾三抗鞋</button>
+            <span class="sample-label">⚡ 没开游戏？0 扣次 1 秒看真报告：</span>
+            <button type="button" class="btn-sample" onclick="loadSampleAndRun('bow')">🏹 0扣次秒试：极品双暴物理双弦弓</button>
+            <button type="button" class="btn-sample" onclick="loadSampleAndRun('boots')">🥾 0扣次秒试：35移速高盾三抗鞋</button>
           </div>
           <button type="button" class="btn-clipboard" onclick="pasteFromClipboard()">
             📋 一键读取剪贴板并估价
           </button>
+        </div>
+
+        <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:12px;padding:8px 12px;background:rgba(52,211,153,0.07);border:1px dashed rgba(52,211,153,0.35);border-radius:10px;font-size:0.81rem;">
+          <span style="color:#6ee7b7;font-weight:800;">🌐 没复制装备？直接点大白话搜国际服真单：</span>
+          <button type="button" class="btn-sample" style="padding:4px 10px;font-size:0.78rem;" onclick="jumpToNlSearch('30移速双抗鞋')">🥾 双抗鞋</button>
+          <button type="button" class="btn-sample" style="padding:4px 10px;font-size:0.78rem;" onclick="jumpToNlSearch('高护盾精魂胸甲')">🛡️ 精魂胸甲</button>
+          <button type="button" class="btn-sample" style="padding:4px 10px;font-size:0.78rem;" onclick="jumpToNlSearch('5神圣以内高暴击物理弓')">🏹 物理弓</button>
+          <button type="button" class="btn-sample" style="padding:4px 10px;font-size:0.78rem;" onclick="jumpToNlSearch('高攻速暴击冰击杖')">❄️ 冰击杖</button>
+          <button type="button" class="btn-sample" style="padding:4px 10px;font-size:0.78rem;" onclick="jumpToNlSearch('加3电法杖')">⚡ 电法杖</button>
+          <button type="button" class="btn-sample" style="padding:4px 10px;font-size:0.78rem;" onclick="jumpToNlSearch('高血混沌抗双抗戒')">💍 双抗戒</button>
         </div>
 
         <textarea id="itemTextInput" class="item-textarea" placeholder="在《流放之路2》游戏内鼠标指着装备按 Ctrl+C（支持国服/汉化中文文本 或 国际服英文原文），然后点上方【一键读取剪贴板】或在此 Ctrl+V 粘贴...&#10;&#10;示例格式：&#10;稀有度: 稀有&#10;风暴之弦 专家双弦弓&#10;--------&#10;物理伤害提高 148%&#10;附加 28 - 52 物理伤害&#10;暴击率提高 +4.1%&#10;暴击伤害加成 +35%&#10;攻击速度提高 16%&#10;投射物技能等级 +2"></textarea>
@@ -1136,11 +1151,13 @@
 
         <div class="capsule-row">
           <span class="sample-label">🔥 热门淘货一键点选：</span>
-          <button type="button" class="capsule-btn" onclick="pickCapsule('5神圣以内高暴击大弓')">🏹 5神圣以内高暴击大弓</button>
-          <button type="button" class="capsule-btn" onclick="pickCapsule('30移速双抗高血鞋')">🥾 30移速双抗高血鞋</button>
-          <button type="button" class="capsule-btn" onclick="pickCapsule('加2法术等级高精魂法杖')">✨ 加2法术等级高精魂法杖</button>
-          <button type="button" class="capsule-btn" onclick="pickCapsule('100崇高以内高护盾双抗头冠')">🛡️ 100崇高以内高护盾双抗头冠</button>
-          <button type="button" class="capsule-btn" onclick="pickCapsule('高物理伤害加4近战等级双手锤')">🔨 高物理伤害加4近战等级双手锤</button>
+          <button type="button" class="capsule-btn" onclick="pickCapsule('30移速双抗鞋')">🥾 30移速双抗鞋</button>
+          <button type="button" class="capsule-btn" onclick="pickCapsule('高护盾精魂胸甲')">🛡️ 高护盾精魂胸甲</button>
+          <button type="button" class="capsule-btn" onclick="pickCapsule('5神圣以内高暴击物理弓')">🏹 5神圣以内高暴击物理弓</button>
+          <button type="button" class="capsule-btn" onclick="pickCapsule('高攻速暴击冰击杖')">❄️ 高攻速暴击冰击杖</button>
+          <button type="button" class="capsule-btn" onclick="pickCapsule('加3电法杖')">⚡ 加3电法杖</button>
+          <button type="button" class="capsule-btn" onclick="pickCapsule('法术杖')">✨ 法术杖</button>
+          <button type="button" class="capsule-btn" onclick="pickCapsule('高血混沌抗双抗戒')">💍 高血混沌抗双抗戒</button>
         </div>
 
         <!-- NL Search Result Output -->
@@ -1351,6 +1368,8 @@
       support_email: "a29198147@gmail.com"
     };
     let CURRENT_MODAL_TIER = "199";
+    let LAST_QUOTA_REM = 10;
+    let LAST_QUOTA_IS_VIP = false;
 
     async function initDeviceFp() {
       let saved = localStorage.getItem(FP_KEY);
@@ -1735,6 +1754,8 @@
       const badge = document.getElementById("quotaBadge");
       const rem = q.remaining ?? q.remaining_quota ?? q.free_remaining ?? 10;
       const isVip = Boolean(q.is_vip || (q.tier && q.tier !== "free") || (q.plan_type && q.plan_type !== "free"));
+      LAST_QUOTA_REM = rem;
+      LAST_QUOTA_IS_VIP = isVip;
       if (isVip) {
         const planLabel = q.plan_name_cn || "VIP畅查卡";
         const expText = q.expires_at ? ` · 至 ${String(q.expires_at).slice(0, 10)}` : "";
@@ -1763,8 +1784,14 @@
       const sample = SAMPLES[key];
       if (!sample) return;
       document.getElementById("itemTextInput").value = sample;
-      showToast("⚡ 已填入真实黄装样例，正在直连国际服集市去钓鱼估价...");
-      runAppraise();
+      showToast("⚡ 0 扣次真机样例已填入，正在直连国际服去钓鱼估价...");
+      runAppraise(true);
+    }
+
+    function jumpToNlSearch(text) {
+      switchTab("search");
+      document.getElementById("nlQueryInput").value = text;
+      runNlSearch();
     }
 
     async function pasteFromClipboard() {
@@ -1797,35 +1824,47 @@
     // =========================================================================
     // 6. Tab 1: 黄装防卖亏 AI 估价请求与渲染
     // =========================================================================
-    async function runAppraise() {
+    async function runAppraise(isSampleClick = false) {
       const itemText = document.getElementById("itemTextInput").value.trim();
       if (!itemText || itemText.length < 8) {
-        showToast("请先粘贴游戏内 Ctrl+C 装备文本，或点击上方【体验样例】按钮！");
+        showToast("请先粘贴游戏内 Ctrl+C 装备文本，或点击上方【0扣次秒试】按钮！");
         return;
       }
       const btn = document.getElementById("btnRunAppraise");
       const out = document.getElementById("appraiseResult");
       const league = document.getElementById("leagueSelect").value;
+      const isBuiltinSample = Boolean(isSampleClick && (itemText === SAMPLES.bow || itemText === SAMPLES.boots));
 
       btn.disabled = true;
       btn.innerHTML = '<span class="spinner"></span> 正在直连国际服剔除 1E 钓鱼单...';
 
       try {
-        const res = await apiFetch("/api/v1/appraise", {
+        const reqBody = JSON.stringify({
+          item_text: itemText,
+          raw_text: itemText,
+          device_fp: DEVICE_FP,
+          lang: "zh",
+          league: league,
+          is_sample: isBuiltinSample
+        });
+        let res = await apiFetch("/api/v1/appraise", {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
             "X-Device-FP": DEVICE_FP
           },
-          body: JSON.stringify({
-            item_text: itemText,
-            raw_text: itemText,
-            device_fp: DEVICE_FP,
-            lang: "zh",
-            league: league
-          })
+          body: reqBody
         });
-        const data = await res.json().catch(() => ({}));
+        let data = await res.json().catch(() => ({}));
+        if (data.error_code === "TEMPORARY_BUSY") {
+          await new Promise(r => setTimeout(r, 900));
+          res = await apiFetch("/api/v1/appraise", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "X-Device-FP": DEVICE_FP },
+            body: reqBody
+          });
+          data = await res.json().catch(() => ({}));
+        }
 
         if (res.status === 402 || res.status === 429 || data.error_code === "QUOTA_EXCEEDED" || data.error_code === "NO_QUOTA") {
           if (data.quota) applyQuotaState(data.quota);
@@ -1941,8 +1980,31 @@
           <div class="advice-body">${escapeHtml(String(line))}</div>
         </div>`).join("");
 
+      const savedEx = Number(d.saved_exalted || (Number(d.p75_e || 0) >= 8 ? Number(d.p75_e) - 1 : 0));
+      const divRate = Number(d.divine_to_exalted || 145);
+      const savedDiv = Number(d.saved_divine || (savedEx > 0 ? (savedEx / divRate).toFixed(1) : 0));
+      const savingsBannerHtml = savedEx >= 12
+        ? `<div style="margin-bottom:14px;padding:11px 16px;border-radius:11px;background:linear-gradient(90deg,rgba(52,211,153,0.16),rgba(212,175,55,0.16));border:1px solid rgba(52,211,153,0.45);color:#e6fff5;font-size:0.9rem;font-weight:800;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+            <span>💎 防卖亏战果：对比集市前排 1 崇高石黑商钓鱼价，按真价出手预计帮您少卖亏约 <span style="color:#ffe28a;font-size:1.05rem;">${savedDiv >= 0.5 ? savedDiv + ' 神圣石（≈ ' + Math.round(savedEx) + ' 崇高石）' : Math.round(savedEx) + ' 崇高石'}</span>！</span>
+            ${d.is_sample ? '<span style="font-size:0.76rem;color:#6ee7b7;background:rgba(0,0,0,0.35);padding:3px 9px;border-radius:999px;">🎁 样例演示 · 本次 0 扣次</span>' : ''}
+          </div>`
+        : "";
+
+      const upsellStripHtml = !LAST_QUOTA_IS_VIP
+        ? `<div style="margin-top:16px;padding:13px 16px;border-radius:12px;background:linear-gradient(90deg,rgba(212,175,55,0.14),rgba(24,29,43,0.95));border:1px solid rgba(245,217,130,0.42);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+            <div style="font-size:0.86rem;color:#fff2c6;">
+              ⚡ 今日免费额度剩余 <strong>${LAST_QUOTA_REM} / 10</strong> 次 · 少卖亏 1 件好胚子就赚回十张月卡（微信/支付宝扫码 3 秒自动发码）
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn-sample" onclick="openUnlockModal('99')">⚡ ¥3.3 体验卡 (200次)</button>
+              <button type="button" class="btn-unlock-top" onclick="openUnlockModal('199')">👑 ¥6.6 解锁30天畅查 ↗</button>
+            </div>
+          </div>`
+        : "";
+
       out.style.display = "block";
       out.innerHTML = `
+        ${savingsBannerHtml}
         <div class="price-hero-card">
           <div>
             <div class="price-label">💰 去钓鱼后真实市场参考价区间 (P25 ~ P75)</div>
@@ -1979,6 +2041,7 @@
             <div class="advice-list">${adviceHtml}</div>
           </div>
         </div>
+        ${upsellStripHtml}
       `;
     }
 
@@ -2115,6 +2178,14 @@
           📦 前 ${items.length || 6} 件国际服实时在售装备（已自动翻译为中文词缀）：
         </div>
         <div class="cards-grid-6">${cardsHtml}</div>
+        ${!LAST_QUOTA_IS_VIP ? `
+        <div style="margin-top:16px;padding:12px 16px;border-radius:12px;background:linear-gradient(90deg,rgba(212,175,55,0.14),rgba(24,29,43,0.95));border:1px solid rgba(245,217,130,0.42);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+          <div style="font-size:0.85rem;color:#fff2c6;">⚡ 剩余 <strong>${LAST_QUOTA_REM} / 10</strong> 次免费额度 · 想全天无限用中文直搜国际服好货？</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn-sample" onclick="openUnlockModal('99')">⚡ ¥3.3 体验卡(200次)</button>
+            <button type="button" class="btn-unlock-top" onclick="openUnlockModal('199')">👑 ¥6.6 黄金月卡(30天畅查) ↗</button>
+          </div>
+        </div>` : ""}
       `;
     }
 
