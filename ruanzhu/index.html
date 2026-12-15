@@ -741,28 +741,34 @@
       <div class="trust-strip">
         <span class="trust-chip">✓ 整整 60 页 × 50 行 = 3,000 行有效代码</span>
         <span class="trust-chip">✓ 全文严格 0 空行 · 页眉页码 1~60 自动对齐</span>
-        <span class="trust-chip">✓ 说明书真实内嵌 12 张高清专属软件截图</span>
+        <span class="trust-chip">✓ 说明书整 30 页 · 内嵌 12 张不重复真界面图</span>
         <span class="trust-chip">✓ 自带 1 次免费微调重刷 · 0 人工扯皮</span>
+      </div>
+      <div style="margin-top:16px;">
+        <button type="button" onclick="fillPreset('lib')" style="background:linear-gradient(135deg,#f59e0b,#d97706);color:#0f172a;border:none;padding:10px 22px;border-radius:999px;font-size:0.9rem;font-weight:900;cursor:pointer;box-shadow:0 6px 18px rgba(245,158,11,0.35);transition:transform 0.15s;">
+          ⚡ 1键填入热门样例《智汇校园图书借阅管理系统 V1.0》免费立看50行源码+2张真图 →
+        </button>
       </div>
     </section>
 
     <!-- Step 1: Generator Form -->
     <section class="card">
       <div class="card-header">
-        <div class="card-title">📝 第一步：填写申报软件信息（支持一键填入行业样例试看）</div>
+        <div class="card-title">📝 第一步：填写申报软件信息（点右侧样例 1 秒看实样）</div>
         <div class="preset-row">
-          <span class="preset-label">一键试填样例：</span>
-          <button type="button" class="preset-btn" onclick="fillPreset('wms')">智能库存管理系统</button>
-          <button type="button" class="preset-btn" onclick="fillPreset('edu')">校园考勤教务小程序</button>
-          <button type="button" class="preset-btn" onclick="fillPreset('fin')">企业预算报销平台</button>
-          <button type="button" class="preset-btn" onclick="fillPreset('iot')">产线设备巡检系统</button>
+          <span class="preset-label">🔥 1键填入热门样例：</span>
+          <button type="button" class="preset-btn" style="background:#fef3c7;border-color:#f59e0b;color:#92400e;" onclick="fillPreset('lib')">📚 智汇校园图书借阅系统 (Python)</button>
+          <button type="button" class="preset-btn" onclick="fillPreset('wms')">📦 星图智能库存系统 (Web)</button>
+          <button type="button" class="preset-btn" onclick="fillPreset('edu')">📱 校园考勤教务小程序</button>
+          <button type="button" class="preset-btn" onclick="fillPreset('fin')">💰 企业预算报销平台 (Java)</button>
+          <button type="button" class="preset-btn" onclick="fillPreset('iot')">⚙️ 产线设备巡检系统 (C#)</button>
         </div>
       </div>
 
       <div class="form-grid">
         <div class="field">
           <label for="swNameInput">软件全称 <span class="req">*</span>（将精确印在每页 Word 页眉与 12 张软件界面图顶部）</label>
-          <input id="swNameInput" type="text" maxlength="42" value="星图智能库存管理系统" placeholder="例如：星图智能库存管理系统" />
+          <input id="swNameInput" type="text" maxlength="42" value="智汇校园图书借阅管理系统" placeholder="例如：智汇校园图书借阅管理系统" />
           <div class="field-hint">建议以“系统 / 平台 / 软件 / 小程序”结尾，须与版权中心网报填写的软件全称一致</div>
         </div>
         <div class="field">
@@ -786,7 +792,7 @@
       <div class="form-grid-2">
         <div class="field">
           <label for="swFeaturesInput">核心功能模块词（3~5 个模块，用逗号分隔） <span class="req">*</span></label>
-          <input id="swFeaturesInput" type="text" maxlength="120" value="入库扫码登记，库存预警监控，多仓调拨审批，批次溯源查询，出入库财务报表" placeholder="例如：入库扫码登记，库存预警监控，多仓调拨审批，批次溯源查询" />
+          <input id="swFeaturesInput" type="text" maxlength="120" value="图书编目入库，读者借还登记，逾期催还预警，热门借阅检索，馆藏流通报表" placeholder="例如：图书编目入库，读者借还登记，逾期催还预警，热门借阅检索，馆藏流通报表" />
           <div class="field-hint">系统将按您填写的功能词定制源码模块、界面左侧导航菜单及说明书第 3~7 章实操步骤</div>
         </div>
         <div class="field">
@@ -895,6 +901,31 @@
       </div>
     </section>
 
+    <!-- CPCC 2026 Compliance Checklist & SEO Guide Section -->
+    <section class="card" style="background:linear-gradient(180deg,#ffffff 0%,#f8fafc 100%);">
+      <div class="card-header" style="margin-bottom:14px;">
+        <div class="card-title">📋 中国版权保护中心（CPCC）2026 软著申报材料防补正自检标准（本系统已 100% 内置锁死）</div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;font-size:0.85rem;color:var(--slate-700);">
+        <div style="padding:14px;background:#fff;border:1px solid var(--slate-200);border-radius:11px;">
+          <div style="font-weight:800;color:var(--blue-800);margin-bottom:6px;">① 源程序 60 页 × 50 行 0 空行</div>
+          固定 <code>Consolas</code> + <code>宋体</code> 8.5pt 与精确 14.4pt 行距、关闭文档网格对齐，每满 50 行精准分页，整整 3,000 行无任何空行或凑数乱码注释，杜绝溢成 61 页或缩成 58 页。
+        </div>
+        <div style="padding:14px;background:#fff;border:1px solid var(--slate-200);border-radius:11px;">
+          <div style="font-weight:800;color:var(--blue-800);margin-bottom:6px;">② 前后首尾完整与真语法匹配</div>
+          第 1 页第 1 行为标准主程序引导入口，第 60 页第 3,000 行为完整主程序启动与结束标记；Python / Web / 小程序 / Java / C# 五大技术栈语法括号与业务逻辑 100% 闭合匹配。
+        </div>
+        <div style="padding:14px;background:#fff;border:1px solid var(--slate-200);border-radius:11px;">
+          <div style="font-weight:800;color:var(--blue-800);margin-bottom:6px;">③ 说明书整 30 页 · 目录页码严丝合缝</div>
+          封面 + 目录 + 8 大实操章节精准锁定 30 页满版排版，彻底消灭半页大留白与目录页码错位；内嵌 12 张不重复 <code>1200×760</code> 高清专属软件界面真图。
+        </div>
+        <div style="padding:14px;background:#fff;border:1px solid var(--slate-200);border-radius:11px;">
+          <div style="font-weight:800;color:var(--blue-800);margin-bottom:6px;">④ 页眉横线与网报名称三处合一</div>
+          源程序页眉左侧「软件全称 + 版本号」、说明书页眉左侧「软件全称 + 版本号 + 用户操作说明书」、12 张界面图顶部标题栏三处逐字对齐网报系统，规避名称不符退件。
+        </div>
+      </div>
+    </section>
+
     <footer>
       软著通 AI 云端申报辅助工作台 · 严格遵循中国版权保护中心《计算机软件著作权登记指南》文档排版规范 · 客服邮箱：<span id="footerEmail">a29198147@gmail.com</span>
     </footer>
@@ -981,10 +1012,16 @@
     // 1. 行业热门样例库 & 全局配置状态
     // =========================================================================
     const PRESETS = {
+      lib: {
+        name: "智汇校园图书借阅管理系统",
+        ver: "V1.0",
+        stack: "Python",
+        features: "图书编目入库，读者借还登记，逾期催还预警，热门借阅检索，馆藏流通报表"
+      },
       wms: {
         name: "星图智能库存管理系统",
         ver: "V1.0",
-        stack: "Python",
+        stack: "Web",
         features: "入库扫码登记，库存预警监控，多仓调拨审批，批次溯源查询，出入库财务报表"
       },
       edu: {
