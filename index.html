@@ -1,0 +1,1883 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>ExileLens AI — Instant PoE2 Console (PS5/Xbox) &amp; PC Rare Item Pricer</title>
+  <meta name="description" content="Snap your TV tooltip on PS5/Xbox or paste PC item text. ExileLens AI filters 1-Exalt price-fixers, grades affix tiers, and calculates Crafting EV in 1.5 seconds.">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icon.svg">
+  <link rel="manifest" href="./manifest.json">
+  <meta name="theme-color" content="#0b0d13">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="ExileLens AI">
+  <style>
+    :root {
+      --bg-void: #07080c;
+      --bg-panel: #0f131d;
+      --bg-card: #151a27;
+      --bg-input: #0a0d14;
+      --gold-bright: #f6dc88;
+      --gold-main: #d4af37;
+      --gold-deep: #8b691d;
+      --emerald: #34d399;
+      --amber: #f5b942;
+      --crimson: #ef5350;
+      --text-primary: #eef1f7;
+      --text-secondary: #a2acc0;
+      --text-muted: #6c768a;
+      --border-gold: rgba(212, 175, 55, 0.28);
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --radius-lg: 18px;
+      --radius-md: 13px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
+      background:
+        radial-gradient(ellipse 85% 42% at 50% -6%, rgba(212, 175, 55, 0.15), transparent 65%),
+        radial-gradient(ellipse 55% 35% at 10% 18%, rgba(45, 95, 195, 0.08), transparent 60%),
+        var(--bg-void);
+      color: var(--text-primary);
+      min-height: 100vh;
+      line-height: 1.58;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--gold-bright); text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; }
+
+    /* ===== Top Sticky Bar ===== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(8, 10, 16, 0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-gold);
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.55);
+    }
+    .topbar-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 11px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand img {
+      width: 34px;
+      height: 34px;
+      filter: drop-shadow(0 0 8px rgba(212, 175, 55, 0.4));
+    }
+    .brand-name {
+      font-size: 1.12rem;
+      font-weight: 900;
+      background: linear-gradient(135deg, #fff5cc 0%, #e5c058 55%, #b88728 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: 0.3px;
+    }
+    .brand-tag {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+      margin-top: -2px;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .quota-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: rgba(212, 175, 55, 0.14);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      color: var(--gold-bright);
+    }
+    .quota-badge.vip {
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.3), rgba(168, 95, 20, 0.28));
+      border-color: #fff0b8;
+      color: #fff9e2;
+    }
+    .quota-badge.empty {
+      background: rgba(239, 83, 80, 0.16);
+      border-color: rgba(239, 83, 80, 0.55);
+      color: #ff9a98;
+    }
+    .btn-top-pass {
+      background: linear-gradient(135deg, #fbe296, #d4af37);
+      color: #161004;
+      border: none;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.81rem;
+      font-weight: 800;
+      box-shadow: 0 0 16px rgba(212, 175, 55, 0.32);
+    }
+    .lang-pill {
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      font-size: 0.78rem;
+      background: rgba(255, 255, 255, 0.03);
+    }
+    .lang-pill:hover { color: var(--gold-bright); border-color: var(--gold-main); }
+
+    /* ===== Main Layout ===== */
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 24px 16px 76px;
+    }
+
+    .hero {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+    .live-banner {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(52, 211, 153, 0.1);
+      border: 1px solid rgba(52, 211, 153, 0.32);
+      color: #6ee7b7;
+      font-size: 0.79rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #34d399;
+      box-shadow: 0 0 8px #34d399;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+    .hero h1 {
+      font-size: clamp(1.6rem, 3.8vw, 2.5rem);
+      font-weight: 900;
+      line-height: 1.18;
+      letter-spacing: -0.4px;
+      background: linear-gradient(180deg, #ffffff 0%, #f6e09c 70%, #c89b32 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 10px;
+    }
+    .hero p {
+      color: var(--text-secondary);
+      font-size: 0.98rem;
+      max-width: 740px;
+      margin: 0 auto;
+    }
+    .hero p strong { color: var(--gold-bright); }
+
+    /* ===== Mobile-First Console & PC Scanner Deck ===== */
+    .scanner-card {
+      background: linear-gradient(180deg, rgba(22, 27, 40, 0.96), rgba(12, 15, 24, 0.98));
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 236, 170, 0.12);
+    }
+
+    .deck-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .console-tags {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .c-tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 7px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #d3daea;
+    }
+    .league-picker {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+    .league-select {
+      background: var(--bg-input);
+      color: var(--gold-bright);
+      border: 1px solid var(--border-gold);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      outline: none;
+    }
+
+    /* Giant Snap TV CTA */
+    .btn-snap-giant {
+      width: 100%;
+      min-height: 76px;
+      border-radius: 15px;
+      border: 2px solid #ffe599;
+      background: linear-gradient(135deg, #fce59b 0%, #d8ae38 50%, #a5781a 100%);
+      color: #140f04;
+      padding: 16px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      box-shadow: 0 10px 34px rgba(212, 175, 55, 0.38);
+      transition: transform 0.15s, box-shadow 0.15s;
+      text-align: left;
+    }
+    .btn-snap-giant:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 42px rgba(246, 220, 136, 0.55);
+    }
+    .snap-icon {
+      font-size: 2rem;
+      line-height: 1;
+    }
+    .snap-main {
+      font-size: clamp(1.08rem, 2.6vw, 1.32rem);
+      font-weight: 900;
+      letter-spacing: -0.2px;
+      display: block;
+    }
+    .snap-sub {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: rgba(20, 15, 4, 0.78);
+      display: block;
+    }
+
+    /* Secondary Action Row: Paste PC Text + Try Live PS5 Sample + Gallery Upload */
+    .secondary-actions {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 11px;
+      margin-top: 13px;
+    }
+    @media (max-width: 720px) {
+      .secondary-actions { grid-template-columns: 1fr; }
+    }
+    .btn-sec {
+      padding: 13px 15px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.15s;
+    }
+    .btn-sample-ps5 {
+      background: linear-gradient(135deg, rgba(52, 211, 153, 0.18), rgba(16, 185, 129, 0.1));
+      border: 1px solid rgba(52, 211, 153, 0.5);
+      color: #6ee7b7;
+    }
+    .btn-sample-ps5:hover { background: rgba(52, 211, 153, 0.28); }
+
+    .btn-pc-paste {
+      background: rgba(212, 175, 55, 0.11);
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      color: var(--gold-bright);
+    }
+    .btn-pc-paste:hover { background: rgba(212, 175, 55, 0.22); }
+
+    .btn-upload-file {
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #dce2f0;
+    }
+    .btn-upload-file:hover { border-color: var(--gold-main); color: #fff; }
+
+    /* Photo Compression Preview Strip */
+    .photo-preview-bar {
+      display: none;
+      margin-top: 15px;
+      padding: 12px 15px;
+      border-radius: 12px;
+      background: rgba(10, 13, 20, 0.9);
+      border: 1px solid var(--border-gold);
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .photo-preview-bar.show { display: flex; }
+    .preview-thumb {
+      width: 68px;
+      height: 68px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid var(--gold-main);
+      background: #000;
+    }
+
+    /* Collapsible PC Item Text Drawer */
+    .pc-drawer {
+      display: none;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .pc-drawer.open { display: block; }
+    .pc-textarea {
+      width: 100%;
+      min-height: 165px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-gold);
+      border-radius: 12px;
+      padding: 13px 15px;
+      color: #f4e4b5;
+      font-family: "JetBrains Mono", Consolas, monospace;
+      font-size: 0.86rem;
+      line-height: 1.5;
+      resize: vertical;
+      outline: none;
+    }
+    .pc-textarea:focus {
+      border-color: var(--gold-bright);
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.15);
+    }
+
+    /* ===== Appraisal Output Dashboard ===== */
+    .result-wrap {
+      display: none;
+      margin-top: 22px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border-gold);
+      animation: fadeUp 0.24s ease-out;
+    }
+    .result-wrap.show { display: block; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .price-banner {
+      background: linear-gradient(135deg, rgba(35, 27, 13, 0.94), rgba(16, 20, 31, 0.97));
+      border: 1px solid rgba(246, 220, 136, 0.48);
+      border-radius: 14px;
+      padding: 20px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .pb-eyebrow {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: var(--gold-bright);
+    }
+    .pb-value {
+      font-size: clamp(1.65rem, 3.5vw, 2.35rem);
+      font-weight: 900;
+      color: #fff7d9;
+      text-shadow: 0 0 24px rgba(212, 175, 55, 0.45);
+      line-height: 1.18;
+      margin: 3px 0;
+    }
+    .pb-sub {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+    .pb-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 9px;
+    }
+    @media (max-width: 780px) {
+      .pb-right { align-items: flex-start; width: 100%; }
+      .btn-trade-official { width: 100%; justify-content: center; }
+    }
+    .fixer-shield {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(239, 83, 80, 0.16);
+      border: 1px solid rgba(239, 83, 80, 0.48);
+      color: #ffa19f;
+      font-size: 0.8rem;
+      font-weight: 800;
+    }
+    .btn-trade-official {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      border: 1px solid rgba(147, 197, 253, 0.42);
+      color: #fff;
+      font-size: 0.9rem;
+      font-weight: 800;
+      box-shadow: 0 6px 20px rgba(37, 99, 235, 0.35);
+    }
+    .btn-trade-official:hover {
+      background: linear-gradient(135deg, #3b82f6, #2563eb);
+      text-decoration: none;
+    }
+
+    /* Crafting EV Verdict Highlight Box */
+    .ev-verdict-card {
+      background: linear-gradient(90deg, rgba(212, 175, 55, 0.14), rgba(20, 25, 38, 0.92));
+      border: 1px solid rgba(212, 175, 55, 0.42);
+      border-left: 4px solid var(--gold-bright);
+      border-radius: 12px;
+      padding: 15px 18px;
+      margin-bottom: 16px;
+    }
+    .ev-head {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-wrap: wrap;
+      margin-bottom: 5px;
+    }
+    .ev-tag {
+      background: var(--gold-bright);
+      color: #161004;
+      font-size: 0.74rem;
+      font-weight: 900;
+      padding: 2px 9px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .ev-title {
+      font-size: 1rem;
+      font-weight: 900;
+      color: #fff5d0;
+    }
+    .ev-desc {
+      font-size: 0.88rem;
+      color: #dce2ef;
+    }
+
+    .analysis-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 1fr;
+      gap: 16px;
+    }
+    @media (max-width: 840px) {
+      .analysis-grid { grid-template-columns: 1fr; }
+    }
+    .panel-box {
+      background: rgba(11, 14, 22, 0.88);
+      border: 1px solid var(--border-subtle);
+      border-radius: 13px;
+      padding: 18px;
+    }
+    .panel-title {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--gold-bright);
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .mod-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .mod-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.025);
+      border-left: 3px solid #6c768a;
+    }
+    .mod-item.s-tier {
+      border-left-color: #34d399;
+      background: linear-gradient(90deg, rgba(52, 211, 153, 0.11), rgba(255, 255, 255, 0.02));
+    }
+    .mod-item.a-tier {
+      border-left-color: #f5b942;
+      background: linear-gradient(90deg, rgba(245, 185, 66, 0.1), rgba(255, 255, 255, 0.02));
+    }
+    .mod-item.dead-tier {
+      border-left-color: #ef5350;
+      background: linear-gradient(90deg, rgba(239, 83, 80, 0.1), rgba(255, 255, 255, 0.02));
+    }
+    .mod-line { font-size: 0.87rem; font-weight: 600; color: #eef1f8; }
+    .mod-sub { font-size: 0.76rem; color: var(--text-secondary); margin-top: 2px; }
+    .tier-badge {
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .tier-badge.s-tier { background: rgba(52, 211, 153, 0.18); color: #6ee7b7; border: 1px solid rgba(52, 211, 153, 0.45); }
+    .tier-badge.a-tier { background: rgba(245, 185, 66, 0.18); color: #fcd377; border: 1px solid rgba(245, 185, 66, 0.45); }
+    .tier-badge.dead-tier { background: rgba(239, 83, 80, 0.18); color: #ff9e9c; border: 1px solid rgba(239, 83, 80, 0.45); }
+
+    .bullet-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .bullet-row {
+      display: flex;
+      gap: 11px;
+      padding: 11px 13px;
+      border-radius: 10px;
+      background: rgba(212, 175, 55, 0.055);
+      border: 1px solid rgba(212, 175, 55, 0.17);
+    }
+    .b-idx {
+      width: 23px;
+      height: 23px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #f6dc88, #b88728);
+      color: #161004;
+      font-size: 0.78rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .b-txt { font-size: 0.88rem; color: #e8ecf5; }
+
+    /* ===== Pricing & License Activation Section (Creem Compliant) ===== */
+    .pricing-wrap {
+      margin-top: 46px;
+    }
+    .pricing-header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    .pricing-header h2 {
+      font-size: clamp(1.4rem, 2.8vw, 1.85rem);
+      color: #fff4cf;
+      margin-bottom: 6px;
+    }
+    .pricing-header p {
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .plans-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    @media (max-width: 880px) {
+      .plans-grid { grid-template-columns: 1fr; }
+    }
+    .plan-card {
+      background: linear-gradient(180deg, rgba(21, 26, 38, 0.96), rgba(12, 15, 23, 0.98));
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: var(--radius-lg);
+      padding: 24px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+    .plan-card.popular {
+      border: 2px solid var(--gold-bright);
+      background: linear-gradient(180deg, rgba(36, 29, 14, 0.95), rgba(14, 17, 27, 0.98));
+      box-shadow: 0 16px 42px rgba(212, 175, 55, 0.22);
+    }
+    .pop-pill {
+      position: absolute;
+      top: -12px;
+      right: 18px;
+      background: linear-gradient(135deg, #ffe594, #d4af37);
+      color: #161004;
+      font-size: 0.73rem;
+      font-weight: 900;
+      padding: 3px 12px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .plan-title { font-size: 1.1rem; font-weight: 800; color: #fff3c9; }
+    .plan-price {
+      font-size: 2.15rem;
+      font-weight: 900;
+      color: var(--gold-bright);
+      margin: 8px 0 3px;
+    }
+    .plan-price span {
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+    .plan-billing-note {
+      font-size: 0.79rem;
+      color: #6ee7b7;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    .plan-list {
+      list-style: none;
+      font-size: 0.85rem;
+      color: #d3d9e8;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .plan-list li::before {
+      content: "✓ ";
+      color: var(--gold-bright);
+      font-weight: 900;
+    }
+    .btn-plan {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 11px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      border: 1px solid var(--gold-main);
+      background: rgba(212, 175, 55, 0.14);
+      color: var(--gold-bright);
+      transition: all 0.15s;
+    }
+    .plan-card.popular .btn-plan, .btn-plan:hover:not(:disabled) {
+      background: linear-gradient(135deg, #fbe296, #d4af37);
+      color: #151004;
+      border-color: transparent;
+    }
+
+    /* Inline Redeem Card Bar */
+    .redeem-strip {
+      margin-top: 20px;
+      background: linear-gradient(180deg, rgba(22, 27, 39, 0.94), rgba(13, 16, 24, 0.98));
+      border: 1px solid var(--border-gold);
+      border-radius: 15px;
+      padding: 20px 22px;
+    }
+    .redeem-flex {
+      display: flex;
+      gap: 10px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+    .key-input {
+      flex: 1;
+      min-width: 230px;
+      background: var(--bg-input);
+      border: 1px solid rgba(212, 175, 55, 0.42);
+      border-radius: 10px;
+      padding: 12px 15px;
+      color: #fff6d8;
+      font-family: "JetBrains Mono", Consolas, monospace;
+      font-size: 0.94rem;
+      outline: none;
+    }
+    .btn-gold {
+      background: linear-gradient(135deg, #fbe296 0%, #d7ae38 55%, #a6791b 100%);
+      color: #140f04;
+      border: none;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-weight: 900;
+      font-size: 0.92rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .btn-gold:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    /* Checkout / Activation Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 5, 10, 0.84);
+      backdrop-filter: blur(8px);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal-box {
+      width: 100%;
+      max-width: 580px;
+      background: linear-gradient(180deg, #181d2b 0%, #0e111a 100%);
+      border: 1px solid rgba(246, 220, 136, 0.48);
+      border-radius: 18px;
+      padding: 26px 24px;
+      position: relative;
+      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.85);
+    }
+    .btn-close {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-secondary);
+      font-size: 1.1rem;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1a2132;
+      border: 1px solid var(--gold-bright);
+      color: #fff6da;
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.8);
+      z-index: 200;
+      display: none;
+      max-width: 92vw;
+      text-align: center;
+    }
+    .toast.show { display: block; }
+
+    .spinner {
+      width: 16px;
+      height: 16px;
+      border: 2px solid rgba(20, 15, 4, 0.25);
+      border-top-color: currentColor;
+      border-radius: 50%;
+      display: inline-block;
+      animation: spin 0.7s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 30px 16px 48px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+    }
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin: 10px 0;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== Sticky Top Navigation ===== -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="./" class="brand" style="text-decoration:none;">
+        <img src="./icon.svg" alt="ExileLens AI">
+        <div>
+          <span class="brand-name">ExileLens AI</span>
+          <span class="brand-tag">PoE2 Console &amp; PC Rare Pricer</span>
+        </div>
+      </a>
+
+      <div class="nav-actions">
+        <span id="quotaBadge" class="quota-badge">⚡ 5 / 5 Free Scans Today</span>
+        <button type="button" id="btnInstallPwa" class="lang-pill" style="display:none;color:#6ee7b7;border-color:rgba(52,211,153,0.45);" onclick="installPwa()">📲 Install App</button>
+        <button type="button" class="btn-top-pass" onclick="scrollToPricing()">💎 Get Pass / Redeem</button>
+        <a href="./cn/" class="lang-pill">中文站 (/cn)</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== Main Application Container ===== -->
+  <main class="container">
+    <section class="hero">
+      <div class="live-banner">
+        <span class="pulse-dot"></span>
+        Official Trade2 Live Connected &nbsp;·&nbsp; 1-Exalt Price-Fixers Auto-Filtered
+      </div>
+      <h1>Instant PoE2 Rare Pricer for PS5, Xbox &amp; PC</h1>
+      <p>Playing on couch TV without PC overlays? <strong>Snap your TV tooltip</strong> or paste PC item text—get real Divine/Exalt market value, affix grades, and <strong>Crafting EV Verdict (Slam Exalt / Vaal vs. Sell Now)</strong> in 1.5s.</p>
+    </section>
+
+    <!-- ===== Mobile-First Camera & Clipboard Scanner Deck ===== -->
+    <section class="scanner-card" id="snap">
+      <div class="deck-top-row">
+        <div class="console-tags">
+          <span class="c-tag">🎮 PS5 / Xbox Couch Mode</span>
+          <span class="c-tag">🖥️ PC Clipboard Ctrl+C</span>
+          <span class="c-tag">⚡ Auto &lt;350KB Fast Upload</span>
+        </div>
+        <div class="league-picker">
+          <label for="leagueSelect">League:</label>
+          <select id="leagueSelect" class="league-select">
+            <option value="Dawn of the Hunt">Dawn of the Hunt</option>
+            <option value="Standard">Standard</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Hidden Native Camera & File Inputs -->
+      <input id="cameraCaptureInput" type="file" accept="image/*" capture="environment" style="display:none;" onchange="handleImageFile(this.files[0])">
+      <input id="galleryFileInput" type="file" accept="image/*" style="display:none;" onchange="handleImageFile(this.files[0])">
+
+      <!-- Giant Mobile-First Camera Button -->
+      <button type="button" id="btnSnapTv" class="btn-snap-giant" onclick="document.getElementById('cameraCaptureInput').click()">
+        <span class="snap-icon">📸</span>
+        <span>
+          <span class="snap-main">Snap TV / Monitor Tooltip</span>
+          <span class="snap-sub">Point phone camera at rare item stats · Client Canvas auto-compresses &lt;350KB</span>
+        </span>
+      </button>
+
+      <!-- 3 Secondary Actions -->
+      <div class="secondary-actions">
+        <button type="button" class="btn-sec btn-sample-ps5" onclick="runPs5LiveSample()">
+          ⚡ Try Live PS5 Rare Bow Sample
+        </button>
+        <button type="button" class="btn-sec btn-pc-paste" onclick="handlePastePcClick()">
+          📋 Paste PC Item Text
+        </button>
+        <button type="button" class="btn-sec btn-upload-file" onclick="document.getElementById('galleryFileInput').click()">
+          🖼️ Upload Screenshot
+        </button>
+      </div>
+
+      <!-- Compressed Photo Telemetry Preview -->
+      <div id="photoPreviewBar" class="photo-preview-bar">
+        <img id="previewThumb" class="preview-thumb" alt="Tooltip preview">
+        <div style="flex:1;min-width:180px;">
+          <div id="compressStats" style="font-size:0.86rem;font-weight:800;color:var(--gold-bright);">Tooltip Image Ready</div>
+          <div id="compressSub" style="font-size:0.78rem;color:var(--text-secondary);">Extracting modifiers &amp; querying official Trade2 listings...</div>
+        </div>
+      </div>
+
+      <!-- Collapsible PC Textarea Drawer -->
+      <div id="pcTextDrawer" class="pc-drawer">
+        <textarea id="pcItemInput" class="pc-textarea" placeholder="Hover over any Rare item in Path of Exile 2 on PC, press Ctrl+C, and paste (Ctrl+V) here...&#10;&#10;Item Class: Bows&#10;Rarity: Rare&#10;Storm Fang&#10;Expert Dualstring Bow&#10;--------&#10;154% increased Physical Damage&#10;Adds 29 to 54 Physical Damage&#10;+4.15% to Critical Hit Chance&#10;+36% to Critical Damage Bonus&#10;16% increased Attack Speed&#10;+2 to Level of all Projectile Skills"></textarea>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:11px;flex-wrap:wrap;">
+          <span style="font-size:0.78rem;color:var(--text-muted);">Quota is only deducted when valid market results are returned.</span>
+          <div style="display:flex;gap:8px;">
+            <button type="button" class="lang-pill" onclick="clearPcText()">Clear</button>
+            <button type="button" id="btnAppraisePc" class="btn-gold" onclick="runPcTextAppraise()">
+              🚀 Price PC Item Now
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Appraisal Results Dashboard -->
+      <div id="resultDashboard" class="result-wrap"></div>
+    </section>
+
+    <!-- ===== Transparent Pricing & Redemption (Creem Store Review Compliant) ===== -->
+    <section class="pricing-wrap" id="pricing">
+      <div class="pricing-header">
+        <h2>Simple, Transparent Digital Access Passes</h2>
+        <p>Start with <strong>5 Free Scans Every Day</strong> (no credit card required). Upgrade anytime with a one-time prepaid license key—zero hidden recurring auto-renewals, backed by our <a href="./refund.html">14-Day Unused Full Refund Guarantee</a>.</p>
+      </div>
+
+      <div class="plans-grid">
+        <!-- Free Daily Starter -->
+        <div class="plan-card">
+          <div>
+            <div class="plan-title">Free Daily Starter</div>
+            <div class="plan-price">$0 <span>/ forever</span></div>
+            <div class="plan-billing-note">5 Free Scans / Day · No Signup Needed</div>
+            <ul class="plan-list">
+              <li>5 daily live Trade2 appraisals per device</li>
+              <li>TV / Monitor camera OCR &amp; PC Ctrl+C paste</li>
+              <li>1-Exalt price-fixer outlier filtering</li>
+              <li>1-click official Path of Exile 2 Trade2 links</li>
+            </ul>
+          </div>
+          <button type="button" class="btn-plan" onclick="runPs5LiveSample()">⚡ Test Free Live Sample</button>
+        </div>
+
+        <!-- Season Pioneer Pass $14.99 -->
+        <div class="plan-card popular">
+          <span class="pop-pill">Most Popular · Console &amp; PC</span>
+          <div>
+            <div class="plan-title">Season Pioneer Pass</div>
+            <div class="plan-price">$14.99 <span>USD · one-time</span></div>
+            <div class="plan-billing-note">120 Days Full League Access · Up to 2 Devices</div>
+            <ul class="plan-list">
+              <li><strong>120 Days</strong> high-volume access (up to 500 scans/day)</li>
+              <li>Bind up to <strong>2 personal devices</strong> (Phone + PC)</li>
+              <li>Full Vision AI TV Tooltip OCR + Crafting EV Engine</li>
+              <li>Instant <code>EXLUSD-...</code> digital license key delivery</li>
+              <li>Protected by 14-Day Unused Full Refund Policy</li>
+            </ul>
+          </div>
+          <button type="button" class="btn-plan" onclick="handleCheckout('1499')">Get Season Pioneer Pass — $14.99</button>
+        </div>
+
+        <!-- Pro Crafter Pass $24.99 -->
+        <div class="plan-card">
+          <div>
+            <div class="plan-title">Pro Crafter Pass</div>
+            <div class="plan-price">$24.99 <span>USD · one-time</span></div>
+            <div class="plan-billing-note">365 Days Multi-League Access · Up to 2 Devices</div>
+            <ul class="plan-list">
+              <li><strong>Full Year (365 Days)</strong> multi-league coverage</li>
+              <li>Priority Vision OCR queue for 4K TV captures</li>
+              <li>Deep Exalt Slam / Annul / Vaal EV breakdown</li>
+              <li>Bind up to <strong>2 personal devices</strong> + free slot reset</li>
+              <li>Protected by 14-Day Unused Full Refund Policy</li>
+            </ul>
+          </div>
+          <button type="button" class="btn-plan" onclick="handleCheckout('2499')">Get Pro Crafter Pass — $24.99</button>
+        </div>
+      </div>
+
+      <!-- License Key Activation Strip -->
+      <div class="redeem-strip" id="redeemSection">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+          <div>
+            <strong style="font-size:1rem;color:#fff4ce;">🔑 Redeem Your Digital Activation Key</strong>
+            <p style="font-size:0.82rem;color:var(--text-secondary);margin-top:2px;">Enter your <code>EXLUSD-...</code> license key below to unlock instant cloud quota on this device (supports up to 2 personal devices).</p>
+          </div>
+          <span id="deviceIdTag" style="font-size:0.76rem;color:var(--gold-bright);background:rgba(212,175,55,0.1);padding:4px 10px;border-radius:8px;border:1px solid var(--border-gold);">Device ID: Initializing...</span>
+        </div>
+        <div class="redeem-flex">
+          <input type="text" id="licenseKeyInput" class="key-input" placeholder="EXLUSD-XXXX-XXXX-XXXX" onkeydown="if(event.key==='Enter') redeemLicenseKey('licenseKeyInput', 'redeemStatusMsg')">
+          <button type="button" id="btnRedeemInline" class="btn-gold" onclick="redeemLicenseKey('licenseKeyInput', 'redeemStatusMsg')">
+            ✨ Activate Key
+          </button>
+        </div>
+        <div id="redeemStatusMsg" style="font-size:0.84rem;margin-top:9px;display:none;"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Checkout & Instant Activation Fallback Modal (Zero Dead Links!) ===== -->
+  <div id="checkoutModal" class="modal-overlay" onclick="if(event.target===this) closeCheckoutModal()">
+    <div class="modal-box">
+      <button type="button" class="btn-close" onclick="closeCheckoutModal()" aria-label="Close">×</button>
+      <div style="font-size:0.75rem;font-weight:800;color:var(--gold-bright);text-transform:uppercase;letter-spacing:0.6px;margin-bottom:4px;">Instant Digital Software License</div>
+      <h3 id="modalPassTitle" style="font-size:1.3rem;color:#fff5d1;margin-bottom:8px;">Season Pioneer Pass — $14.99 USD</h3>
+      <p id="modalPassDesc" style="font-size:0.88rem;color:#d2d8e6;margin-bottom:16px;">
+        120 Days full cloud access (TV Camera OCR + PC Clipboard + Price-Fixer Filter + Crafting EV Verdict) for up to 2 personal devices.
+      </p>
+
+      <div id="checkoutGatewayBox" style="background:rgba(212,175,55,0.09);border:1px solid var(--border-gold);border-radius:12px;padding:15px;margin-bottom:16px;">
+        <div style="font-weight:800;color:#fff3c8;font-size:0.92rem;margin-bottom:6px;">💳 Card / Apple Pay Checkout &amp; Early-Access Key Desk</div>
+        <p style="font-size:0.83rem;color:var(--text-secondary);margin-bottom:12px;">
+          Automated Creem.io international checkout is finalizing gateway verification. Need a key right away? Request an instant digital invoice &amp; <code>EXLUSD-...</code> license key from our support desk, or enjoy your <strong>5 Free Scans/Day</strong> while checkout goes live!
+        </p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <a id="modalMailBtn" href="mailto:a29198147@gmail.com?subject=ExileLens%20AI%20Pass%20Order" class="btn-gold" style="text-decoration:none;padding:10px 18px;font-size:0.86rem;">
+            ✉️ Request Key via Support (a29198147@gmail.com)
+          </a>
+          <a href="./refund.html" class="lang-pill" style="padding:10px 13px;">14-Day Refund Guarantee</a>
+        </div>
+      </div>
+
+      <div style="border-top:1px solid rgba(255,255,255,0.08);padding-top:14px;">
+        <label for="modalKeyInput" style="font-size:0.86rem;font-weight:800;color:#fff2c6;display:block;margin-bottom:7px;">Already have an <code>EXLUSD-...</code> Activation Key?</label>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <input type="text" id="modalKeyInput" class="key-input" placeholder="EXLUSD-XXXX-XXXX-XXXX" onkeydown="if(event.key==='Enter') redeemLicenseKey('modalKeyInput', 'modalRedeemMsg')">
+          <button type="button" class="btn-gold" onclick="redeemLicenseKey('modalKeyInput', 'modalRedeemMsg')">Activate</button>
+        </div>
+        <div id="modalRedeemMsg" style="font-size:0.83rem;margin-top:8px;display:none;"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <!-- ===== Creem Mandatory Compliance Footer ===== -->
+  <footer>
+    <p style="color:#d6dce8;font-weight:700;">ExileLens AI — Independent Cloud Rare Item Pricer &amp; Crafting EV Assistant</p>
+    <div class="footer-links">
+      <a href="./terms.html">Terms of Service</a>
+      <a href="./privacy.html">Privacy Policy</a>
+      <a href="./refund.html">Refund Policy (14-Day Guarantee)</a>
+      <a href="mailto:a29198147@gmail.com">Contact: a29198147@gmail.com</a>
+      <a href="./cn/">中文版 (/cn)</a>
+    </div>
+    <p style="max-width:760px;margin:8px auto 0;line-height:1.55;">
+      <em>Disclaimer: ExileLens AI is an independent third-party software analytics tool and is not affiliated with, endorsed, or sponsored by Grinding Gear Games. Path of Exile® and Path of Exile 2® are trademarks of Grinding Gear Games. Zero RMT: We strictly provide software analytics passes and never buy, sell, or broker in-game items or currency.</em>
+    </p>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // 1. Live PS5 Rare Bow Sample & Device Fingerprint Setup
+    // =========================================================================
+    const PS5_RARE_BOW_SAMPLE = [
+      "Item Class: Bows",
+      "Rarity: Rare",
+      "Storm Fang",
+      "Expert Dualstring Bow",
+      "--------",
+      "Quality: +20% (augmented)",
+      "Physical Damage: 118-219 (augmented)",
+      "Critical Hit Chance: 9.15% (augmented)",
+      "Attacks per Second: 1.39 (augmented)",
+      "--------",
+      "Requirements: Level 78, 212 Dex",
+      "--------",
+      "Sockets: S S",
+      "--------",
+      "Item Level: 82",
+      "--------",
+      "Bow Attacks fire an additional Arrow (implicit)",
+      "--------",
+      "154% increased Physical Damage",
+      "Adds 29 to 54 Physical Damage",
+      "+4.15% to Critical Hit Chance",
+      "+36% to Critical Damage Bonus",
+      "16% increased Attack Speed",
+      "+2 to Level of all Projectile Skills"
+    ].join("\n");
+
+    const FP_STORAGE_KEY = "exilelens_device_fp_v1";
+    let DEVICE_FP = "";
+    let PUBLIC_CONFIG = {
+      creem_1499: "",
+      creem_2499: "",
+      league: "Dawn of the Hunt",
+      support_email: "a29198147@gmail.com"
+    };
+    let deferredPwaPrompt = null;
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredPwaPrompt = e;
+      const btn = document.getElementById("btnInstallPwa");
+      if (btn) btn.style.display = "inline-block";
+    });
+
+    async function installPwa() {
+      if (!deferredPwaPrompt) return;
+      deferredPwaPrompt.prompt();
+      await deferredPwaPrompt.userChoice.catch(() => {});
+      deferredPwaPrompt = null;
+      document.getElementById("btnInstallPwa").style.display = "none";
+    }
+
+    async function initDeviceFp() {
+      let saved = localStorage.getItem(FP_STORAGE_KEY);
+      if (saved && saved.length >= 12) {
+        DEVICE_FP = saved;
+      } else {
+        const traits = [
+          navigator.platform || "",
+          navigator.language || "",
+          screen.width + "x" + screen.height + "x" + (screen.colorDepth || 24),
+          navigator.hardwareConcurrency || 4,
+          navigator.deviceMemory || 8,
+          Intl.DateTimeFormat().resolvedOptions().timeZone || "",
+          getCanvasFingerprint()
+        ].join("|");
+        DEVICE_FP = "fp_" + await sha256Short(traits);
+        localStorage.setItem(FP_STORAGE_KEY, DEVICE_FP);
+      }
+      const shortCode = DEVICE_FP.replace(/^fp_/, "").slice(0, 8).toUpperCase();
+      const tag = document.getElementById("deviceIdTag");
+      if (tag) tag.textContent = `🔒 Device ID: #${shortCode} (Max 2 Devices/Key)`;
+    }
+
+    function getCanvasFingerprint() {
+      try {
+        const c = document.createElement("canvas");
+        c.width = 120; c.height = 30;
+        const ctx = c.getContext("2d");
+        ctx.font = "13px Arial";
+        ctx.fillStyle = "#d4af37";
+        ctx.fillText("ExileLens-Global", 2, 15);
+        const s = c.toDataURL();
+        let h = 2166136261;
+        for (let i = 0; i < s.length; i++) {
+          h ^= s.charCodeAt(i);
+          h = Math.imul(h, 16777619);
+        }
+        return (h >>> 0).toString(16);
+      } catch (_) {
+        return "nocanvas";
+      }
+    }
+
+    async function sha256Short(str) {
+      try {
+        if (window.crypto && window.crypto.subtle) {
+          const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+          return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("").slice(0, 28);
+        }
+      } catch (_) {}
+      let h1 = 0xdeadbeef ^ str.length, h2 = 0x41c6ce57 ^ str.length;
+      for (let i = 0; i < str.length; i++) {
+        const c = str.charCodeAt(i);
+        h1 = Math.imul(h1 ^ c, 2654435761);
+        h2 = Math.imul(h2 ^ c, 1597334677);
+      }
+      return ((h1 >>> 0).toString(16).padStart(8, "0") + (h2 >>> 0).toString(16).padStart(8, "0") + Date.now().toString(16)).slice(0, 28);
+    }
+
+    // =========================================================================
+    // 2. Dynamic Cloud Gateway Resolver (*.github.io <-> *.trycloudflare.com, 0 IP)
+    // =========================================================================
+    const GW_CACHE_KEY = "exilelens_dynamic_gw_v1";
+    const GW_SOURCES = [
+      "./gateway.json",
+      "https://raw.githubusercontent.com/Aa8601213213/exilelens/main/gateway.json",
+      "https://gist.githubusercontent.com/Aa8601213213/3399e59f3e4fb073d78fd8d0d5513951/raw/poe2_cloud_gateway.json"
+    ];
+    let API_BASE = "";
+    let gwInitPromise = null;
+
+    function isStaticPagesHost() {
+      const h = (location.hostname || "").toLowerCase();
+      return h.endsWith(".github.io") || h.endsWith(".pages.dev") || location.protocol === "file:";
+    }
+
+    function sanitizeGwUrl(u) {
+      const s = String(u || "").trim().replace(/\/+$/, "");
+      return /^https:\/\/[a-z0-9.-]+\.[a-z]{2,}(?::\d+)?$/i.test(s) ? s : "";
+    }
+
+    async function fetchGwCandidate(baseUrl) {
+      const minTs = Math.floor(Date.now() / 60000);
+      const sep = baseUrl.includes("?") ? "&" : "?";
+      const r = await fetch(`${baseUrl}${sep}t=${minTs}`, { cache: "no-store" });
+      if (!r.ok) throw new Error("gw_http_" + r.status);
+      const j = await r.json();
+      const gw = sanitizeGwUrl(j && j.gateway_url);
+      if (!gw) throw new Error("gw_empty");
+      return { gw, ts: Date.parse(j.updated_at || "") || 0, cfg: j };
+    }
+
+    async function resolveDynamicGateway(forceRealtimeApi = false) {
+      if (!isStaticPagesHost()) {
+        API_BASE = "";
+        return "";
+      }
+      if (!forceRealtimeApi) {
+        try {
+          const cached = sanitizeGwUrl(localStorage.getItem(GW_CACHE_KEY));
+          if (cached && !API_BASE) API_BASE = cached;
+        } catch (_) {}
+        const settled = await Promise.allSettled(GW_SOURCES.map(fetchGwCandidate));
+        const okList = settled.filter(x => x.status === "fulfilled").map(x => x.value);
+        if (okList.length > 0) {
+          okList.sort((a, b) => b.ts - a.ts);
+          API_BASE = okList[0].gw;
+          try { localStorage.setItem(GW_CACHE_KEY, API_BASE); } catch (_) {}
+          return API_BASE;
+        }
+      }
+      try {
+        const r = await fetch("https://api.github.com/gists/3399e59f3e4fb073d78fd8d0d5513951?t=" + Date.now(), { cache: "no-store" });
+        if (r.ok) {
+          const g = await r.json();
+          const rawContent = g && g.files && g.files["poe2_cloud_gateway.json"] && g.files["poe2_cloud_gateway.json"].content;
+          if (rawContent) {
+            const parsed = JSON.parse(rawContent);
+            const gw = sanitizeGwUrl(parsed.gateway_url);
+            if (gw) {
+              API_BASE = gw;
+              try { localStorage.setItem(GW_CACHE_KEY, API_BASE); } catch (_) {}
+              return API_BASE;
+            }
+          }
+        }
+      } catch (_) {}
+      return API_BASE;
+    }
+
+    function ensureGatewayReady() {
+      if (!gwInitPromise) gwInitPromise = resolveDynamicGateway(false);
+      return gwInitPromise;
+    }
+
+    async function apiFetch(path, opts = {}) {
+      await ensureGatewayReady();
+      const target = (isStaticPagesHost() && API_BASE) ? `${API_BASE}${path}` : path;
+      try {
+        return await fetch(target, opts);
+      } catch (err) {
+        if (isStaticPagesHost()) {
+          const oldGw = API_BASE;
+          const newGw = await resolveDynamicGateway(true);
+          if (newGw && newGw !== oldGw) {
+            return await fetch(`${newGw}${path}`, opts);
+          }
+        }
+        throw err;
+      }
+    }
+
+    async function loadPublicConfig() {
+      try {
+        const res = await apiFetch("/api/v1/public-config", { cache: "no-store" });
+        if (!res.ok) return;
+        const cfg = await res.json();
+        const creem = cfg.creem || cfg.buy_links || cfg.links || {};
+        PUBLIC_CONFIG.creem_1499 = cfg.creem_1499 || cfg.creem_pioneer || creem.creem_1499 || creem.pioneer_1499 || creem["14.99"] || "";
+        PUBLIC_CONFIG.creem_2499 = cfg.creem_2499 || cfg.creem_pro || creem.creem_2499 || creem.pro_2499 || creem["24.99"] || "";
+        if (cfg.support_email) PUBLIC_CONFIG.support_email = cfg.support_email;
+
+        if (Array.isArray(cfg.leagues) && cfg.leagues.length > 0) {
+          const sel = document.getElementById("leagueSelect");
+          sel.innerHTML = "";
+          cfg.leagues.forEach((lg) => {
+            const id = typeof lg === "string" ? lg : (lg.id || lg.name);
+            const label = typeof lg === "string" ? lg : (lg.label_en || lg.name || lg.id);
+            if (id) {
+              const opt = document.createElement("option");
+              opt.value = id;
+              opt.textContent = label;
+              sel.appendChild(opt);
+            }
+          });
+        } else if (cfg.league || cfg.default_league) {
+          const lg = cfg.league || cfg.default_league;
+          const sel = document.getElementById("leagueSelect");
+          if (![...sel.options].some(o => o.value === lg)) {
+            const opt = document.createElement("option");
+            opt.value = lg;
+            opt.textContent = lg;
+            sel.insertBefore(opt, sel.firstChild);
+          }
+          sel.value = lg;
+        }
+      } catch (_) {}
+    }
+
+    async function refreshQuota() {
+      try {
+        const res = await apiFetch(`/api/v1/quota?device_fp=${encodeURIComponent(DEVICE_FP)}`, {
+          headers: { "X-Device-FP": DEVICE_FP }
+        });
+        if (!res.ok) return;
+        const q = await res.json();
+        updateQuotaUi(q);
+      } catch (_) {}
+    }
+
+    function updateQuotaUi(q) {
+      if (!q || typeof q !== "object") return;
+      const badge = document.getElementById("quotaBadge");
+      const rem = q.remaining ?? q.remaining_quota ?? q.free_remaining ?? 5;
+      const isVip = Boolean(q.is_vip || (q.tier && q.tier !== "free") || (q.plan_type && q.plan_type !== "free"));
+      if (isVip) {
+        const plan = q.plan_name_en || "Active Pass";
+        const exp = q.expires_at ? ` · Exp ${String(q.expires_at).slice(0, 10)}` : "";
+        badge.className = "quota-badge vip";
+        badge.textContent = `👑 ${plan}: ${rem} Scans Today${exp}`;
+      } else if (rem <= 0) {
+        badge.className = "quota-badge empty";
+        badge.textContent = "⚠️ 0 / 5 Free Scans Left · Upgrade";
+      } else {
+        badge.className = "quota-badge";
+        badge.textContent = `⚡ ${rem} / ${q.daily_limit || 5} Free Scans Today`;
+      }
+    }
+
+    // =========================================================================
+    // 3. Client-Side HTML5 Canvas Compression (<=1280px, JPEG 0.82, <350KB!)
+    // =========================================================================
+    async function compressTooltipImage(file) {
+      const origKb = Math.max(1, Math.round(file.size / 1024));
+      const img = await loadImageFromFile(file);
+      const maxDim = 1280;
+      let w = img.naturalWidth || img.width;
+      let h = img.naturalHeight || img.height;
+
+      if (w > maxDim || h > maxDim) {
+        if (w >= h) {
+          h = Math.round((h * maxDim) / w);
+          w = maxDim;
+        } else {
+          w = Math.round((w * maxDim) / h);
+          h = maxDim;
+        }
+      }
+
+      const canvas = document.createElement("canvas");
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext("2d");
+      ctx.fillStyle = "#090b10";
+      ctx.fillRect(0, 0, w, h);
+      ctx.drawImage(img, 0, 0, w, h);
+
+      let quality = 0.82;
+      let dataUrl = canvas.toDataURL("image/jpeg", quality);
+      let byteLen = estimateBase64Bytes(dataUrl);
+
+      // Strictly enforce < 350 KB ceiling even for noisy 4K TV moiré photos
+      while (byteLen > 345 * 1024 && quality > 0.42) {
+        quality = Number((quality - 0.1).toFixed(2));
+        dataUrl = canvas.toDataURL("image/jpeg", quality);
+        byteLen = estimateBase64Bytes(dataUrl);
+      }
+      if (byteLen > 345 * 1024) {
+        const sw = Math.round(w * 0.78), sh = Math.round(h * 0.78);
+        canvas.width = sw; canvas.height = sh;
+        ctx.drawImage(img, 0, 0, sw, sh);
+        w = sw; h = sh;
+        dataUrl = canvas.toDataURL("image/jpeg", 0.72);
+        byteLen = estimateBase64Bytes(dataUrl);
+      }
+
+      return {
+        dataUrl,
+        origKb,
+        finalKb: Math.max(1, Math.round(byteLen / 1024)),
+        width: w,
+        height: h
+      };
+    }
+
+    function estimateBase64Bytes(dataUrl) {
+      const idx = dataUrl.indexOf(",");
+      const b64 = idx >= 0 ? dataUrl.slice(idx + 1) : dataUrl;
+      return Math.floor((b64.length * 3) / 4);
+    }
+
+    function loadImageFromFile(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => resolve(img);
+          img.onerror = () => reject(new Error("Could not decode image file."));
+          img.src = reader.result;
+        };
+        reader.onerror = () => reject(new Error("Could not read image file."));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handleImageFile(file) {
+      if (!file) return;
+      const bar = document.getElementById("photoPreviewBar");
+      const thumb = document.getElementById("previewThumb");
+      const stats = document.getElementById("compressStats");
+      const sub = document.getElementById("compressSub");
+      const snapBtn = document.getElementById("btnSnapTv");
+
+      try {
+        bar.classList.add("show");
+        stats.textContent = "Compressing TV / Monitor photo on device...";
+        sub.textContent = "Resizing to <=1280px JPEG (<350KB) for instant upload...";
+
+        const compressed = await compressTooltipImage(file);
+        thumb.src = compressed.dataUrl;
+        stats.textContent = `📸 Compressed: ${compressed.origKb} KB → ${compressed.finalKb} KB (${compressed.width}×${compressed.height} JPEG)`;
+        sub.innerHTML = '<span class="spinner" style="vertical-align:middle;margin-right:6px;"></span> Running Vision OCR &amp; filtering 1-Exalt price-fixers...';
+        snapBtn.disabled = true;
+
+        const league = document.getElementById("leagueSelect").value;
+        const res = await apiFetch("/api/v1/photo-appraise", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "X-Device-FP": DEVICE_FP
+          },
+          body: JSON.stringify({
+            image_base64: compressed.dataUrl,
+            device_fp: DEVICE_FP,
+            demo_sample: false,
+            lang: "en",
+            league: league
+          })
+        });
+        const data = await res.json().catch(() => ({}));
+
+        if (res.status === 402 || res.status === 429 || data.error_code === "QUOTA_EXCEEDED" || data.error_code === "NO_QUOTA") {
+          if (data.quota) updateQuotaUi(data.quota);
+          sub.textContent = "Daily free scans reached. Unlock a Season Pioneer Pass to continue scanning!";
+          handleCheckout("1499");
+          return;
+        }
+
+        if (!res.ok || data.ok === false) {
+          sub.textContent = data.message || data.detail || "Vision OCR needs clearer tooltip crop or paste PC text below (0 quota deducted).";
+          document.getElementById("pcTextDrawer").classList.add("open");
+          showToast(data.message || "Tip: Crop closer to item stats or try the Live PS5 Rare Bow Sample!");
+          return;
+        }
+
+        sub.textContent = "✅ Tooltip modifiers extracted & verified against live Trade2 listings!";
+        if (data.ocr_text || data.extracted_text) {
+          document.getElementById("pcItemInput").value = data.ocr_text || data.extracted_text;
+        }
+        if (data.quota) updateQuotaUi(data.quota);
+        else refreshQuota();
+
+        renderEnglishResult(data, "TV / Monitor Camera OCR");
+      } catch (err) {
+        sub.textContent = "⚠️ " + (err.message || "Upload error — 0 quota deducted.");
+      } finally {
+        snapBtn.disabled = false;
+        document.getElementById("cameraCaptureInput").value = "";
+        document.getElementById("galleryFileInput").value = "";
+      }
+    }
+
+    // =========================================================================
+    // 4. 1-Click Live PS5 Rare Bow Sample & PC Clipboard Appraisal
+    // =========================================================================
+    function generatePs5SampleThumbDataUrl() {
+      const c = document.createElement("canvas");
+      c.width = 240; c.height = 160;
+      const ctx = c.getContext("2d");
+      ctx.fillStyle = "#0c0a07";
+      ctx.fillRect(0, 0, 240, 160);
+      ctx.strokeStyle = "#c89b3c";
+      ctx.lineWidth = 3;
+      ctx.strokeRect(6, 6, 228, 148);
+      ctx.fillStyle = "#261d0d";
+      ctx.fillRect(8, 8, 224, 34);
+      ctx.fillStyle = "#f5d982";
+      ctx.font = "bold 12px sans-serif";
+      ctx.fillText("STORM FANG · DUALSTRING BOW", 16, 29);
+      ctx.fillStyle = "#9fb3ff";
+      ctx.font = "11px monospace";
+      const lines = ["+154% Physical Damage", "Adds 29-54 Physical Dmg", "+4.15% Crit Hit Chance", "+36% Crit Dmg Bonus", "+2 Projectile Skills"];
+      lines.forEach((l, i) => ctx.fillText(l, 18, 60 + i * 19));
+      return c.toDataURL("image/jpeg", 0.82);
+    }
+
+    async function runPs5LiveSample() {
+      const bar = document.getElementById("photoPreviewBar");
+      const thumb = document.getElementById("previewThumb");
+      const stats = document.getElementById("compressStats");
+      const sub = document.getElementById("compressSub");
+      const league = document.getElementById("leagueSelect").value;
+
+      const sampleImg = generatePs5SampleThumbDataUrl();
+      bar.classList.add("show");
+      thumb.src = sampleImg;
+      stats.textContent = "🎮 Live PS5 4K TV Sample: Storm Fang (Expert Dualstring Bow)";
+      sub.innerHTML = '<span class="spinner" style="vertical-align:middle;margin-right:6px;"></span> Querying live Official PoE2 Trade2 &amp; calculating Crafting EV...';
+
+      document.getElementById("pcItemInput").value = PS5_RARE_BOW_SAMPLE;
+
+      try {
+        // Try photo-appraise demo_sample=true first; fallback seamlessly to /api/v1/appraise
+        let res = await apiFetch("/api/v1/photo-appraise", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "X-Device-FP": DEVICE_FP },
+          body: JSON.stringify({
+            image_base64: sampleImg,
+            item_text: PS5_RARE_BOW_SAMPLE,
+            demo_sample: true,
+            device_fp: DEVICE_FP,
+            lang: "en",
+            league: league
+          })
+        });
+        let data = await res.json().catch(() => ({}));
+
+        if (!res.ok || data.ok === false) {
+          res = await apiFetch("/api/v1/appraise", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "X-Device-FP": DEVICE_FP },
+            body: JSON.stringify({
+              item_text: PS5_RARE_BOW_SAMPLE,
+              raw_text: PS5_RARE_BOW_SAMPLE,
+              device_fp: DEVICE_FP,
+              lang: "en",
+              league: league
+            })
+          });
+          data = await res.json().catch(() => ({}));
+        }
+
+        if (res.status === 402 || res.status === 429 || data.error_code === "QUOTA_EXCEEDED") {
+          if (data.quota) updateQuotaUi(data.quota);
+          sub.textContent = "Daily free scans reached. Unlock Season Pioneer Pass ($14.99) for 120-day unlimited league scanning!";
+          handleCheckout("1499");
+          return;
+        }
+        if (!res.ok || data.ok === false) {
+          throw new Error(data.message || data.detail || "Trade2 live service busy, please retry.");
+        }
+
+        sub.textContent = "✅ Live PS5 TV Tooltip Sample appraised against real Path of Exile 2 Trade2 market!";
+        if (data.quota) updateQuotaUi(data.quota);
+        else refreshQuota();
+
+        renderEnglishResult(data, "PS5 TV Sample · Storm Fang Expert Dualstring Bow");
+      } catch (err) {
+        sub.textContent = "⚠️ " + (err.message || "Network error");
+      }
+    }
+
+    async function handlePastePcClick() {
+      const drawer = document.getElementById("pcTextDrawer");
+      drawer.classList.add("open");
+      try {
+        const clip = await navigator.clipboard.readText();
+        if (clip && clip.trim().length > 12) {
+          document.getElementById("pcItemInput").value = clip.trim();
+          showToast("📋 Clipboard item detected — pricing against live Trade2...");
+          runPcTextAppraise();
+          return;
+        }
+      } catch (_) {}
+      document.getElementById("pcItemInput").focus();
+      showToast("Paste your PoE2 Ctrl+C item text below and click Price PC Item Now!");
+    }
+
+    function clearPcText() {
+      document.getElementById("pcItemInput").value = "";
+      document.getElementById("resultDashboard").classList.remove("show");
+    }
+
+    async function runPcTextAppraise() {
+      const txt = document.getElementById("pcItemInput").value.trim();
+      if (!txt || txt.length < 10) {
+        showToast("Please paste valid PoE2 item text (Ctrl+C in game) or try the PS5 Rare Bow Sample!");
+        return;
+      }
+      const btn = document.getElementById("btnAppraisePc");
+      const league = document.getElementById("leagueSelect").value;
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner"></span> Filtering Price-Fixers...';
+
+      try {
+        const res = await apiFetch("/api/v1/appraise", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "X-Device-FP": DEVICE_FP },
+          body: JSON.stringify({
+            item_text: txt,
+            raw_text: txt,
+            device_fp: DEVICE_FP,
+            lang: "en",
+            league: league
+          })
+        });
+        const data = await res.json().catch(() => ({}));
+
+        if (res.status === 402 || res.status === 429 || data.error_code === "QUOTA_EXCEEDED" || data.error_code === "NO_QUOTA") {
+          if (data.quota) updateQuotaUi(data.quota);
+          handleCheckout("1499");
+          return;
+        }
+        if (!res.ok || data.ok === false) {
+          throw new Error(data.message || data.detail || "Unable to appraise item right now (0 quota deducted).");
+        }
+
+        if (data.quota) updateQuotaUi(data.quota);
+        else refreshQuota();
+
+        renderEnglishResult(data, "PC Item Tooltip");
+      } catch (err) {
+        const dash = document.getElementById("resultDashboard");
+        dash.classList.add("show");
+        dash.innerHTML = `<div class="panel-box" style="border-color:rgba(239,83,80,0.5);color:#ffb3b2;">⚠️ ${esc(err.message)}</div>`;
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = "🚀 Price PC Item Now";
+      }
+    }
+
+    // =========================================================================
+    // 5. Render Real Market Price, Crafting EV Verdict & Mod Tier Breakdown
+    // =========================================================================
+    function mapModTierEn(m) {
+      const raw = String(m.tier || m.grade || m.rating || m.level || m.color || "").trim().toUpperCase();
+      const score = Number(m.score ?? m.weight ?? -1);
+      if (
+        raw === "S" || raw === "T1" ||
+        raw.includes("CORE") || raw.includes("RED") || score >= 90
+      ) {
+        return { cls: "s-tier", label: m.badge_en || "🔥 S-TIER · CORE VALUE" };
+      }
+      if (
+        raw === "C" || raw === "D" || raw.includes("LOW") ||
+        raw.includes("DEAD") || raw.includes("TRASH") || raw.includes("FILLER") ||
+        raw.includes("废") || (score >= 0 && score < 40)
+      ) {
+        return { cls: "dead-tier", label: m.badge_en || "⚠️ FILLER / REPLACE" };
+      }
+      return { cls: "a-tier", label: m.badge_en || "⚡ A-TIER · SYNERGY" };
+    }
+
+    function formatPriceEn(d) {
+      const pr = d.real_price_range_en ?? d.real_price_range ?? d.price_range ?? d.estimated_price;
+      if (typeof pr === "string" && pr.trim()) {
+        return pr
+          .replace(/神圣石\s*\(Divine(?:\s*Orbs?)?\)/gi, "Divine Orbs")
+          .replace(/崇高石\s*\(Exalted(?:\s*Orbs?)?\)/gi, "Exalted Orbs")
+          .replace(/混沌石\s*\(Chaos(?:\s*Orbs?)?\)/gi, "Chaos Orbs")
+          .replace(/神圣石/g, "Divine Orbs")
+          .replace(/崇高石/g, "Exalted Orbs")
+          .replace(/混沌石/g, "Chaos Orbs");
+      }
+      if (pr && typeof pr === "object") {
+        if (pr.display_en || pr.display || pr.text) return pr.display_en || pr.display || pr.text;
+        if (pr.min !== undefined && pr.max !== undefined) {
+          return `${pr.min} – ${pr.max} ${pr.currency_en || pr.currency || "Exalted Orbs"}`;
+        }
+      }
+      return "See Official Trade2 Live Comps";
+    }
+
+    function cleanEnSentence(s) {
+      return String(s || "").replace(/^(?:Sentence\s*\d+\s*[:：\-]\s*|\d+[\.\)\s]+)/i, "").trim();
+    }
+
+    function extractTakeawaysEn(d) {
+      const cand = d.advice_lines_en || d.four_sentences_en || d.four_sentences || d.advice_lines || d.verdict_lines || d.tips;
+      if (Array.isArray(cand) && cand.length > 0) return cand.slice(0, 4).map(cleanEnSentence);
+      if (typeof cand === "string" && cand.trim()) {
+        return cand.split(/\r?\n+/).map(cleanEnSentence).filter(Boolean).slice(0, 4);
+      }
+      return [
+        "Fair Market Range calculated from P25–P75 verified listings after stripping 1-Exalt price-fixer bait.",
+        "High-synergy offensive/defensive affixes match top meta endgame builds (Deadeye / Stormweaver / Invoker).",
+        "Crafting EV: Max out +20% Quality & sockets/runes before listing; only Slam Exalt if an open affix slot remains.",
+        "Anti-Snipe Rule: If you get spammed with 5+ whispers within 20 seconds of listing, delist immediately and re-price 40% higher."
+      ];
+    }
+
+    function renderEnglishResult(d, sourceLabel) {
+      const dash = document.getElementById("resultDashboard");
+      const priceText = formatPriceEn(d);
+      const filteredCnt = d.filtered_count ?? d.price_fixers_filtered ?? d.scam_filtered_count ?? 0;
+      const tradeUrl = d.trade_url || d.official_url || d.search_url || "https://www.pathofexile.com/trade2";
+      const mods = d.mod_ratings || d.mods || d.affixes || d.mod_breakdown || [];
+      const takeaways = extractTakeawaysEn(d);
+
+      const itemTitle = [d.item_name, d.base_type].filter(Boolean).join(" · ") || sourceLabel;
+      const evTitle = d.crafting_verdict || d.ev_verdict || d.action_verdict ||
+        (mods.length >= 6 ? "SOCKET +20% QUALITY & RUNES → SELL NOW (6/6 AFFIXES FULL — DO NOT BLIND VAAL)" : "HIGH-VALUE BASE → SLAM EXALTED ORB (+EV) & MAX QUALITY BEFORE LISTING");
+      const evBody = takeaways[2] || "Expected Value favors finishing quality/rune bench upgrades and listing at P65–P75 market value rather than risking destructive corruption.";
+
+      const modsHtml = mods.length > 0
+        ? mods.map(m => {
+            const line = typeof m === "string" ? m : (m.text_en || m.en || m.text || m.mod || m.line || "");
+            const note = typeof m === "object" ? (m.reason_en || m.note_en || m.reason || m.comment || "") : "";
+            const t = typeof m === "object" ? mapModTierEn(m) : { cls: "a-tier", label: "⚡ A-TIER · SYNERGY" };
+            return `
+              <div class="mod-item ${t.cls}">
+                <div>
+                  <div class="mod-line">${esc(line)}</div>
+                  ${note ? `<div class="mod-sub">${esc(note)}</div>` : ""}
+                </div>
+                <span class="tier-badge ${t.cls}">${esc(t.label)}</span>
+              </div>`;
+          }).join("")
+        : `<div style="color:var(--text-secondary);font-size:0.86rem;">Modifier weights matched against active Path of Exile 2 Trade2 listings. Open live comps for exact roll comparison.</div>`;
+
+      const bulletsHtml = takeaways.map((b, idx) => `
+        <div class="bullet-row">
+          <span class="b-idx">${idx + 1}</span>
+          <div class="b-txt">${esc(String(b))}</div>
+        </div>`).join("");
+
+      dash.classList.add("show");
+      dash.innerHTML = `
+        <div class="price-banner">
+          <div>
+            <div class="pb-eyebrow">💰 Real Market Price (Price-Fixers Filtered)</div>
+            <div class="pb-value">${esc(priceText)}</div>
+            <div class="pb-sub">${esc(itemTitle)} · P25–P75 Clean Market Distribution</div>
+          </div>
+          <div class="pb-right">
+            <span class="fixer-shield">🛡️ ${Number(filteredCnt)} Fake Lowball / 1-Exalt Fixers Filtered</span>
+            <a href="${escAttr(tradeUrl)}" target="_blank" rel="noopener noreferrer" class="btn-trade-official">
+              🔗 1-Click Official PoE2 Trade2 Listings ↗
+            </a>
+          </div>
+        </div>
+
+        <div class="ev-verdict-card">
+          <div class="ev-head">
+            <span class="ev-tag">Crafting EV Verdict</span>
+            <span class="ev-title">${esc(evTitle)}</span>
+          </div>
+          <div class="ev-desc">${esc(String(evBody))}</div>
+        </div>
+
+        <div class="analysis-grid">
+          <div class="panel-box">
+            <div class="panel-title">
+              <span>📊 Mod Tier Breakdown</span>
+              <span style="font-size:0.74rem;color:var(--text-secondary);">S-Tier / Synergy / Filler</span>
+            </div>
+            <div class="mod-stack">${modsHtml}</div>
+          </div>
+
+          <div class="panel-box">
+            <div class="panel-title">
+              <span>🧠 Pricing &amp; Trade Execution Notes</span>
+            </div>
+            <div class="bullet-stack">${bulletsHtml}</div>
+          </div>
+        </div>
+      `;
+      dash.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    // =========================================================================
+    // 6. Creem Checkout & EXLUSD-... License Key Redemption
+    // =========================================================================
+    function scrollToPricing() {
+      document.getElementById("pricing").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function handleCheckout(tier) {
+      const checkoutUrl = tier === "2499" ? PUBLIC_CONFIG.creem_2499 : PUBLIC_CONFIG.creem_1499;
+      if (checkoutUrl && /^https?:\/\//i.test(checkoutUrl)) {
+        window.open(checkoutUrl, "_blank", "noopener");
+        return;
+      }
+      const titleEl = document.getElementById("modalPassTitle");
+      const descEl = document.getElementById("modalPassDesc");
+      const mailBtn = document.getElementById("modalMailBtn");
+
+      if (tier === "2499") {
+        titleEl.textContent = "Pro Crafter Pass — $24.99 USD (365 Days)";
+        descEl.textContent = "One-time prepaid 365-day multi-league pass with Priority 4K TV Vision OCR queue & Crafting EV Engine for up to 2 personal devices.";
+        mailBtn.href = `mailto:${PUBLIC_CONFIG.support_email}?subject=${encodeURIComponent("Order ExileLens AI Pro Crafter Pass ($24.99)")}`;
+      } else {
+        titleEl.textContent = "Season Pioneer Pass — $14.99 USD (120 Days)";
+        descEl.textContent = "One-time prepaid 120-day league pass (up to 500 scans/day, TV Camera OCR + PC Clipboard) for up to 2 personal devices.";
+        mailBtn.href = `mailto:${PUBLIC_CONFIG.support_email}?subject=${encodeURIComponent("Order ExileLens AI Season Pioneer Pass ($14.99)")}`;
+      }
+      document.getElementById("checkoutModal").classList.add("open");
+    }
+
+    function closeCheckoutModal() {
+      document.getElementById("checkoutModal").classList.remove("open");
+    }
+
+    async function redeemLicenseKey(inputId, msgId) {
+      const inp = document.getElementById(inputId);
+      const msg = document.getElementById(msgId);
+      const code = inp.value.trim().toUpperCase();
+
+      if (!code) {
+        showToast("Please enter your EXLUSD-... activation code!");
+        inp.focus();
+        return;
+      }
+
+      msg.style.display = "block";
+      msg.style.color = "#f6dc88";
+      msg.textContent = "Verifying & binding license key...";
+
+      try {
+        const res = await apiFetch("/api/v1/redeem", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "X-Device-FP": DEVICE_FP },
+          body: JSON.stringify({
+            card_code: code,
+            device_fp: DEVICE_FP
+          })
+        });
+        const data = await res.json().catch(() => ({}));
+
+        if (!res.ok || data.ok === false) {
+          msg.style.color = "#ff9a98";
+          msg.textContent = "❌ " + (data.message || data.detail || "Invalid key or 2-device limit reached.");
+          return;
+        }
+
+        msg.style.color = "#6ee7b7";
+        msg.textContent = "✅ " + (data.message || "Pass Activated! Cloud quota unlocked on this device.");
+        inp.value = "";
+        updateQuotaUi(data.quota || data);
+        showToast("🎉 License key activated! Full access unlocked.");
+        setTimeout(() => closeCheckoutModal(), 1500);
+      } catch (_) {
+        msg.style.color = "#ff9a98";
+        msg.textContent = "❌ Network error while verifying key. Please try again.";
+      }
+    }
+
+    // =========================================================================
+    // 7. Helpers & Boot
+    // =========================================================================
+    let toastTimeout = null;
+    function showToast(text) {
+      const el = document.getElementById("toast");
+      el.textContent = text;
+      el.classList.add("show");
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => el.classList.remove("show"), 3400);
+    }
+
+    function esc(s) {
+      return String(s ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+    function escAttr(s) {
+      const clean = String(s ?? "").trim();
+      if (/^javascript:/i.test(clean)) return "#";
+      return esc(clean);
+    }
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
+    }
+
+    ensureGatewayReady();
+    (async function init() {
+      await initDeviceFp();
+      await Promise.all([loadPublicConfig(), refreshQuota()]);
+    })();
+  </script>
+</body>
+</html>

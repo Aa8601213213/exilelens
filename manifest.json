@@ -1,0 +1,34 @@
+{
+  "name": "ExileLens AI — PoE2 Console & PC Rare Pricer",
+  "short_name": "ExileLens AI",
+  "description": "Instant Path of Exile 2 Rare Item Appraiser, TV Tooltip Camera Scanner & Price-Fixer Filter for PS5, Xbox & PC.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#08090d",
+  "theme_color": "#c89b3c",
+  "categories": ["games", "utilities", "productivity"],
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Snap TV / Monitor Tooltip",
+      "short_name": "Snap Tooltip",
+      "url": "./#snap",
+      "icons": [{ "src": "./icon.svg", "sizes": "192x192", "type": "image/svg+xml" }]
+    },
+    {
+      "name": "中文版 · 黄装估价与搜装",
+      "short_name": "流放慧眼中文版",
+      "url": "./cn/",
+      "icons": [{ "src": "./icon.svg", "sizes": "192x192", "type": "image/svg+xml" }]
+    }
+  ]
+}

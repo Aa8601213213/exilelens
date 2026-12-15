@@ -1,0 +1,2284 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>流放慧眼 AI (ExileLens) —《流放之路2》云端黄装防卖亏估价 &amp; 国际服大白话中文搜装</title>
+  <meta name="description" content="美国原生云专线直连《流放2》国际服官方集市，自动剔除黑商1崇高钓鱼假单，4句大白话算清黄装真实神圣价与做装期望，支持大白话中文一键直达国际服英文集市。">
+  <link rel="icon" href="../icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="../manifest.json">
+  <meta name="theme-color" content="#0b0d13">
+  <style>
+    :root {
+      --bg-void: #07080c;
+      --bg-panel: #0f121a;
+      --bg-card: #151924;
+      --bg-input: #0b0e15;
+      --gold-bright: #f5d982;
+      --gold-main: #d4af37;
+      --gold-deep: #8c6a1e;
+      --gold-glow: rgba(212, 175, 55, 0.28);
+      --crimson: #e04f4f;
+      --crimson-bg: rgba(224, 79, 79, 0.14);
+      --amber: #f5b942;
+      --amber-bg: rgba(245, 185, 66, 0.14);
+      --emerald: #34d399;
+      --emerald-bg: rgba(52, 211, 153, 0.13);
+      --text-primary: #eef0f6;
+      --text-secondary: #a4adbf;
+      --text-muted: #6c7589;
+      --border-gold: rgba(212, 175, 55, 0.28);
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+      background:
+        radial-gradient(ellipse 80% 45% at 50% -8%, rgba(212, 175, 55, 0.14), transparent 65%),
+        radial-gradient(ellipse 50% 35% at 90% 15%, rgba(168, 45, 34, 0.08), transparent 60%),
+        var(--bg-void);
+      color: var(--text-primary);
+      min-height: 100vh;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--gold-bright); text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; }
+
+    /* ===== Top Status & Navigation Bar ===== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(9, 11, 17, 0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-gold);
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.5);
+    }
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 11px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+    .brand-logo {
+      width: 34px;
+      height: 34px;
+      filter: drop-shadow(0 0 8px rgba(212, 175, 55, 0.4));
+    }
+    .brand-title {
+      font-size: 1.12rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #fff3c4 0%, #e4be57 55%, #b88728 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: 0.5px;
+    }
+    .brand-sub {
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+      display: block;
+      margin-top: -2px;
+    }
+
+    .status-strip {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: rgba(52, 211, 153, 0.1);
+      border: 1px solid rgba(52, 211, 153, 0.32);
+      color: #6ee7b7;
+    }
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #34d399;
+      box-shadow: 0 0 8px #34d399;
+      animation: pulseDot 2s infinite;
+    }
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+
+    .quota-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      background: rgba(212, 175, 55, 0.14);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      color: var(--gold-bright);
+    }
+    .quota-pill.vip {
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.28), rgba(168, 95, 20, 0.28));
+      border-color: #f5d982;
+      color: #fff7d6;
+    }
+    .quota-pill.empty {
+      background: var(--crimson-bg);
+      border-color: rgba(224, 79, 79, 0.55);
+      color: #ff8b8b;
+    }
+
+    .btn-unlock-top {
+      background: linear-gradient(135deg, #f6dc8b 0%, #d4af37 55%, #a5791d 100%);
+      color: #140f05;
+      border: none;
+      padding: 7px 15px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.83rem;
+      box-shadow: 0 0 18px rgba(212, 175, 55, 0.35);
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .btn-unlock-top:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 22px rgba(245, 217, 130, 0.55);
+    }
+
+    .lang-switch {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.03);
+      transition: border-color 0.15s, color 0.15s;
+    }
+    .lang-switch:hover {
+      border-color: var(--gold-main);
+      color: var(--gold-bright);
+    }
+
+    /* ===== Hero Header ===== */
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 26px 18px 72px;
+    }
+    .hero {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 14px;
+      border-radius: 999px;
+      background: rgba(212, 175, 55, 0.1);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      color: var(--gold-bright);
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    .hero h1 {
+      font-size: clamp(1.55rem, 3.3vw, 2.35rem);
+      font-weight: 900;
+      line-height: 1.25;
+      letter-spacing: -0.3px;
+      background: linear-gradient(180deg, #ffffff 0%, #f5df99 70%, #c99c33 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 10px;
+    }
+    .hero p {
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+    .hero p strong { color: var(--gold-bright); }
+
+    /* ===== League & Workbench Tabs ===== */
+    .workbench-shell {
+      background: linear-gradient(180deg, rgba(22, 26, 38, 0.95), rgba(13, 16, 24, 0.98));
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 236, 170, 0.12);
+      overflow: hidden;
+    }
+    .tabs-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(9, 11, 17, 0.78);
+      border-bottom: 1px solid var(--border-gold);
+      padding: 10px 16px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .tab-buttons {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      padding: 10px 20px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.18s;
+    }
+    .tab-btn:hover {
+      color: var(--text-primary);
+      background: rgba(212, 175, 55, 0.08);
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.24), rgba(140, 106, 30, 0.18));
+      border-color: var(--gold-main);
+      color: var(--gold-bright);
+      box-shadow: 0 0 20px rgba(212, 175, 55, 0.18);
+    }
+    .tab-badge {
+      font-size: 0.7rem;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(224, 79, 79, 0.22);
+      color: #ff9c9c;
+      border: 1px solid rgba(224, 79, 79, 0.4);
+    }
+
+    .league-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+    .league-select {
+      background: var(--bg-input);
+      color: var(--gold-bright);
+      border: 1px solid var(--border-gold);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      outline: none;
+    }
+
+    .tab-pane {
+      display: none;
+      padding: 22px;
+    }
+    .tab-pane.active { display: block; }
+
+    /* ===== Tab 1: Appraiser Controls ===== */
+    .quick-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .sample-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .sample-label {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+    .btn-sample {
+      background: rgba(212, 175, 55, 0.1);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      color: var(--gold-bright);
+      padding: 7px 13px;
+      border-radius: 9px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      transition: all 0.15s;
+    }
+    .btn-sample:hover {
+      background: rgba(212, 175, 55, 0.22);
+      transform: translateY(-1px);
+    }
+
+    .btn-clipboard {
+      background: rgba(52, 211, 153, 0.13);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      color: #6ee7b7;
+      padding: 8px 15px;
+      border-radius: 9px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s;
+    }
+    .btn-clipboard:hover {
+      background: rgba(52, 211, 153, 0.24);
+    }
+
+    .item-textarea {
+      width: 100%;
+      min-height: 185px;
+      background: var(--bg-input);
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      color: #f3e3b2;
+      font-family: "JetBrains Mono", Consolas, "Courier New", monospace;
+      font-size: 0.88rem;
+      line-height: 1.55;
+      resize: vertical;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .item-textarea:focus {
+      border-color: var(--gold-bright);
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.15);
+    }
+    .item-textarea::placeholder {
+      color: var(--text-muted);
+      font-family: -apple-system, BlinkMacSystemFont, "Microsoft YaHei", sans-serif;
+    }
+
+    .action-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+    .hint-text {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+    .btn-group-right {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      padding: 11px 16px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+    .btn-ghost:hover { color: var(--text-primary); border-color: rgba(255, 255, 255, 0.2); }
+
+    .btn-primary-gold {
+      background: linear-gradient(135deg, #fbe296 0%, #d9b13b 52%, #a87b1c 100%);
+      color: #130e04;
+      border: none;
+      padding: 12px 26px;
+      border-radius: 11px;
+      font-size: 0.98rem;
+      font-weight: 900;
+      letter-spacing: 0.3px;
+      box-shadow: 0 6px 24px rgba(212, 175, 55, 0.35);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.15s, box-shadow 0.15s, opacity 0.15s;
+    }
+    .btn-primary-gold:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 30px rgba(245, 217, 130, 0.52);
+    }
+    .btn-primary-gold:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    /* ===== Results Panel (Shared / Appraise) ===== */
+    .result-box {
+      margin-top: 22px;
+      border-top: 1px solid var(--border-gold);
+      padding-top: 22px;
+      animation: fadeSlide 0.25s ease-out;
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .price-hero-card {
+      background: linear-gradient(135deg, rgba(32, 25, 13, 0.92), rgba(17, 20, 30, 0.96));
+      border: 1px solid rgba(245, 217, 130, 0.45);
+      border-radius: var(--radius-md);
+      padding: 20px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+      position: relative;
+      overflow: hidden;
+    }
+    .price-hero-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 15% 50%, rgba(245, 217, 130, 0.12), transparent 55%);
+      pointer-events: none;
+    }
+    .price-label {
+      font-size: 0.82rem;
+      color: var(--gold-bright);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin-bottom: 4px;
+    }
+    .price-value {
+      font-size: clamp(1.6rem, 3.2vw, 2.3rem);
+      font-weight: 900;
+      color: #fff5d1;
+      text-shadow: 0 0 22px rgba(212, 175, 55, 0.45);
+      line-height: 1.2;
+    }
+    .price-sub {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      margin-top: 5px;
+    }
+    .anti-scam-badges {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+    }
+    .scam-shield-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: rgba(224, 79, 79, 0.16);
+      border: 1px solid rgba(224, 79, 79, 0.48);
+      color: #ff9e9e;
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+    .btn-trade-jump {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      border: 1px solid rgba(147, 197, 253, 0.4);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.9rem;
+      box-shadow: 0 6px 20px rgba(37, 99, 235, 0.35);
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .btn-trade-jump:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 25px rgba(59, 130, 246, 0.55);
+      text-decoration: none;
+    }
+
+    .result-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 1fr;
+      gap: 16px;
+    }
+    @media (max-width: 860px) {
+      .result-grid { grid-template-columns: 1fr; }
+      .anti-scam-badges { align-items: flex-start; }
+    }
+
+    .sub-panel {
+      background: rgba(12, 15, 23, 0.85);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 18px;
+    }
+    .sub-panel-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--gold-bright);
+      margin-bottom: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .legend-inline {
+      display: flex;
+      gap: 6px;
+      font-size: 0.72rem;
+      font-weight: 600;
+    }
+    .mod-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .mod-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.025);
+      border-left: 3px solid var(--text-muted);
+    }
+    .mod-row.tier-red {
+      border-left-color: #ff5e5e;
+      background: linear-gradient(90deg, rgba(224, 79, 79, 0.12), rgba(255, 255, 255, 0.02));
+    }
+    .mod-row.tier-yellow {
+      border-left-color: #f5b942;
+      background: linear-gradient(90deg, rgba(245, 185, 66, 0.1), rgba(255, 255, 255, 0.02));
+    }
+    .mod-row.tier-green {
+      border-left-color: #34d399;
+      background: linear-gradient(90deg, rgba(52, 211, 153, 0.08), rgba(255, 255, 255, 0.02));
+    }
+    .mod-text {
+      font-size: 0.88rem;
+      color: #ebeef7;
+      font-weight: 600;
+    }
+    .mod-note {
+      font-size: 0.77rem;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+    .mod-pill {
+      white-space: nowrap;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .mod-pill.red {
+      background: rgba(224, 79, 79, 0.2);
+      color: #ff9494;
+      border: 1px solid rgba(224, 79, 79, 0.45);
+    }
+    .mod-pill.yellow {
+      background: rgba(245, 185, 66, 0.18);
+      color: #fcd377;
+      border: 1px solid rgba(245, 185, 66, 0.45);
+    }
+    .mod-pill.green {
+      background: rgba(52, 211, 153, 0.16);
+      color: #6ee7b7;
+      border: 1px solid rgba(52, 211, 153, 0.4);
+    }
+
+    .advice-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+    .advice-item {
+      display: flex;
+      gap: 11px;
+      padding: 11px 13px;
+      border-radius: 10px;
+      background: rgba(212, 175, 55, 0.055);
+      border: 1px solid rgba(212, 175, 55, 0.18);
+    }
+    .advice-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #f5d982, #b88728);
+      color: #151004;
+      font-weight: 900;
+      font-size: 0.8rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .advice-body {
+      font-size: 0.89rem;
+      color: #e9ecf4;
+      line-height: 1.55;
+    }
+
+    /* ===== Tab 2: NL Chinese Search ===== */
+    .nl-search-bar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .nl-input {
+      flex: 1;
+      min-width: 240px;
+      background: var(--bg-input);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      border-radius: 12px;
+      padding: 14px 18px;
+      color: #fff5d6;
+      font-size: 1rem;
+      outline: none;
+    }
+    .nl-input:focus {
+      border-color: var(--gold-bright);
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.16);
+    }
+    .capsule-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 13px;
+    }
+    .capsule-btn {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      color: #e4d3a1;
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.81rem;
+      font-weight: 600;
+      transition: all 0.15s;
+    }
+    .capsule-btn:hover {
+      background: rgba(212, 175, 55, 0.18);
+      border-color: var(--gold-bright);
+      color: #fff;
+    }
+
+    .cards-grid-6 {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+    .market-item-card {
+      background: linear-gradient(180deg, rgba(24, 28, 40, 0.95), rgba(14, 17, 26, 0.98));
+      border: 1px solid rgba(212, 175, 55, 0.26);
+      border-radius: 12px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      position: relative;
+    }
+    .market-item-card.is-fixer {
+      border-color: rgba(224, 79, 79, 0.55);
+      background: linear-gradient(180deg, rgba(45, 18, 22, 0.9), rgba(17, 14, 18, 0.96));
+    }
+    .mic-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      padding-bottom: 9px;
+    }
+    .mic-name {
+      font-weight: 800;
+      color: var(--gold-bright);
+      font-size: 0.93rem;
+    }
+    .mic-base {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+    .mic-price {
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: rgba(212, 175, 55, 0.18);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      color: #fff2c2;
+      font-weight: 900;
+      font-size: 0.86rem;
+      white-space: nowrap;
+    }
+    .mic-stats {
+      list-style: none;
+      font-size: 0.82rem;
+      color: #cfd6e6;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .mic-stats li::before {
+      content: "◆ ";
+      color: var(--gold-main);
+      font-size: 0.7rem;
+    }
+    .mic-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      padding-top: 6px;
+      border-top: 1px dashed rgba(255, 255, 255, 0.06);
+    }
+    .fixer-tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: rgba(224, 79, 79, 0.25);
+      color: #ff9c9c;
+      font-weight: 800;
+      font-size: 0.73rem;
+    }
+
+    /* ===== Inline Pricing Section ===== */
+    .pricing-section {
+      margin-top: 42px;
+    }
+    .section-head {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+    .section-head h2 {
+      font-size: 1.5rem;
+      color: #fff3cc;
+      margin-bottom: 6px;
+    }
+    .section-head p {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+    .tier-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    @media (max-width: 860px) {
+      .tier-grid { grid-template-columns: 1fr; }
+    }
+    .tier-card {
+      background: linear-gradient(180deg, rgba(21, 25, 36, 0.96), rgba(12, 15, 22, 0.98));
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: var(--radius-lg);
+      padding: 22px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      transition: transform 0.18s, border-color 0.18s;
+    }
+    .tier-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--gold-main);
+    }
+    .tier-card.featured {
+      border: 2px solid var(--gold-bright);
+      background: linear-gradient(180deg, rgba(36, 29, 14, 0.95), rgba(15, 18, 27, 0.98));
+      box-shadow: 0 14px 40px rgba(212, 175, 55, 0.22);
+    }
+    .ribbon {
+      position: absolute;
+      top: -12px;
+      right: 18px;
+      background: linear-gradient(135deg, #ffe38f, #d4af37);
+      color: #171104;
+      font-size: 0.75rem;
+      font-weight: 900;
+      padding: 3px 12px;
+      border-radius: 999px;
+      box-shadow: 0 4px 12px rgba(212, 175, 55, 0.4);
+    }
+    .tier-name {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: #fff2c6;
+    }
+    .tier-price {
+      font-size: 2.1rem;
+      font-weight: 900;
+      color: var(--gold-bright);
+      margin: 8px 0 4px;
+    }
+    .tier-price span {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+    .tier-pitch {
+      font-size: 0.82rem;
+      color: #6ee7b7;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    .tier-features {
+      list-style: none;
+      font-size: 0.85rem;
+      color: #d2d8e6;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-bottom: 18px;
+    }
+    .tier-features li::before {
+      content: "✓ ";
+      color: var(--gold-bright);
+      font-weight: 900;
+    }
+    .btn-tier {
+      width: 100%;
+      padding: 11px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      border: 1px solid var(--gold-main);
+      background: rgba(212, 175, 55, 0.14);
+      color: var(--gold-bright);
+      transition: all 0.15s;
+    }
+    .tier-card.featured .btn-tier, .btn-tier:hover {
+      background: linear-gradient(135deg, #fbe296, #d4af37);
+      color: #151004;
+      border-color: transparent;
+    }
+
+    /* ===== Cloud Card Unlock & Redeem Modal ===== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 5, 9, 0.82);
+      backdrop-filter: blur(8px);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-y: auto;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      width: 100%;
+      max-width: 720px;
+      background: linear-gradient(180deg, #171c29 0%, #0e111a 100%);
+      border: 1px solid rgba(245, 217, 130, 0.45);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.85);
+      position: relative;
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 1.1rem;
+    }
+    .modal-close:hover { color: #fff; }
+
+    .modal-tier-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 16px 0;
+    }
+    @media (max-width: 560px) {
+      .modal-tier-tabs { grid-template-columns: 1fr; }
+    }
+    .m-tier-opt {
+      padding: 12px;
+      border-radius: 11px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.03);
+      text-align: left;
+      color: var(--text-primary);
+      position: relative;
+    }
+    .m-tier-opt.selected {
+      border: 2px solid var(--gold-bright);
+      background: rgba(212, 175, 55, 0.15);
+    }
+    .m-tier-opt .t-tag {
+      font-size: 0.7rem;
+      color: #161104;
+      background: var(--gold-bright);
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-weight: 900;
+      float: right;
+    }
+
+    .pay-qr-box {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 20px;
+      align-items: center;
+      background: rgba(8, 10, 16, 0.85);
+      border: 1px solid var(--border-gold);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+    @media (max-width: 580px) {
+      .pay-qr-box { grid-template-columns: 1fr; text-align: center; }
+    }
+    .qr-frame {
+      width: 186px;
+      height: 186px;
+      margin: 0 auto;
+      background: #ffffff;
+      padding: 10px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+    }
+    .redeem-box {
+      background: rgba(212, 175, 55, 0.07);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .redeem-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+    .redeem-input {
+      flex: 1;
+      min-width: 210px;
+      background: var(--bg-input);
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      border-radius: 9px;
+      padding: 11px 14px;
+      color: #fff6d6;
+      font-family: "JetBrains Mono", Consolas, monospace;
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1a2130;
+      border: 1px solid var(--gold-bright);
+      color: #fff6d9;
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.75);
+      z-index: 200;
+      display: none;
+    }
+    .toast.show { display: block; }
+
+    .spinner {
+      width: 16px;
+      height: 16px;
+      border: 2px solid rgba(20, 15, 5, 0.25);
+      border-top-color: currentColor;
+      border-radius: 50%;
+      display: inline-block;
+      animation: spin 0.7s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    footer {
+      text-align: center;
+      padding: 28px 18px 44px;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== Top Navigation & Quota Status ===== -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-wrap">
+        <img src="../icon.svg" alt="流放慧眼 AI" class="brand-logo">
+        <div>
+          <span class="brand-title">流放慧眼 AI · ExileLens</span>
+          <span class="brand-sub">《流放2》云端黄装防卖亏鉴宝 &amp; 国际服中文直搜</span>
+        </div>
+      </div>
+
+      <div class="status-strip">
+        <span class="live-pill" title="洛杉矶云节点实时直连 pathofexile.com/trade2">
+          <span class="live-dot"></span>
+          国际服实时集市 + 黑商 1E 钓鱼单自动剔除
+        </span>
+        <span id="quotaBadge" class="quota-pill">🎁 免费试用：剩余 5 / 5 次</span>
+        <button type="button" class="btn-unlock-top" onclick="openUnlockModal('199')">⚡ 解锁畅查 / 兑换卡密</button>
+        <a href="../" class="lang-switch" title="Switch to English Console &amp; PC Camera Edition">EN / 主机拍屏版</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== Main Container ===== -->
+  <main class="container">
+    <section class="hero">
+      <div class="hero-eyebrow">🛡️ 告别 1 崇高石黑商脚本骗局 · 新设备默认免费送 5 次真查价</div>
+      <h1>黄装别再当废铁卖亏！1.5 秒算清真实神圣价</h1>
+      <p>直连《流放之路2》国际服实时在售池，<strong>自动剔除前排 1E 钓鱼假单</strong>，红黄绿逐条评级词缀含金量，4 句大白话告诉你<strong>值多少、谁在买、要不要继续砸石头做装</strong>。</p>
+    </section>
+
+    <!-- ===== Dual Core Workbench ===== -->
+    <section class="workbench-shell">
+      <div class="tabs-header">
+        <div class="tab-buttons">
+          <button type="button" id="tabBtnAppraise" class="tab-btn active" onclick="switchTab('appraise')">
+            🔍 黄装防卖亏 AI 估价
+            <span class="tab-badge">防 1E 钓鱼</span>
+          </button>
+          <button type="button" id="tabBtnSearch" class="tab-btn" onclick="switchTab('search')">
+            🌐 国际服大白话中文搜装
+            <span class="tab-badge" style="background:rgba(52,211,153,0.18);color:#6ee7b7;border-color:rgba(52,211,153,0.4);">1.5秒直达</span>
+          </button>
+        </div>
+
+        <div class="league-bar">
+          <label for="leagueSelect">当前交易赛季：</label>
+          <select id="leagueSelect" class="league-select">
+            <option value="Dawn of the Hunt">Dawn of the Hunt (当前赛季)</option>
+            <option value="Standard">Standard (永久标准)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- ===== TAB 1: 黄装防卖亏 AI 估价 ===== -->
+      <div id="paneAppraise" class="tab-pane active">
+        <div class="quick-bar">
+          <div class="sample-group">
+            <span class="sample-label">⚡ 没开游戏？1 秒体验真黄装爽感：</span>
+            <button type="button" class="btn-sample" onclick="loadSampleAndRun('bow')">🏹 体验样例1：极品双暴物理双弦弓</button>
+            <button type="button" class="btn-sample" onclick="loadSampleAndRun('boots')">🥾 体验样例2：35移速高护盾三抗鞋</button>
+          </div>
+          <button type="button" class="btn-clipboard" onclick="pasteFromClipboard()">
+            📋 一键读取剪贴板并估价
+          </button>
+        </div>
+
+        <textarea id="itemTextInput" class="item-textarea" placeholder="在《流放之路2》游戏内鼠标指着装备按 Ctrl+C（支持国服/汉化中文文本 或 国际服英文原文），然后点上方【一键读取剪贴板】或在此 Ctrl+V 粘贴...&#10;&#10;示例格式：&#10;稀有度: 稀有&#10;风暴之弦 专家双弦弓&#10;--------&#10;物理伤害提高 148%&#10;附加 28 - 52 物理伤害&#10;暴击率提高 +4.1%&#10;暴击伤害加成 +35%&#10;攻击速度提高 16%&#10;投射物技能等级 +2"></textarea>
+
+        <div class="action-row">
+          <span class="hint-text">💡 仅在成功查出真实集市结果后扣 1 次额度，报错或空输入绝不扣次。</span>
+          <div class="btn-group-right">
+            <button type="button" class="btn-ghost" onclick="clearAppraise()">清空</button>
+            <button type="button" id="btnRunAppraise" class="btn-primary-gold" onclick="runAppraise()">
+              🚀 立即去钓鱼 AI 估价
+            </button>
+          </div>
+        </div>
+
+        <!-- Appraisal Result Output -->
+        <div id="appraiseResult" class="result-box" style="display:none;"></div>
+      </div>
+
+      <!-- ===== TAB 2: 国际服大白话中文搜装 ===== -->
+      <div id="paneSearch" class="tab-pane">
+        <div class="nl-search-bar">
+          <input type="text" id="nlQueryInput" class="nl-input" placeholder="直接输大白话需求，如：5神圣以内高暴击大弓 / 30移速双抗高血鞋..." onkeydown="if(event.key==='Enter') runNlSearch()">
+          <button type="button" id="btnRunSearch" class="btn-primary-gold" onclick="runNlSearch()">
+            🔍 1.5 秒搜国际服真单
+          </button>
+        </div>
+
+        <div class="capsule-row">
+          <span class="sample-label">🔥 热门淘货一键点选：</span>
+          <button type="button" class="capsule-btn" onclick="pickCapsule('5神圣以内高暴击大弓')">🏹 5神圣以内高暴击大弓</button>
+          <button type="button" class="capsule-btn" onclick="pickCapsule('30移速双抗高血鞋')">🥾 30移速双抗高血鞋</button>
+          <button type="button" class="capsule-btn" onclick="pickCapsule('加2法术等级高精魂法杖')">✨ 加2法术等级高精魂法杖</button>
+          <button type="button" class="capsule-btn" onclick="pickCapsule('100崇高以内高护盾双抗头冠')">🛡️ 100崇高以内高护盾双抗头冠</button>
+          <button type="button" class="capsule-btn" onclick="pickCapsule('高物理伤害加4近战等级双手锤')">🔨 高物理伤害加4近战等级双手锤</button>
+        </div>
+
+        <!-- NL Search Result Output -->
+        <div id="searchResult" class="result-box" style="display:none;"></div>
+      </div>
+    </section>
+
+    <!-- ===== High-Conversion Cloud Pass Pricing Strip ===== -->
+    <section class="pricing-section" id="pricingSection">
+      <div class="section-head">
+        <h2>💎 少卖亏一件极品黄装，直接赚回十张月卡</h2>
+        <p>微信 / 支付宝扫码自动发码 · 云端硬件绑机防群聊盗刷 · 激活即刻畅查</p>
+      </div>
+
+      <div class="tier-grid">
+        <!-- Tier 1: ¥9.9 -->
+        <div class="tier-card">
+          <div>
+            <div class="tier-name">⚡ 破冰体验卡</div>
+            <div class="tier-price">¥9.9 <span>/ 200 次全功能</span></div>
+            <div class="tier-pitch">低门槛尝鲜 · 90 天超长有效</div>
+            <ul class="tier-features">
+              <li>含 200 次黄装 AI 鉴宝 + 中文直搜</li>
+              <li>黑商 1E 钓鱼假单自动剔除</li>
+              <li>词缀红黄绿评级 &amp; 做装建议</li>
+              <li>支持绑定自己 2 台设备</li>
+            </ul>
+          </div>
+          <button type="button" class="btn-tier" onclick="openUnlockModal('99')">扫码秒发卡密 · ¥9.9</button>
+        </div>
+
+        <!-- Tier 2: ¥19.9 Featured -->
+        <div class="tier-card featured">
+          <span class="ribbon">🔥 92% 刷图党首选</span>
+          <div>
+            <div class="tier-name">👑 畅刷黄金月卡（主推）</div>
+            <div class="tier-price">¥19.9 <span>/ 30 天畅查</span></div>
+            <div class="tier-pitch">折合每天仅 6 毛钱 · 少卖亏 1 件赚回十张卡！</div>
+            <ul class="tier-features">
+              <li>30 天不限次畅查（每日 300 次保护上限）</li>
+              <li>6 词缀黄装智能降维匹配真实成交区间</li>
+              <li>国际服大白话中文一键生成英文集市链接</li>
+              <li>支持绑定自己 2 台电脑（家里+笔记本通用）</li>
+            </ul>
+          </div>
+          <button type="button" class="btn-tier" onclick="openUnlockModal('199')">立即解锁 30 天畅查 · ¥19.9</button>
+        </div>
+
+        <!-- Tier 3: ¥39.9 -->
+        <div class="tier-card">
+          <div>
+            <div class="tier-name">🏆 赛季毕业通行证</div>
+            <div class="tier-price">¥39.9 <span>/ 120 天全赛季</span></div>
+            <div class="tier-pitch">整赛季无忧 · 日均仅 3 毛 3</div>
+            <ul class="tier-features">
+              <li>120 天覆盖完整赛季（每日 500 次高配额度）</li>
+              <li>双端通用（网页端 + 油猴集市增强脚本直通）</li>
+              <li>支持绑定自己 2 台电脑（家里+网吧/公司）</li>
+              <li>优先享用最新热门 BD 词缀权重库</li>
+            </ul>
+          </div>
+          <button type="button" class="btn-tier" onclick="openUnlockModal('399')">解锁全赛季毕业卡 · ¥39.9</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Unlock & Card Redemption Modal ===== -->
+  <div id="unlockModal" class="modal-backdrop" onclick="if(event.target===this) closeUnlockModal()">
+    <div class="modal-card">
+      <button type="button" class="modal-close" onclick="closeUnlockModal()" aria-label="关闭">×</button>
+      <h3 style="font-size:1.28rem;color:#fff4ce;">⚡ 解锁流放慧眼 AI 云端畅查 &amp; 卡密激活</h3>
+      <p id="modalQuotaBanner" style="font-size:0.85rem;color:var(--text-secondary);margin-top:4px;">
+        选择下方任一卡种，微信/支付宝扫码付款后页面当场自动显示卡密，粘贴到下方即可秒激活！
+      </p>
+
+      <div class="modal-tier-tabs">
+        <button type="button" id="mOpt99" class="m-tier-opt" onclick="selectModalTier('99')">
+          <div style="font-weight:800;font-size:0.92rem;color:#fff2c6;">体验卡 · ¥9.9</div>
+          <div style="font-size:0.78rem;color:var(--text-secondary);margin-top:3px;">200 次鉴宝+中文搜装 (90天)</div>
+        </button>
+        <button type="button" id="mOpt199" class="m-tier-opt selected" onclick="selectModalTier('199')">
+          <span class="t-tag">主推</span>
+          <div style="font-weight:800;font-size:0.92rem;color:#fff2c6;">黄金月卡 · ¥19.9</div>
+          <div style="font-size:0.78rem;color:#6ee7b7;margin-top:3px;">30天畅查 · 折每天仅6毛钱</div>
+        </button>
+        <button type="button" id="mOpt399" class="m-tier-opt" onclick="selectModalTier('399')">
+          <div style="font-weight:800;font-size:0.92rem;color:#fff2c6;">赛季卡 · ¥39.9</div>
+          <div style="font-size:0.78rem;color:var(--text-secondary);margin-top:3px;">120天全赛季 · 支持绑2台电脑</div>
+        </button>
+      </div>
+
+      <div class="pay-qr-box">
+        <div>
+          <div id="qrContainer" class="qr-frame"></div>
+          <div style="text-align:center;font-size:0.74rem;color:var(--text-secondary);margin-top:7px;">微信 / 支付宝手机扫码秒发码</div>
+        </div>
+        <div>
+          <div id="selTierTitle" style="font-size:1.1rem;font-weight:900;color:var(--gold-bright);margin-bottom:6px;">
+            👑 畅刷黄金月卡 — ¥19.9（30 天畅查）
+          </div>
+          <p id="selTierDesc" style="font-size:0.85rem;color:#d3d9e6;margin-bottom:14px;">
+            少卖亏一件高暴双弦弓或高盾抗性鞋，直接赚回十张月卡！付款后面包多自动弹出 `CLD199-...` 卡密，无需等待人工发货。
+          </p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+            <a id="btnOpenBuyLink" href="#" target="_blank" rel="noopener" class="btn-primary-gold" style="text-decoration:none;padding:10px 20px;font-size:0.9rem;">
+              💳 一键打开购买发卡页 ↗
+            </a>
+            <span id="buyLinkHint" style="font-size:0.76rem;color:var(--text-muted);">电脑端可直接点此跳转支付宝/微信扫码</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Instant Redemption Box -->
+      <div class="redeem-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
+          <strong style="font-size:0.92rem;color:#fff2c6;">🔑 已有卡密？在此输入立即绑定激活：</strong>
+          <span id="deviceFpLabel" style="font-size:0.75rem;color:var(--text-secondary);">🔒 云端防盗刷：每卡最多绑 2 台本人设备</span>
+        </div>
+        <div class="redeem-row">
+          <input type="text" id="redeemCodeInput" class="redeem-input" placeholder="粘贴卡密，如 CLD199-XXXX-XXXX-XXXX" onkeydown="if(event.key==='Enter') submitRedeem()">
+          <button type="button" id="btnRedeemSubmit" class="btn-primary-gold" style="padding:10px 22px;" onclick="submitRedeem()">
+            ✨ 立即激活
+          </button>
+        </div>
+        <div id="redeemMsg" style="font-size:0.83rem;margin-top:8px;display:none;"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <footer>
+    <p><strong>流放慧眼 AI (ExileLens)</strong> — 独立第三方《流放之路2》玩家社区估价与集市检索辅助工具，与 Grinding Gear Games 无关联。</p>
+    <p style="margin-top:6px;">
+      <a href="../">English Console &amp; PC Edition</a> &nbsp;·&nbsp;
+      <a href="../terms.html">服务条款 (Terms)</a> &nbsp;·&nbsp;
+      <a href="../privacy.html">隐私政策 (Privacy)</a> &nbsp;·&nbsp;
+      <a href="../refund.html">退款保障 (Refund)</a> &nbsp;·&nbsp;
+      客服邮箱：<a href="mailto:a29198147@gmail.com">a29198147@gmail.com</a>
+    </p>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // 1. 真黄装一键体验样例库 (PoE2 Ctrl+C 原生格式)
+    // =========================================================================
+    const SAMPLES = {
+      bow: [
+        "物品类别: 弓",
+        "稀有度: 稀有",
+        "风暴獠牙",
+        "专家双弦弓",
+        "--------",
+        "品质: +20% (augmented)",
+        "物理伤害: 118-219 (augmented)",
+        "暴击率: 9.15% (augmented)",
+        "每秒攻击次数: 1.39 (augmented)",
+        "--------",
+        "需求: 等级 78, 212 敏捷",
+        "--------",
+        "插槽: S S",
+        "--------",
+        "物品等级: 82",
+        "--------",
+        "弓攻击发射额外箭矢 (implicit)",
+        "--------",
+        "该装备的物理伤害提高 154%",
+        "附加 29 至 54 物理伤害",
+        "暴击率提高 +4.15%",
+        "攻击暴击伤害加成 +36%",
+        "攻击速度提高 16%",
+        "所有投射物技能的等级 +2"
+      ].join("\n"),
+      boots: [
+        "物品类别: 鞋子",
+        "稀有度: 稀有",
+        "虚空行者",
+        "专家羽毛便鞋",
+        "--------",
+        "品质: +20% (augmented)",
+        "能量护盾: 312 (augmented)",
+        "--------",
+        "需求: 等级 75, 142 智慧",
+        "--------",
+        "物品等级: 81",
+        "--------",
+        "移动速度提高 35%",
+        "最大能量护盾 +118",
+        "该装备的能量护盾提高 76%",
+        "最大魔力 +96",
+        "火焰抗性 +39%",
+        "闪电抗性 +37%"
+      ].join("\n")
+    };
+
+    // =========================================================================
+    // 2. 硬件指纹生成与持久化 (防群聊百人白嫖，绑定最多2台设备)
+    // =========================================================================
+    const FP_KEY = "exilelens_device_fp_v1";
+    let DEVICE_FP = "";
+    let PUBLIC_CONFIG = {
+      mbd_99: "",
+      mbd_199: "",
+      mbd_399: "",
+      fallback_mbd: "",
+      league: "Dawn of the Hunt",
+      support_email: "a29198147@gmail.com"
+    };
+    let CURRENT_MODAL_TIER = "199";
+
+    async function initDeviceFp() {
+      let saved = localStorage.getItem(FP_KEY);
+      if (saved && saved.length >= 12) {
+        DEVICE_FP = saved;
+      } else {
+        const raw = [
+          navigator.platform || "",
+          navigator.language || "",
+          screen.width + "x" + screen.height + "x" + (screen.colorDepth || 24),
+          navigator.hardwareConcurrency || 4,
+          navigator.deviceMemory || 8,
+          Intl.DateTimeFormat().resolvedOptions().timeZone || "",
+          getCanvasHash()
+        ].join("|");
+        DEVICE_FP = "fp_" + await sha256Hex(raw);
+        localStorage.setItem(FP_KEY, DEVICE_FP);
+      }
+      const shortId = DEVICE_FP.replace(/^fp_/, "").slice(0, 8).toUpperCase();
+      const el = document.getElementById("deviceFpLabel");
+      if (el) el.textContent = "🔒 本机识别码 #" + shortId + "（每卡支持绑 2 台常用电脑）";
+    }
+
+    function getCanvasHash() {
+      try {
+        const c = document.createElement("canvas");
+        c.width = 120; c.height = 30;
+        const ctx = c.getContext("2d");
+        ctx.textBaseline = "top";
+        ctx.font = "13px Arial";
+        ctx.fillStyle = "#d4af37";
+        ctx.fillText("ExileLens-PoE2", 2, 2);
+        const d = c.toDataURL();
+        let h = 2166136261;
+        for (let i = 0; i < d.length; i++) {
+          h ^= d.charCodeAt(i);
+          h = Math.imul(h, 16777619);
+        }
+        return (h >>> 0).toString(16);
+      } catch (_) {
+        return "nocanvas";
+      }
+    }
+
+    async function sha256Hex(str) {
+      try {
+        if (window.crypto && window.crypto.subtle) {
+          const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+          return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("").slice(0, 28);
+        }
+      } catch (_) {}
+      let h1 = 0xdeadbeef ^ str.length, h2 = 0x41c6ce57 ^ str.length;
+      for (let i = 0; i < str.length; i++) {
+        const ch = str.charCodeAt(i);
+        h1 = Math.imul(h1 ^ ch, 2654435761);
+        h2 = Math.imul(h2 ^ ch, 1597334677);
+      }
+      return ((h1 >>> 0).toString(16).padStart(8, "0") + (h2 >>> 0).toString(16).padStart(8, "0") + Date.now().toString(16)).slice(0, 28);
+    }
+
+    // =========================================================================
+    // 3. 纯原生 ISO-18004 二维码矢量生成器 (0 外部 CDN 依赖，<1ms 高清出码)
+    // =========================================================================
+    function generateQrSvg(text, sizePx = 166) {
+      if (!text) return "";
+      const bytes = Array.from(new TextEncoder().encode(text));
+      const VTAB = [
+        [1, 19, 7, 1, []],
+        [2, 34, 10, 1, [6, 18]],
+        [3, 55, 15, 1, [6, 22]],
+        [4, 80, 20, 1, [6, 26]],
+        [5, 108, 26, 1, [6, 30]],
+        [6, 136, 18, 2, [6, 34]],
+        [7, 156, 20, 2, [6, 22, 38]],
+        [8, 192, 24, 2, [6, 24, 42]]
+      ];
+      const cfg = VTAB.find(v => bytes.length + 2 <= v[1]);
+      if (!cfg) return '<div style="color:#333;font-size:12px;padding:12px;">点击右侧按钮直达购买页</div>';
+      const [ver, dataCap, ecLen, numBlocks, align] = cfg;
+      const dim = ver * 4 + 17;
+
+      const bits = [];
+      const pushBits = (val, len) => { for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1); };
+      pushBits(0b0100, 4);
+      pushBits(bytes.length, 8);
+      for (const b of bytes) pushBits(b, 8);
+      const maxBits = dataCap * 8;
+      for (let i = 0; i < 4 && bits.length < maxBits; i++) bits.push(0);
+      while (bits.length % 8 !== 0) bits.push(0);
+      const dataWords = [];
+      for (let i = 0; i < bits.length; i += 8) {
+        let w = 0;
+        for (let j = 0; j < 8; j++) w = (w << 1) | bits[i + j];
+        dataWords.push(w);
+      }
+      let padIdx = 0;
+      while (dataWords.length < dataCap) dataWords.push((padIdx++ % 2 === 0) ? 0xEC : 0x11);
+
+      const EXP = new Uint8Array(512), LOG = new Uint8Array(256);
+      let x = 1;
+      for (let i = 0; i < 255; i++) { EXP[i] = x; LOG[x] = i; x = (x << 1) ^ ((x & 128) ? 0x11d : 0); }
+      for (let i = 255; i < 512; i++) EXP[i] = EXP[i - 255];
+      const gfMul = (a, b) => (a && b) ? EXP[LOG[a] + LOG[b]] : 0;
+
+      let gen = [1];
+      for (let i = 0; i < ecLen; i++) {
+        const next = new Array(gen.length + 1).fill(0);
+        for (let j = 0; j < gen.length; j++) {
+          next[j] ^= gen[j];
+          next[j + 1] ^= gfMul(gen[j], EXP[i]);
+        }
+        gen = next;
+      }
+      const rsEncode = (msg) => {
+        const rem = new Array(ecLen).fill(0);
+        for (const b of msg) {
+          const factor = b ^ rem.shift();
+          rem.push(0);
+          for (let j = 0; j < ecLen; j++) rem[j] ^= gfMul(gen[j + 1], factor);
+        }
+        return rem;
+      };
+
+      const blockSize = dataCap / numBlocks;
+      const dBlocks = [], eBlocks = [];
+      for (let b = 0; b < numBlocks; b++) {
+        const slice = dataWords.slice(b * blockSize, (b + 1) * blockSize);
+        dBlocks.push(slice);
+        eBlocks.push(rsEncode(slice));
+      }
+      const codewords = [];
+      for (let i = 0; i < blockSize; i++) for (let b = 0; b < numBlocks; b++) codewords.push(dBlocks[b][i]);
+      for (let i = 0; i < ecLen; i++) for (let b = 0; b < numBlocks; b++) codewords.push(eBlocks[b][i]);
+
+      const grid = Array.from({ length: dim }, () => new Int8Array(dim));
+      const isFunc = Array.from({ length: dim }, () => new Uint8Array(dim));
+      const setMod = (r, c, val) => { if (r >= 0 && r < dim && c >= 0 && c < dim) { grid[r][c] = val ? 1 : 0; isFunc[r][c] = 1; } };
+
+      const drawFinder = (r0, c0) => {
+        for (let dr = -1; dr <= 7; dr++) {
+          for (let dc = -1; dc <= 7; dc++) {
+            const on = (dr >= 0 && dr <= 6 && (dc === 0 || dc === 6)) ||
+                       (dc >= 0 && dc <= 6 && (dr === 0 || dr === 6)) ||
+                       (dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4);
+            setMod(r0 + dr, c0 + dc, on);
+          }
+        }
+      };
+      drawFinder(0, 0);
+      drawFinder(0, dim - 7);
+      drawFinder(dim - 7, 0);
+
+      for (let i = 8; i < dim - 8; i++) {
+        setMod(6, i, i % 2 === 0);
+        setMod(i, 6, i % 2 === 0);
+      }
+      for (const ar of align) {
+        for (const ac of align) {
+          if ((ar === 6 && ac === 6) || (ar === 6 && ac === dim - 7) || (ar === dim - 7 && ac === 6)) continue;
+          for (let dr = -2; dr <= 2; dr++)
+            for (let dc = -2; dc <= 2; dc++)
+              setMod(ar + dr, ac + dc, Math.max(Math.abs(dr), Math.abs(dc)) !== 1);
+        }
+      }
+      for (let i = 0; i <= 8; i++) {
+        if (!isFunc[8][i]) isFunc[8][i] = 1;
+        if (!isFunc[i][8]) isFunc[i][8] = 1;
+        if (i < 8) { isFunc[8][dim - 1 - i] = 1; isFunc[dim - 1 - i][8] = 1; }
+      }
+      setMod(dim - 8, 8, 1);
+
+      if (ver >= 7) {
+        let rem = ver;
+        for (let i = 0; i < 12; i++) rem = (rem << 1) ^ ((rem >> 11) * 0x1F25);
+        const vBits = (ver << 12) | rem;
+        for (let i = 0; i < 18; i++) {
+          const bit = (vBits >> i) & 1;
+          const a = Math.floor(i / 3), b = (i % 3) + dim - 11;
+          setMod(a, b, bit); setMod(b, a, bit);
+        }
+      }
+
+      let bitIdx = 0, totalCwBits = codewords.length * 8, upward = true;
+      for (let right = dim - 1; right >= 1; right -= 2) {
+        if (right === 6) right = 5;
+        for (let vert = 0; vert < dim; vert++) {
+          const r = upward ? (dim - 1 - vert) : vert;
+          for (let j = 0; j < 2; j++) {
+            const c = right - j;
+            if (!isFunc[r][c]) {
+              let bit = 0;
+              if (bitIdx < totalCwBits) {
+                bit = (codewords[bitIdx >> 3] >> (7 - (bitIdx & 7))) & 1;
+                bitIdx++;
+              }
+              if ((r + c) % 2 === 0) bit ^= 1;
+              grid[r][c] = bit;
+            }
+          }
+        }
+        upward = !upward;
+      }
+
+      const fmt = 0x77C4;
+      for (let i = 0; i <= 5; i++) grid[8][i] = (fmt >> (14 - i)) & 1;
+      grid[8][7] = (fmt >> 8) & 1;
+      grid[8][8] = (fmt >> 7) & 1;
+      grid[7][8] = (fmt >> 6) & 1;
+      for (let i = 9; i < 15; i++) grid[14 - i][8] = (fmt >> (14 - i)) & 1;
+      for (let i = 0; i < 8; i++) grid[8][dim - 1 - i] = (fmt >> i) & 1;
+      for (let i = 0; i < 7; i++) grid[dim - 7 + i][8] = (fmt >> (14 - i)) & 1;
+
+      let path = "";
+      for (let r = 0; r < dim; r++) {
+        for (let c = 0; c < dim; c++) {
+          if (grid[r][c]) path += `M${c + 2},${r + 2}h1v1h-1z`;
+        }
+      }
+      const vb = dim + 4;
+      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${vb} ${vb}" width="${sizePx}" height="${sizePx}" shape-rendering="crispEdges"><rect width="${vb}" height="${vb}" fill="#fff"/><path d="${path}" fill="#11131a"/></svg>`;
+    }
+
+    // =========================================================================
+    // 4. 动态无缓存云网关解析 (*.github.io <-> *.trycloudflare.com 双路全通, 0 真 IP)
+    // =========================================================================
+    const GW_CACHE_KEY = "exilelens_dynamic_gw_v1";
+    const GW_SOURCES = [
+      "../gateway.json",
+      "./gateway.json",
+      "https://raw.githubusercontent.com/Aa8601213213/exilelens/main/gateway.json",
+      "https://gist.githubusercontent.com/Aa8601213213/3399e59f3e4fb073d78fd8d0d5513951/raw/poe2_cloud_gateway.json"
+    ];
+    let API_BASE = "";
+    let gwInitPromise = null;
+
+    function isStaticPagesHost() {
+      const h = (location.hostname || "").toLowerCase();
+      return h.endsWith(".github.io") || h.endsWith(".pages.dev") || location.protocol === "file:";
+    }
+
+    function sanitizeGwUrl(u) {
+      const s = String(u || "").trim().replace(/\/+$/, "");
+      return /^https:\/\/[a-z0-9.-]+\.[a-z]{2,}(?::\d+)?$/i.test(s) ? s : "";
+    }
+
+    function applyMbdsFromCfg(cfg) {
+      if (!cfg || typeof cfg !== "object") return;
+      const mbd = cfg.mbd || {};
+      if (mbd.trial_99 && !PUBLIC_CONFIG.mbd_99) PUBLIC_CONFIG.mbd_99 = mbd.trial_99;
+      if (mbd.month_199 && !PUBLIC_CONFIG.mbd_199) PUBLIC_CONFIG.mbd_199 = mbd.month_199;
+      if (mbd.season_399 && !PUBLIC_CONFIG.mbd_399) PUBLIC_CONFIG.mbd_399 = mbd.season_399;
+      if (!PUBLIC_CONFIG.fallback_mbd) PUBLIC_CONFIG.fallback_mbd = PUBLIC_CONFIG.mbd_199 || PUBLIC_CONFIG.mbd_99 || "";
+    }
+
+    async function fetchGwCandidate(baseUrl) {
+      const minTs = Math.floor(Date.now() / 60000);
+      const sep = baseUrl.includes("?") ? "&" : "?";
+      const r = await fetch(`${baseUrl}${sep}t=${minTs}`, { cache: "no-store" });
+      if (!r.ok) throw new Error("gw_http_" + r.status);
+      const j = await r.json();
+      const gw = sanitizeGwUrl(j && j.gateway_url);
+      if (!gw) throw new Error("gw_empty");
+      return { gw, ts: Date.parse(j.updated_at || "") || 0, cfg: j };
+    }
+
+    async function resolveDynamicGateway(forceRealtimeApi = false) {
+      if (!isStaticPagesHost()) {
+        API_BASE = "";
+        return "";
+      }
+      if (!forceRealtimeApi) {
+        try {
+          const cached = sanitizeGwUrl(localStorage.getItem(GW_CACHE_KEY));
+          if (cached && !API_BASE) API_BASE = cached;
+        } catch (_) {}
+        const settled = await Promise.allSettled(GW_SOURCES.map(fetchGwCandidate));
+        const okList = settled.filter(x => x.status === "fulfilled").map(x => x.value);
+        if (okList.length > 0) {
+          okList.sort((a, b) => b.ts - a.ts);
+          API_BASE = okList[0].gw;
+          applyMbdsFromCfg(okList[0].cfg);
+          try { localStorage.setItem(GW_CACHE_KEY, API_BASE); } catch (_) {}
+          return API_BASE;
+        }
+      }
+      try {
+        const r = await fetch("https://api.github.com/gists/3399e59f3e4fb073d78fd8d0d5513951?t=" + Date.now(), { cache: "no-store" });
+        if (r.ok) {
+          const g = await r.json();
+          const rawContent = g && g.files && g.files["poe2_cloud_gateway.json"] && g.files["poe2_cloud_gateway.json"].content;
+          if (rawContent) {
+            const parsed = JSON.parse(rawContent);
+            applyMbdsFromCfg(parsed);
+            const gw = sanitizeGwUrl(parsed.gateway_url);
+            if (gw) {
+              API_BASE = gw;
+              try { localStorage.setItem(GW_CACHE_KEY, API_BASE); } catch (_) {}
+              return API_BASE;
+            }
+          }
+        }
+      } catch (_) {}
+      return API_BASE;
+    }
+
+    function ensureGatewayReady() {
+      if (!gwInitPromise) gwInitPromise = resolveDynamicGateway(false);
+      return gwInitPromise;
+    }
+
+    async function apiFetch(path, opts = {}) {
+      await ensureGatewayReady();
+      const target = (isStaticPagesHost() && API_BASE) ? `${API_BASE}${path}` : path;
+      try {
+        return await fetch(target, opts);
+      } catch (err) {
+        if (isStaticPagesHost()) {
+          const oldGw = API_BASE;
+          const newGw = await resolveDynamicGateway(true);
+          if (newGw && newGw !== oldGw) {
+            return await fetch(`${newGw}${path}`, opts);
+          }
+        }
+        throw err;
+      }
+    }
+
+    async function fetchPublicConfig() {
+      try {
+        const res = await apiFetch("/api/v1/public-config", { cache: "no-store" });
+        if (!res.ok) return;
+        const cfg = await res.json();
+        const mbd = cfg.mbd || cfg.buy_links || cfg.links || {};
+        PUBLIC_CONFIG.mbd_99 = cfg.mbd_99 || cfg.mbd_trial || cfg.cards_99_url || mbd.mbd_99 || mbd.trial_99 || mbd["9.9"] || "";
+        PUBLIC_CONFIG.mbd_199 = cfg.mbd_199 || cfg.mbd_month || cfg.cards_199_url || mbd.mbd_199 || mbd.month_199 || mbd["19.9"] || "";
+        PUBLIC_CONFIG.mbd_399 = cfg.mbd_399 || cfg.mbd_season || cfg.cards_399_url || mbd.mbd_399 || mbd.season_399 || mbd["39.9"] || "";
+        PUBLIC_CONFIG.fallback_mbd = cfg.mbd_default || cfg.mbd_url || PUBLIC_CONFIG.mbd_199 || PUBLIC_CONFIG.mbd_99 || "";
+
+        if (Array.isArray(cfg.leagues) && cfg.leagues.length > 0) {
+          const sel = document.getElementById("leagueSelect");
+          sel.innerHTML = "";
+          cfg.leagues.forEach((lg, idx) => {
+            const id = typeof lg === "string" ? lg : (lg.id || lg.name);
+            const label = typeof lg === "string" ? lg : (lg.label_cn || lg.text || lg.label || lg.name || lg.id);
+            if (id) {
+              const opt = document.createElement("option");
+              opt.value = id;
+              opt.textContent = idx === 0 && !String(label).includes("(") ? `${label} (当前赛季)` : label;
+              sel.appendChild(opt);
+            }
+          });
+        } else if (cfg.league || cfg.default_league) {
+          const lg = cfg.league || cfg.default_league;
+          const sel = document.getElementById("leagueSelect");
+          if (![...sel.options].some(o => o.value === lg)) {
+            const opt = document.createElement("option");
+            opt.value = lg;
+            opt.textContent = `${lg} (当前赛季)`;
+            sel.insertBefore(opt, sel.firstChild);
+          }
+          sel.value = lg;
+        }
+      } catch (_) {}
+      renderModalTierDetails();
+    }
+
+    async function refreshQuota() {
+      try {
+        const res = await apiFetch(`/api/v1/quota?device_fp=${encodeURIComponent(DEVICE_FP)}`, {
+          headers: { "X-Device-FP": DEVICE_FP }
+        });
+        if (!res.ok) return;
+        const q = await res.json();
+        applyQuotaState(q);
+      } catch (_) {}
+    }
+
+    function applyQuotaState(q) {
+      if (!q || typeof q !== "object") return;
+      const badge = document.getElementById("quotaBadge");
+      const rem = q.remaining ?? q.remaining_quota ?? q.free_remaining ?? 5;
+      const isVip = Boolean(q.is_vip || (q.tier && q.tier !== "free") || (q.plan_type && q.plan_type !== "free"));
+      if (isVip) {
+        const planLabel = q.plan_name_cn || "VIP畅查卡";
+        const expText = q.expires_at ? ` · 至 ${String(q.expires_at).slice(0, 10)}` : "";
+        badge.className = "quota-pill vip";
+        badge.textContent = `👑 ${planLabel}：今日剩 ${rem} 次${expText}`;
+      } else if (rem <= 0) {
+        badge.className = "quota-pill empty";
+        badge.textContent = "⚠️ 免费试用已用完 (0 / 5) · 点右侧解锁";
+      } else {
+        badge.className = "quota-pill";
+        badge.textContent = `🎁 免费试用：剩余 ${rem} / ${q.daily_limit || 5} 次`;
+      }
+    }
+
+    // =========================================================================
+    // 5. 工作台切换与一键体验/剪贴板读取
+    // =========================================================================
+    function switchTab(tab) {
+      document.getElementById("tabBtnAppraise").classList.toggle("active", tab === "appraise");
+      document.getElementById("tabBtnSearch").classList.toggle("active", tab === "search");
+      document.getElementById("paneAppraise").classList.toggle("active", tab === "appraise");
+      document.getElementById("paneSearch").classList.toggle("active", tab === "search");
+    }
+
+    function loadSampleAndRun(key) {
+      const sample = SAMPLES[key];
+      if (!sample) return;
+      document.getElementById("itemTextInput").value = sample;
+      showToast("⚡ 已填入真实黄装样例，正在直连国际服集市去钓鱼估价...");
+      runAppraise();
+    }
+
+    async function pasteFromClipboard() {
+      try {
+        const txt = await navigator.clipboard.readText();
+        if (txt && txt.trim().length > 10) {
+          document.getElementById("itemTextInput").value = txt.trim();
+          showToast("📋 已读取剪贴板装备文本，立即开始估价！");
+          runAppraise();
+          return;
+        }
+        showToast("剪贴板暂无装备文本，请在游戏内指着装备按 Ctrl+C 后再试");
+      } catch (_) {
+        const box = document.getElementById("itemTextInput");
+        box.focus();
+        showToast("浏览器需授权剪贴板：请直接在输入框内按 Ctrl+V 粘贴！");
+      }
+    }
+
+    function clearAppraise() {
+      document.getElementById("itemTextInput").value = "";
+      document.getElementById("appraiseResult").style.display = "none";
+    }
+
+    function pickCapsule(text) {
+      document.getElementById("nlQueryInput").value = text;
+      runNlSearch();
+    }
+
+    // =========================================================================
+    // 6. Tab 1: 黄装防卖亏 AI 估价请求与渲染
+    // =========================================================================
+    async function runAppraise() {
+      const itemText = document.getElementById("itemTextInput").value.trim();
+      if (!itemText || itemText.length < 8) {
+        showToast("请先粘贴游戏内 Ctrl+C 装备文本，或点击上方【体验样例】按钮！");
+        return;
+      }
+      const btn = document.getElementById("btnRunAppraise");
+      const out = document.getElementById("appraiseResult");
+      const league = document.getElementById("leagueSelect").value;
+
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner"></span> 正在直连国际服剔除 1E 钓鱼单...';
+
+      try {
+        const res = await apiFetch("/api/v1/appraise", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "X-Device-FP": DEVICE_FP
+          },
+          body: JSON.stringify({
+            item_text: itemText,
+            raw_text: itemText,
+            device_fp: DEVICE_FP,
+            lang: "zh",
+            league: league
+          })
+        });
+        const data = await res.json().catch(() => ({}));
+
+        if (res.status === 402 || res.status === 429 || data.error_code === "QUOTA_EXCEEDED" || data.error_code === "NO_QUOTA") {
+          if (data.quota) applyQuotaState(data.quota);
+          openUnlockModal("199", data.message || "您的 5 次免费试用额度已用完！扫码解锁黄金月卡（折每天仅 6 毛钱）即可无限畅查。");
+          return;
+        }
+        if (!res.ok || data.ok === false) {
+          throw new Error(data.message || data.detail || "估价请求暂时繁忙，请稍后重试（本次未扣额度）");
+        }
+
+        if (data.quota) applyQuotaState(data.quota);
+        else refreshQuota();
+
+        renderAppraiseResult(data);
+      } catch (err) {
+        out.style.display = "block";
+        out.innerHTML = `<div class="sub-panel" style="border-color:rgba(224,79,79,0.5);color:#ffb3b3;">⚠️ ${escapeHtml(err.message || "网络异常，本次未扣除额度")}</div>`;
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = "🚀 立即去钓鱼 AI 估价";
+      }
+    }
+
+    function classifyModRating(m) {
+      const rawTier = String(m.tier || m.grade || m.rating || m.level || m.color || "").trim().toUpperCase();
+      const score = Number(m.score ?? m.weight ?? -1);
+      if (
+        rawTier === "S" || rawTier === "T1" || rawTier.includes("RED") ||
+        rawTier.includes("CORE") || rawTier.includes("毕业") ||
+        rawTier.includes("红") || rawTier.includes("极品") || score >= 90
+      ) {
+        return { cls: "red", rowCls: "tier-red", label: m.badge || m.rating_label || "🔥 红评 · 核心值钱" };
+      }
+      if (
+        rawTier === "C" || rawTier === "D" || rawTier.includes("LOW") ||
+        rawTier.includes("TRASH") || rawTier.includes("DEAD") || rawTier.includes("废") ||
+        rawTier.includes("凑数") || rawTier.includes("绿") || rawTier.includes("GREEN") || (score >= 0 && score < 40)
+      ) {
+        return { cls: "green", rowCls: "tier-green", label: m.badge || m.rating_label || "🌿 绿评 · 凑数可洗" };
+      }
+      return { cls: "yellow", rowCls: "tier-yellow", label: m.badge || m.rating_label || "⚡ 黄评 · 实用加分" };
+    }
+
+    function formatPriceRange(d) {
+      const pr = d.real_price_range ?? d.price_range ?? d.estimated_price ?? d.price_summary;
+      if (typeof pr === "string" && pr.trim()) return pr;
+      if (pr && typeof pr === "object") {
+        if (pr.display || pr.text || pr.label) return pr.display || pr.text || pr.label;
+        const unit = pr.currency_cn || pr.currency || "崇高石 (Exalted)";
+        if (pr.min !== undefined && pr.max !== undefined) return `${pr.min} ~ ${pr.max} ${unit}`;
+      }
+      if (d.min_price !== undefined && d.max_price !== undefined) {
+        return `${d.min_price} ~ ${d.max_price} ${d.currency_cn || d.currency || "崇高石"}`;
+      }
+      return "建议参考集市同款实时在售单";
+    }
+
+    function cleanSentencePrefix(s) {
+      return String(s || "").replace(/^(?:Sentence\s*\d+\s*[:：\-]\s*|第[一二三四1-4]句\s*[:：\-]\s*|\d+[\.\、\)\s]+)/i, "").trim();
+    }
+
+    function extractFourAdvice(d) {
+      const cand = d.four_sentences || d.advice_lines || d.verdict_lines || d.summary_lines || d.advice || d.tips || d.conclusion;
+      if (Array.isArray(cand) && cand.length > 0) return cand.slice(0, 4).map(cleanSentencePrefix);
+      if (cand && typeof cand === "object") {
+        return [
+          cand.sell_price || cand.price_tip || cand[0],
+          cand.core_mod || cand.mod_tip || cand[1],
+          cand.craft_advice || cand.craft_tip || cand[2],
+          cand.anti_scam || cand.scam_tip || cand[3]
+        ].filter(Boolean).map(cleanSentencePrefix);
+      }
+      if (typeof cand === "string" && cand.trim()) {
+        return cand.split(/\r?\n+/).map(cleanSentencePrefix).filter(Boolean).slice(0, 4);
+      }
+      return [
+        "已按核心高权重词缀为您匹配国际服真实在售区间，建议按中位偏高挂单，每 2 小时微调。",
+        "装备核心联动词缀完整，切勿被低价 1E 脚本带节奏贱卖。",
+        "若尚有空余词缀或未打满 20% 品质与符文，优先打满品质符文后再上架，溢价明显。",
+        "刚上架 30 秒内若收到十几个老外秒密买单，100% 挂低了，请立即下架重估！"
+      ];
+    }
+
+    function renderAppraiseResult(d) {
+      const out = document.getElementById("appraiseResult");
+      const priceStr = formatPriceRange(d);
+      const subPrice = d.price_subtext || d.secondary_price || d.Reference_note ||
+        (d.item_name || d.base_type ? `识别基底：${[d.item_name, d.base_type].filter(Boolean).join(" · ")}` : "基于国际服 P25 ~ P75 去极值真实挂单分布");
+      const filteredCnt = d.filtered_count ?? d.price_fixers_filtered ?? d.scam_filtered_count ?? d.removed_fixers ?? 0;
+      const tradeUrl = d.trade_url || d.official_url || d.search_url || d.trade2_url || "https://www.pathofexile.com/trade2";
+      const mods = d.mod_ratings || d.mods || d.affixes || d.mod_breakdown || [];
+      const advices = extractFourAdvice(d);
+
+      const modsHtml = mods.length > 0
+        ? mods.map(m => {
+            const text = typeof m === "string" ? m : (m.text_cn || m.cn || m.text || m.mod || m.line || "");
+            const note = typeof m === "object" ? (m.reason || m.comment || m.note || m.desc || "") : "";
+            const rt = typeof m === "object" ? classifyModRating(m) : { cls: "yellow", rowCls: "tier-yellow", label: "⚡ 黄评 · 实用有效" };
+            return `
+              <div class="mod-row ${rt.rowCls}">
+                <div>
+                  <div class="mod-text">${escapeHtml(text)}</div>
+                  ${note ? `<div class="mod-note">${escapeHtml(note)}</div>` : ""}
+                </div>
+                <span class="mod-pill ${rt.cls}">${escapeHtml(rt.label)}</span>
+              </div>`;
+          }).join("")
+        : `<div style="color:var(--text-secondary);font-size:0.86rem;">已完成整体基底与核心属性交叉比价，详情见右侧大白话做装建议与集市同款直达链接。</div>`;
+
+      const adviceHtml = advices.map((line, i) => `
+        <div class="advice-item">
+          <span class="advice-num">${i + 1}</span>
+          <div class="advice-body">${escapeHtml(String(line))}</div>
+        </div>`).join("");
+
+      out.style.display = "block";
+      out.innerHTML = `
+        <div class="price-hero-card">
+          <div>
+            <div class="price-label">💰 去钓鱼后真实市场参考价区间 (P25 ~ P75)</div>
+            <div class="price-value">${escapeHtml(priceStr)}</div>
+            <div class="price-sub">${escapeHtml(subPrice)}</div>
+          </div>
+          <div class="anti-scam-badges">
+            <span class="scam-shield-pill">
+              🛡️ 已自动识别并剔除 ${Number(filteredCnt)} 单黑商低价钓鱼假单
+            </span>
+            <a href="${escapeAttr(tradeUrl)}" target="_blank" rel="noopener noreferrer" class="btn-trade-jump">
+              🔗 一键打开国际服集市同款在售单 ↗
+            </a>
+          </div>
+        </div>
+
+        <div class="result-grid">
+          <div class="sub-panel">
+            <div class="sub-panel-title">
+              <span>📊 词缀含金量红黄绿评级</span>
+              <span class="legend-inline">
+                <span style="color:#ff9494;">●红:核心值钱</span>
+                <span style="color:#fcd377;">●黄:实用加分</span>
+                <span style="color:#6ee7b7;">●绿:凑数可洗</span>
+              </span>
+            </div>
+            <div class="mod-list">${modsHtml}</div>
+          </div>
+
+          <div class="sub-panel">
+            <div class="sub-panel-title">
+              <span>🧠 AI 鉴宝师 4 句大白话做装 / 出售建议</span>
+            </div>
+            <div class="advice-list">${adviceHtml}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 7. Tab 2: 国际服大白话中文搜装请求与前 6 件中文卡片渲染
+    // =========================================================================
+    async function runNlSearch() {
+      const q = document.getElementById("nlQueryInput").value.trim();
+      if (!q) {
+        showToast("请输入大白话搜装需求，或直接点选下方快捷胶囊！");
+        return;
+      }
+      const btn = document.getElementById("btnRunSearch");
+      const out = document.getElementById("searchResult");
+      const league = document.getElementById("leagueSelect").value;
+
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner"></span> 正在生成官方英文集市过滤并拉取真单...';
+
+      try {
+        let res = await apiFetch("/api/v1/nl-search", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "X-Device-FP": DEVICE_FP
+          },
+          body: JSON.stringify({
+            query: q,
+            text: q,
+            device_fp: DEVICE_FP,
+            league: league
+          })
+        });
+        let data = await res.json().catch(() => ({}));
+        if (data.error_code === "TEMPORARY_BUSY") {
+          await new Promise(r => setTimeout(r, 1100));
+          res = await apiFetch("/api/v1/nl-search", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "X-Device-FP": DEVICE_FP },
+            body: JSON.stringify({ query: q, text: q, device_fp: DEVICE_FP, league: league })
+          });
+          data = await res.json().catch(() => ({}));
+        }
+
+        if (res.status === 402 || res.status === 429 || data.error_code === "QUOTA_EXCEEDED" || data.error_code === "NO_QUOTA") {
+          if (data.quota) applyQuotaState(data.quota);
+          openUnlockModal("199", data.message || "您的 5 次免费试用已用完！扫码解锁黄金月卡即可无限使用大白话中文直搜。");
+          return;
+        }
+        if (!res.ok || data.ok === false) {
+          throw new Error(data.message || data.detail || "搜装请求暂时繁忙，请重试（本次未扣额度）");
+        }
+
+        if (data.quota) applyQuotaState(data.quota);
+        else refreshQuota();
+
+        renderSearchResult(data, q);
+      } catch (err) {
+        out.style.display = "block";
+        out.innerHTML = `<div class="sub-panel" style="border-color:rgba(224,79,79,0.5);color:#ffb3b3;">⚠️ ${escapeHtml(err.message || "搜装服务暂时繁忙")}</div>`;
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = "🔍 1.5 秒搜国际服真单";
+      }
+    }
+
+    function renderSearchResult(d, rawQuery) {
+      const out = document.getElementById("searchResult");
+      const tradeUrl = d.trade_url || d.search_url || d.official_url || d.url || "https://www.pathofexile.com/trade2";
+      const avgPrice = d.clean_avg_price || d.avg_price || d.real_price_range || d.price_summary || "已剔除钓鱼单";
+      const filteredCnt = d.filtered_count ?? d.price_fixers_filtered ?? 0;
+      const items = (d.items || d.listings || d.results || []).slice(0, 6);
+      const parsedSummary = d.parsed_summary || d.filters_summary ||
+        (typeof d.parsed_filters === "string" ? d.parsed_filters : "") ||
+        `已将「${rawQuery}」自动转换为国际服英文词缀权重与预算上限`;
+
+      const cardsHtml = items.length > 0
+        ? items.map((it, idx) => {
+            const isFixer = Boolean(it.is_price_fixer || it.is_scam || it.suspicious || it.flagged);
+            const nameCn = it.name_cn || it.title_cn || it.item_name_cn || it.name || `在售精选装备 #${idx + 1}`;
+            const baseCn = it.base_cn || it.type_cn || it.base_type || it.type_line || "";
+            const priceText = typeof it.price === "object" && it.price !== null
+              ? `${it.price.amount ?? ""} ${it.price.currency_cn || it.price.currency || ""}`.trim()
+              : (it.price_cn || it.price_display || it.price || "见集市标价");
+            const statsArr = it.mods_cn || it.stats_cn || it.mods || it.stats || [];
+            const seller = it.seller || it.account || "国际服在线卖家";
+            const timeAgo = it.indexed_ago || it.listed_at || "刚刚在售";
+            const iconHtml = it.icon && /^https?:\/\//i.test(it.icon)
+              ? `<img src="${escapeAttr(it.icon)}" alt="" style="width:36px;height:36px;object-fit:contain;flex-shrink:0;" onerror="this.style.display='none'">`
+              : "";
+            return `
+              <div class="market-item-card ${isFixer ? "is-fixer" : ""}">
+                <div>
+                  <div class="mic-head">
+                    <div style="display:flex;align-items:center;gap:9px;">
+                      ${iconHtml}
+                      <div>
+                        <div class="mic-name">${escapeHtml(nameCn)}</div>
+                        ${baseCn ? `<div class="mic-base">${escapeHtml(baseCn)}</div>` : ""}
+                      </div>
+                    </div>
+                    <span class="mic-price">${escapeHtml(String(priceText))}</span>
+                  </div>
+                  ${isFixer ? `<div style="margin:7px 0;"><span class="fixer-tag">⚠️ 疑似低价钓鱼单 · 已从均价剔除</span></div>` : ""}
+                  <ul class="mic-stats" style="margin-top:8px;">
+                    ${statsArr.slice(0, 6).map(s => `<li>${escapeHtml(typeof s === "string" ? s : (s.cn || s.text || ""))}</li>`).join("")}
+                  </ul>
+                </div>
+                <div class="mic-foot">
+                  <span>卖家: ${escapeHtml(seller)} · ${escapeHtml(String(timeAgo))}</span>
+                  <a href="${escapeAttr(it.item_url || tradeUrl)}" target="_blank" rel="noopener">去私聊购买 ↗</a>
+                </div>
+              </div>`;
+          }).join("")
+        : `<div class="sub-panel" style="grid-column:1/-1;color:var(--text-secondary);">已生成官方集市精确搜索条件！点击上方蓝色按钮即可直接在国际服网页查看全部实时在售装备。</div>`;
+
+      out.style.display = "block";
+      out.innerHTML = `
+        <div class="price-hero-card">
+          <div>
+            <div class="price-label">🌐 国际服官方集市中文直搜已就绪 · 去钓鱼后参考均价</div>
+            <div class="price-value" style="font-size:1.65rem;">${escapeHtml(typeof avgPrice === "string" ? avgPrice : JSON.stringify(avgPrice))}</div>
+            <div class="price-sub">${escapeHtml(parsedSummary)}</div>
+          </div>
+          <div class="anti-scam-badges">
+            <span class="scam-shield-pill">🛡️ 已标记/剔除 ${Number(filteredCnt)} 单异常低价钓鱼单</span>
+            <a href="${escapeAttr(tradeUrl)}" target="_blank" rel="noopener noreferrer" class="btn-trade-jump">
+              🚀 一键打开国际服官方集市完整结果页 ↗
+            </a>
+          </div>
+        </div>
+
+        <div style="font-size:0.92rem;font-weight:800;color:var(--gold-bright);margin-bottom:4px;">
+          📦 前 ${items.length || 6} 件国际服实时在售装备（已自动翻译为中文词缀）：
+        </div>
+        <div class="cards-grid-6">${cardsHtml}</div>
+      `;
+    }
+
+    // =========================================================================
+    // 8. 云卡解锁弹窗 & 卡密绑定激活 (POST /api/v1/redeem)
+    // =========================================================================
+    const TIER_META = {
+      "99": {
+        title: "⚡ 破冰体验卡 — ¥9.9（200 次鉴宝+中文搜装）",
+        desc: "90 天超长有效，支持绑定自己 2 台电脑。微信/支付宝付款后面包多当场弹出 CLD99-... 卡密，复制粘贴到下方秒激活！"
+      },
+      "199": {
+        title: "👑 畅刷黄金月卡 — ¥19.9（30 天畅查 · 92%玩家首选）",
+        desc: "折合每天仅 6 毛钱，少卖亏一件极品黄装直接赚回十张卡！微信/支付宝付款后当场自动显示 CLD199-... 卡密。"
+      },
+      "399": {
+        title: "🏆 赛季毕业通行证 — ¥39.9（120 天全赛季 · 绑 2 台电脑）",
+        desc: "120 天全赛季高配畅查（家里+网吧/笔记本双机绑定），付款后当场自动显示 CLD399-... 卡密。"
+      }
+    };
+
+    function openUnlockModal(tier = "199", bannerMsg = "") {
+      CURRENT_MODAL_TIER = tier;
+      if (bannerMsg) {
+        const b = document.getElementById("modalQuotaBanner");
+        b.style.color = "#ffdf8e";
+        b.textContent = bannerMsg;
+      }
+      document.getElementById("unlockModal").classList.add("open");
+      fetchPublicConfig();
+      selectModalTier(tier);
+    }
+
+    function closeUnlockModal() {
+      document.getElementById("unlockModal").classList.remove("open");
+    }
+
+    function selectModalTier(tier) {
+      CURRENT_MODAL_TIER = tier;
+      ["99", "199", "399"].forEach(k => {
+        document.getElementById("mOpt" + k).classList.toggle("selected", k === tier);
+      });
+      renderModalTierDetails();
+    }
+
+    function renderModalTierDetails() {
+      const meta = TIER_META[CURRENT_MODAL_TIER] || TIER_META["199"];
+      document.getElementById("selTierTitle").textContent = meta.title;
+      document.getElementById("selTierDesc").textContent = meta.desc;
+
+      const urlMap = {
+        "99": PUBLIC_CONFIG.mbd_99 || PUBLIC_CONFIG.fallback_mbd,
+        "199": PUBLIC_CONFIG.mbd_199 || PUBLIC_CONFIG.fallback_mbd,
+        "399": PUBLIC_CONFIG.mbd_399 || PUBLIC_CONFIG.fallback_mbd
+      };
+      const buyUrl = urlMap[CURRENT_MODAL_TIER] || "";
+      const qrEl = document.getElementById("qrContainer");
+      const btnLink = document.getElementById("btnOpenBuyLink");
+      const hintEl = document.getElementById("buyLinkHint");
+
+      if (buyUrl && /^https?:\/\//i.test(buyUrl)) {
+        qrEl.innerHTML = generateQrSvg(buyUrl, 166);
+        btnLink.href = buyUrl;
+        btnLink.onclick = null;
+        hintEl.textContent = "微信 / 支付宝付款后页面自动显示卡密";
+      } else {
+        const fallbackMail = `mailto:${PUBLIC_CONFIG.support_email}?subject=${encodeURIComponent("获取流放慧眼AI激活卡密")}`;
+        qrEl.innerHTML = generateQrSvg(window.location.href.split("#")[0] + "#pricingSection", 166);
+        btnLink.href = fallbackMail;
+        btnLink.onclick = (e) => {
+          e.preventDefault();
+          fetchPublicConfig();
+          showToast("正在同步最新自动发卡通道，若已有卡密请直接在下方输入框激活！");
+        };
+        hintEl.textContent = "发卡通道同步中，已有卡密可直接在下方兑换激活";
+      }
+    }
+
+    async function submitRedeem() {
+      const codeInput = document.getElementById("redeemCodeInput");
+      const msgEl = document.getElementById("redeemMsg");
+      const btn = document.getElementById("btnRedeemSubmit");
+      const code = codeInput.value.trim().toUpperCase();
+
+      if (!code) {
+        showToast("请先粘贴您购买的卡密！");
+        codeInput.focus();
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = "激活中...";
+      msgEl.style.display = "none";
+
+      try {
+        const res = await apiFetch("/api/v1/redeem", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "X-Device-FP": DEVICE_FP
+          },
+          body: JSON.stringify({
+            card_code: code,
+            device_fp: DEVICE_FP
+          })
+        });
+        const data = await res.json().catch(() => ({}));
+        msgEl.style.display = "block";
+
+        if (!res.ok || data.ok === false) {
+          msgEl.style.color = "#ff9494";
+          msgEl.textContent = "❌ " + (data.message || data.detail || "卡密无效或已绑满 2 台设备");
+          return;
+        }
+
+        msgEl.style.color = "#6ee7b7";
+        msgEl.textContent = "✅ " + (data.message || "激活成功！已绑定当前电脑，畅查额度已生效！");
+        codeInput.value = "";
+        applyQuotaState(data.quota || data);
+        showToast("🎉 卡密激活成功！畅查权限已解锁！");
+        setTimeout(() => closeUnlockModal(), 1600);
+      } catch (_) {
+        msgEl.style.display = "block";
+        msgEl.style.color = "#ff9494";
+        msgEl.textContent = "❌ 网络连接异常，请稍后重试";
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "✨ 立即激活";
+      }
+    }
+
+    // =========================================================================
+    // 9. 工具辅助函数
+    // =========================================================================
+    let toastTimer = null;
+    function showToast(text) {
+      const t = document.getElementById("toast");
+      t.textContent = text;
+      t.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove("show"), 3200);
+    }
+
+    function escapeHtml(s) {
+      return String(s ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+    function escapeAttr(s) {
+      const clean = String(s ?? "").trim();
+      if (/^javascript:/i.test(clean)) return "#";
+      return escapeHtml(clean);
+    }
+
+    // PWA Service Worker & Boot
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => navigator.serviceWorker.register("../sw.js").catch(() => {}));
+    }
+    ensureGatewayReady();
+    (async function boot() {
+      await initDeviceFp();
+      await Promise.all([fetchPublicConfig(), refreshQuota()]);
+    })();
+  </script>
+</body>
+</html>
