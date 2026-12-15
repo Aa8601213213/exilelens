@@ -589,7 +589,7 @@
     }
     .b-txt { font-size: 0.88rem; color: #e8ecf5; }
 
-    /* ===== Pricing & License Activation Section (Creem Compliant) ===== */
+    /* ===== Pricing & License Activation Section (itch.io PayPal & Card) ===== */
     .pricing-wrap {
       margin-top: 46px;
     }
@@ -920,7 +920,7 @@
       <div id="resultDashboard" class="result-wrap"></div>
     </section>
 
-    <!-- ===== Transparent Pricing & Redemption (Creem Store Review Compliant) ===== -->
+    <!-- ===== Transparent Pricing & Redemption (Instant PayPal & Card via itch.io) ===== -->
     <section class="pricing-wrap" id="pricing">
       <div class="pricing-header">
         <h2>Simple, Transparent Digital Access Passes</h2>
@@ -959,7 +959,7 @@
               <li>Protected by 14-Day Unused Full Refund Policy</li>
             </ul>
           </div>
-          <button type="button" class="btn-plan" onclick="handleCheckout('499')">Get Season Pioneer Pass — $4.99</button>
+          <a id="btnBuy499" href="https://yjynkiaw.itch.io/exilehud-lite-2/purchase" target="_blank" rel="noopener noreferrer" class="btn-plan" style="display:block;text-align:center;text-decoration:none;" onclick="return handleCheckout('499', event)">💳 Buy Season Pioneer Pass — $4.99 (PayPal / Card)</a>
         </div>
 
         <!-- Pro Crafter Pass $7.99 -->
@@ -976,7 +976,7 @@
               <li>Protected by 14-Day Unused Full Refund Policy</li>
             </ul>
           </div>
-          <button type="button" class="btn-plan" onclick="handleCheckout('799')">Get Pro Crafter Pass — $7.99</button>
+          <a id="btnBuy799" href="https://yjynkiaw.itch.io/exilehud-lite-2/purchase" target="_blank" rel="noopener noreferrer" class="btn-plan" style="display:block;text-align:center;text-decoration:none;" onclick="return handleCheckout('799', event)">💳 Buy Pro Crafter Pass — $7.99 (PayPal / Card)</a>
         </div>
       </div>
 
@@ -1011,13 +1011,16 @@
       </p>
 
       <div id="checkoutGatewayBox" style="background:rgba(212,175,55,0.09);border:1px solid var(--border-gold);border-radius:12px;padding:15px;margin-bottom:16px;">
-        <div style="font-weight:800;color:#fff3c8;font-size:0.92rem;margin-bottom:6px;">💳 Card / Apple Pay Checkout &amp; Early-Access Key Desk</div>
-        <p style="font-size:0.83rem;color:var(--text-secondary);margin-bottom:12px;">
-          Automated Creem.io international checkout is finalizing gateway verification. Need a key right away? Request an instant digital invoice &amp; <code>EXLUSD-...</code> license key from our support desk, or enjoy your <strong>10 Free Scans/Day</strong> while checkout goes live!
+        <div style="font-weight:800;color:#fff3c8;font-size:0.92rem;margin-bottom:6px;">💳 Instant PayPal &amp; Credit / Debit Card Checkout (via Official itch.io Store)</div>
+        <p id="modalGatewayHint" style="font-size:0.83rem;color:var(--text-secondary);margin-bottom:12px;">
+          Complete your one-time <strong>$4.99 Season Pioneer Pass</strong> (or enter <strong>$7.99</strong> for the Pro Crafter Pass) via PayPal or Credit/Debit Card on our verified itch.io store to immediately unlock &amp; download <code>ExileLens_Season_Pass_Activation.txt</code> with your <code>EXLUSD-...</code> 120-day key!
         </p>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;">
-          <a id="modalMailBtn" href="mailto:a29198147@gmail.com?subject=ExileLens%20AI%20Pass%20Order" class="btn-gold" style="text-decoration:none;padding:10px 18px;font-size:0.86rem;">
-            ✉️ Request Key via Support (a29198147@gmail.com)
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+          <a id="modalPayBtn" href="https://yjynkiaw.itch.io/exilehud-lite-2/purchase" target="_blank" rel="noopener noreferrer" class="btn-gold" style="text-decoration:none;padding:10px 18px;font-size:0.86rem;">
+            💳 Pay $4.99 via PayPal / Card on itch.io ↗
+          </a>
+          <a id="modalStoreBtn" href="https://yjynkiaw.itch.io/exilehud-lite-2" target="_blank" rel="noopener noreferrer" class="lang-pill" style="padding:10px 13px;color:var(--gold-bright);border-color:var(--border-gold);">
+            View itch.io Store Page ↗
           </a>
           <a href="./refund.html" class="lang-pill" style="padding:10px 13px;">14-Day Refund Guarantee</a>
         </div>
@@ -1036,7 +1039,7 @@
 
   <div id="toast" class="toast"></div>
 
-  <!-- ===== Creem Mandatory Compliance Footer ===== -->
+  <!-- ===== Compliance & Zero-RMT Footer ===== -->
   <footer>
     <p style="color:#d6dce8;font-weight:700;">ExileLens AI — Independent Cloud Rare Item Pricer &amp; Crafting EV Assistant</p>
     <div class="footer-links">
@@ -1084,9 +1087,12 @@
 
     const FP_STORAGE_KEY = "exilelens_device_fp_v1";
     let DEVICE_FP = "";
+    const DEFAULT_ITCH_STORE_URL = "https://yjynkiaw.itch.io/exilehud-lite-2";
+    const DEFAULT_ITCH_PURCHASE_URL = "https://yjynkiaw.itch.io/exilehud-lite-2/purchase";
     let PUBLIC_CONFIG = {
-      creem_499: "",
-      creem_799: "",
+      overseas_store: DEFAULT_ITCH_STORE_URL,
+      overseas_499: DEFAULT_ITCH_PURCHASE_URL,
+      overseas_799: DEFAULT_ITCH_PURCHASE_URL,
       league: "Dawn of the Hunt",
       support_email: "a29198147@gmail.com"
     };
@@ -1263,9 +1269,17 @@
         const res = await apiFetch("/api/v1/public-config", { cache: "no-store" });
         if (!res.ok) return;
         const cfg = await res.json();
-        const creem = cfg.creem || cfg.buy_links || cfg.links || {};
-        PUBLIC_CONFIG.creem_499 = cfg.creem_499 || cfg.creem_pioneer || creem.creem_499 || creem.pioneer_499 || creem["4.99"] || "";
-        PUBLIC_CONFIG.creem_799 = cfg.creem_799 || cfg.creem_pro || creem.creem_799 || creem.pro_799 || creem["7.99"] || "";
+        const overseas = cfg.overseas || cfg.itch || cfg.creem || cfg.buy_links || cfg.links || {};
+        const p499 = cfg.overseas_499 || cfg.itch_499 || overseas.pioneer_499 || cfg.creem_499 || overseas["4.99"] || DEFAULT_ITCH_PURCHASE_URL;
+        const p799 = cfg.overseas_799 || cfg.itch_799 || overseas.pro_799 || cfg.creem_799 || overseas["7.99"] || DEFAULT_ITCH_PURCHASE_URL;
+        const storeUrl = overseas.store_url || cfg.overseas_store || DEFAULT_ITCH_STORE_URL;
+        PUBLIC_CONFIG.overseas_499 = p499;
+        PUBLIC_CONFIG.overseas_799 = p799;
+        PUBLIC_CONFIG.overseas_store = storeUrl;
+        const b499 = document.getElementById("btnBuy499");
+        const b799 = document.getElementById("btnBuy799");
+        if (b499) b499.href = p499;
+        if (b799) b799.href = p799;
         if (cfg.support_email) PUBLIC_CONFIG.support_email = cfg.support_email;
 
         if (Array.isArray(cfg.leagues) && cfg.leagues.length > 0) {
@@ -1767,32 +1781,49 @@
     }
 
     // =========================================================================
-    // 6. Creem Checkout & EXLUSD-... License Key Redemption
+    // 6. Instant itch.io PayPal / Card Checkout & EXLUSD-... Key Redemption
     // =========================================================================
     function scrollToPricing() {
       document.getElementById("pricing").scrollIntoView({ behavior: "smooth" });
     }
 
-    function handleCheckout(tier) {
-      const checkoutUrl = tier === "799" ? PUBLIC_CONFIG.creem_799 : PUBLIC_CONFIG.creem_499;
-      if (checkoutUrl && /^https?:\/\//i.test(checkoutUrl)) {
-        window.open(checkoutUrl, "_blank", "noopener");
-        return;
-      }
+    function handleCheckout(tier, ev) {
+      if (ev && ev.preventDefault) ev.preventDefault();
+      const checkoutUrl = (tier === "799" ? PUBLIC_CONFIG.overseas_799 : PUBLIC_CONFIG.overseas_499) || DEFAULT_ITCH_PURCHASE_URL;
+      const storeUrl = PUBLIC_CONFIG.overseas_store || DEFAULT_ITCH_STORE_URL;
       const titleEl = document.getElementById("modalPassTitle");
       const descEl = document.getElementById("modalPassDesc");
-      const mailBtn = document.getElementById("modalMailBtn");
+      const payBtn = document.getElementById("modalPayBtn");
+      const storeBtn = document.getElementById("modalStoreBtn");
+      const hintEl = document.getElementById("modalGatewayHint");
 
+      if (storeBtn) storeBtn.href = storeUrl;
       if (tier === "799") {
         titleEl.textContent = "Pro Crafter Pass — $7.99 USD (120 Days)";
         descEl.textContent = "One-time prepaid 120-day priority pass (up to 1,000 scans/day) with Priority 4K TV Vision OCR queue & Crafting EV Engine for up to 2 personal devices.";
-        mailBtn.href = `mailto:${PUBLIC_CONFIG.support_email}?subject=${encodeURIComponent("Order ExileLens AI Pro Crafter Pass ($7.99)")}`;
+        if (payBtn) {
+          payBtn.href = checkoutUrl;
+          payBtn.textContent = "💳 Pay $7.99 via PayPal / Card on itch.io ↗";
+        }
+        if (hintEl) {
+          hintEl.innerHTML = "On the itch.io checkout tab, enter <strong>$7.99</strong> (Pro Crafter Supporter Tier) and pay via <strong>PayPal or Credit/Debit Card</strong> to instantly download <code>ExileLens_Season_Pass_Activation.txt</code> with your <code>EXLUSD-...</code> key!";
+        }
       } else {
         titleEl.textContent = "Season Pioneer Pass — $4.99 USD (120 Days)";
         descEl.textContent = "One-time prepaid 120-day league pass (up to 500 scans/day, TV Camera OCR + PC Clipboard) for up to 2 personal devices.";
-        mailBtn.href = `mailto:${PUBLIC_CONFIG.support_email}?subject=${encodeURIComponent("Order ExileLens AI Season Pioneer Pass ($4.99)")}`;
+        if (payBtn) {
+          payBtn.href = checkoutUrl;
+          payBtn.textContent = "💳 Pay $4.99 via PayPal / Card on itch.io ↗";
+        }
+        if (hintEl) {
+          hintEl.innerHTML = "Pay <strong>$4.99</strong> via <strong>PayPal or Credit/Debit Card</strong> on our verified itch.io store to immediately unlock &amp; download <code>ExileLens_Season_Pass_Activation.txt</code>, then paste your <code>EXLUSD-...</code> key below!";
+        }
       }
       document.getElementById("checkoutModal").classList.add("open");
+      if (checkoutUrl && /^https?:\/\//i.test(checkoutUrl)) {
+        window.open(checkoutUrl, "_blank", "noopener,noreferrer");
+      }
+      return false;
     }
 
     function closeCheckoutModal() {
