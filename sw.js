@@ -1,4 +1,4 @@
-const CACHE_NAME = 'exilelens-pwa-v2';
+const CACHE_NAME = 'exilelens-pwa-v3';
 const SHELL_ASSETS = ['./', './cn/', './manifest.json', './icon.svg'];
 
 self.addEventListener('install', (event) => {

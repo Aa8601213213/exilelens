@@ -1,12 +1,28 @@
 {
-  "version": "1.2.0",
-  "updated_at": "2026-12-15T10:44:24Z",
+  "version": "1.2.1",
+  "updated_at": "2026-12-15T12:24:23Z",
+  "free_daily_limit": 10,
+  "pricing": {
+    "free_daily_limit": 10,
+    "cny": {
+      "trial": 3.3,
+      "month": 6.6,
+      "season": 13.3
+    },
+    "usd": {
+      "pioneer": 4.99,
+      "pro": 7.99
+    }
+  },
   "gateway_url": "https://bookmark-replication-ministers-mere.trycloudflare.com",
   "permanent_en_url": "https://aa8601213213.github.io/exilelens/",
   "permanent_cn_url": "https://aa8601213213.github.io/exilelens/cn/",
   "cn_web_url": "https://aa8601213213.github.io/exilelens/cn/",
   "en_web_url": "https://aa8601213213.github.io/exilelens/",
   "mbd": {
+    "trial_33": "https://mbd.pub/o/bread/YZaXlZhpZA==",
+    "month_66": "https://mbd.pub/o/bread/YZaXlZhpZg==",
+    "season_133": "https://mbd.pub/o/bread/YZaXlZhpZw==",
     "trial_99": "https://mbd.pub/o/bread/YZaXlZhpZA==",
     "month_199": "https://mbd.pub/o/bread/YZaXlZhpZg==",
     "season_399": "https://mbd.pub/o/bread/YZaXlZhpZw=="
