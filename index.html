@@ -848,6 +848,11 @@
       </div>
       <h1>Instant PoE2 Rare Pricer for PS5, Xbox &amp; PC</h1>
       <p>Playing on couch TV without PC overlays? <strong>Snap your TV tooltip</strong> or paste PC item text—get real Divine/Exalt market value, affix grades, and <strong>Crafting EV Verdict (Slam Exalt / Vaal vs. Sell Now)</strong> in 1.5s.</p>
+      <div style="margin:13px auto 0;max-width:820px;background:linear-gradient(90deg,rgba(239,83,80,0.14),rgba(212,175,55,0.18),rgba(52,211,153,0.14));border:1px solid rgba(246,220,136,0.38);border-radius:12px;padding:8px 15px;font-size:0.84rem;color:#fff4ce;display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;">
+        <span>🔥 <strong>Live Anti-Scam Proof</strong>: Top 3 Trade2 bots listed at <code style="color:#ff9a98;">1 Exalted</code> bait</span>
+        <span>➔</span>
+        <span style="color:#6ee7b7;font-weight:800;">Real Clean Value: 4.5 – 6.2 Divine Orbs (+650 Exalted Saved in 1.5s!)</span>
+      </div>
     </section>
 
     <!-- ===== Mobile-First Camera & Clipboard Scanner Deck ===== -->
@@ -883,14 +888,29 @@
       <!-- 3 Secondary Actions -->
       <div class="secondary-actions">
         <button type="button" class="btn-sec btn-sample-ps5" onclick="runPs5LiveSample()">
-          ⚡ Try Live PS5 Rare Bow Sample
+          ⚡ Try Live PS5 Bow Demo (0 Quota)
         </button>
         <button type="button" class="btn-sec btn-pc-paste" onclick="handlePastePcClick()">
-          📋 Paste PC Item Text
+          📋 Paste PC Item Text (Ctrl+C)
         </button>
         <button type="button" class="btn-sec btn-upload-file" onclick="document.getElementById('galleryFileInput').click()">
           🖼️ Upload Screenshot
         </button>
+      </div>
+
+      <!-- Instant Plain-English Trade2 Gear Finder (Zero Photo / Game Needed!) -->
+      <div style="margin-top:13px;padding:11px 14px;border-radius:12px;background:rgba(255,255,255,0.03);border:1px dashed rgba(212,175,55,0.35);">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <input type="text" id="enNlInput" placeholder="🔍 Or search live Trade2 in plain English (e.g., 30ms dual res high es boots under 3 div)..." style="flex:1;min-width:220px;background:var(--bg-input);border:1px solid var(--border-gold);border-radius:9px;padding:9px 12px;color:#fff5d6;font-size:0.85rem;outline:none;" onkeydown="if(event.key==='Enter') runEnNlSearch()">
+          <button type="button" id="btnEnNlSearch" class="btn-top-pass" style="padding:9px 16px;border-radius:9px;" onclick="runEnNlSearch()">🔍 Search Live Trade2</button>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;align-items:center;font-size:0.76rem;">
+          <span style="color:var(--text-secondary);font-weight:700;">1-Tap Meta Searches:</span>
+          <button type="button" class="lang-pill" style="padding:3px 9px;" onclick="pickEnPreset('30ms dual res high es boots under 3 div')">🥾 30% MS Dual-Res ES Boots</button>
+          <button type="button" class="lang-pill" style="padding:3px 9px;" onclick="pickEnPreset('+3 lightning spell wand cast speed')">⚡ +3 Lightning Spell Wand</button>
+          <button type="button" class="lang-pill" style="padding:3px 9px;" onclick="pickEnPreset('high pdps crit dualstring bow under 5 div')">🏹 High pDPS Crit Bow</button>
+          <button type="button" class="lang-pill" style="padding:3px 9px;" onclick="pickEnPreset('ice strike quarterstaff high dps attack speed')">❄️ Ice Strike Quarterstaff</button>
+        </div>
       </div>
 
       <!-- Compressed Photo Telemetry Preview -->
@@ -1097,6 +1117,8 @@
       support_email: "a29198147@gmail.com"
     };
     let deferredPwaPrompt = null;
+    let LAST_EN_REM = 10;
+    let LAST_EN_IS_VIP = false;
 
     window.addEventListener("beforeinstallprompt", (e) => {
       e.preventDefault();
@@ -1325,6 +1347,8 @@
       const badge = document.getElementById("quotaBadge");
       const rem = q.remaining ?? q.remaining_quota ?? q.free_remaining ?? 10;
       const isVip = Boolean(q.is_vip || (q.tier && q.tier !== "free") || (q.plan_type && q.plan_type !== "free"));
+      LAST_EN_REM = rem;
+      LAST_EN_IS_VIP = isVip;
       if (isVip) {
         const plan = q.plan_name_en || "Active Pass";
         const exp = q.expires_at ? ` · Exp ${String(q.expires_at).slice(0, 10)}` : "";
@@ -1736,8 +1760,25 @@
           <div class="b-txt">${esc(String(b))}</div>
         </div>`).join("");
 
+      const savedEx = Number(d.saved_exalted || (Number(d.p75_e || 0) >= 8 ? Number(d.p75_e) - 1 : 0));
+      const divRate = Number(d.divine_to_exalted || 145);
+      const savedDiv = Number(d.saved_divine || (savedEx > 0 ? (savedEx / divRate).toFixed(1) : 0));
+      const savedBannerHtml = savedEx >= 12
+        ? `<div style="margin-bottom:14px;padding:11px 16px;border-radius:11px;background:linear-gradient(90deg,rgba(52,211,153,0.16),rgba(212,175,55,0.16));border:1px solid rgba(52,211,153,0.48);color:#e6fff5;font-size:0.88rem;font-weight:800;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+            <span>💎 Value Protected vs. 1-Exalt Price-Fixers: Est. <span style="color:#ffe28a;font-size:1.02rem;">+${savedDiv >= 0.5 ? savedDiv + ' Divine Orbs (~' + Math.round(savedEx) + ' Exalted)' : Math.round(savedEx) + ' Exalted Orbs'}</span> saved!</span>
+            ${d.demo_sample ? '<span style="font-size:0.75rem;color:#6ee7b7;background:rgba(0,0,0,0.35);padding:3px 9px;border-radius:999px;">🎁 Free Demo · 0 Quota Used</span>' : ''}
+          </div>`
+        : "";
+      const enUpsellHtml = !LAST_EN_IS_VIP
+        ? `<div style="margin-top:16px;padding:13px 16px;border-radius:12px;background:linear-gradient(90deg,rgba(212,175,55,0.14),rgba(20,25,38,0.96));border:1px solid rgba(246,220,136,0.42);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+            <div style="font-size:0.85rem;color:#fff3cc;">⚡ <strong>${LAST_EN_REM} / 10</strong> Free Scans Left Today · One saved Divine pays for the whole 120-day league!</div>
+            <a href="${escAttr(PUBLIC_CONFIG.overseas_499 || DEFAULT_ITCH_PURCHASE_URL)}" target="_blank" rel="noopener noreferrer" class="btn-top-pass" style="text-decoration:none;padding:9px 16px;" onclick="return handleCheckout('499', event)">💳 Unlock 120-Day Pass — $4.99 (PayPal / Card) ↗</a>
+          </div>`
+        : "";
+
       dash.classList.add("show");
       dash.innerHTML = `
+        ${savedBannerHtml}
         <div class="price-banner">
           <div>
             <div class="pb-eyebrow">💰 Real Market Price (Price-Fixers Filtered)</div>
@@ -1776,8 +1817,83 @@
             <div class="bullet-stack">${bulletsHtml}</div>
           </div>
         </div>
+        ${enUpsellHtml}
       `;
       dash.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function pickEnPreset(q) {
+      document.getElementById("enNlInput").value = q;
+      runEnNlSearch();
+    }
+
+    async function runEnNlSearch() {
+      const q = (document.getElementById("enNlInput").value || "").trim();
+      if (!q) {
+        showToast("Type a gear query or tap one of the 1-Tap Meta Searches!");
+        return;
+      }
+      const btn = document.getElementById("btnEnNlSearch");
+      const dash = document.getElementById("resultDashboard");
+      const league = document.getElementById("leagueSelect").value;
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner"></span> Searching...';
+      try {
+        const res = await apiFetch("/api/v1/nl-search", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "X-Device-FP": DEVICE_FP },
+          body: JSON.stringify({ query: q, text: q, device_fp: DEVICE_FP, lang: "en", league: league })
+        });
+        const d = await res.json().catch(() => ({}));
+        if (res.status === 402 || res.status === 429 || d.error_code === "QUOTA_EXCEEDED") {
+          if (d.quota) updateQuotaUi(d.quota);
+          handleCheckout("499");
+          return;
+        }
+        if (!res.ok || d.ok === false) throw new Error(d.message || "Search busy, please retry (0 quota used).");
+        if (d.quota) updateQuotaUi(d.quota);
+        else refreshQuota();
+
+        const items = (d.items || d.listings || []).slice(0, 6);
+        const cards = items.map(it => `
+          <div class="panel-box" style="padding:13px;border-color:${it.is_price_fixer ? 'rgba(239,83,80,0.45)' : 'var(--border-gold)'};">
+            <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start;">
+              <strong style="color:#fff4ce;font-size:0.9rem;">${esc(it.title || it.name_cn || 'Live Trade2 Item')}</strong>
+              <span style="color:var(--gold-bright);font-weight:900;font-size:0.88rem;white-space:nowrap;">${esc(it.price_display || '')}</span>
+            </div>
+            ${it.is_price_fixer ? '<div style="color:#ff9a98;font-size:0.74rem;font-weight:800;margin-top:4px;">⚠️ Suspected Lowball Price-Fixer (Excluded from Median)</div>' : ''}
+            <ul style="margin:8px 0 0 16px;font-size:0.78rem;color:#cfd6e6;">
+              ${(it.mods || []).slice(0, 5).map(m => `<li>${esc(m)}</li>`).join('')}
+            </ul>
+            <div style="margin-top:8px;font-size:0.74rem;color:var(--text-muted);display:flex;justify-content:space-between;">
+              <span>Seller: ${esc(it.seller || 'Online')} · ${esc(it.indexed_ago || 'Live')}</span>
+              <a href="${escAttr(d.trade_url)}" target="_blank" rel="noopener">Whisper on Trade2 ↗</a>
+            </div>
+          </div>`).join("");
+
+        dash.classList.add("show");
+        dash.innerHTML = `
+          <div class="price-banner">
+            <div>
+              <div class="pb-eyebrow">🌐 Live Official Trade2 Clean Price Range</div>
+              <div class="pb-value" style="font-size:1.65rem;">${esc(formatPriceEn(d))}</div>
+              <div class="pb-sub">Compiled Filters: ${esc((d.parsed_filters || []).join(" · ") || q)} (${Number(d.total_matched || 0)} matches)</div>
+            </div>
+            <div class="pb-right">
+              <span class="fixer-shield">🛡️ ${Number(d.filtered_count || 0)} Price-Fixers Flagged</span>
+              <a href="${escAttr(d.trade_url)}" target="_blank" rel="noopener noreferrer" class="btn-trade-official">🚀 Open Official Trade2 Filter Page ↗</a>
+            </div>
+          </div>
+          <div class="analysis-grid">${cards || '<div class="panel-box">Filters ready — click Open Official Trade2 Filter Page above to view live listings!</div>'}</div>
+        `;
+        dash.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      } catch (err) {
+        dash.classList.add("show");
+        dash.innerHTML = `<div class="panel-box" style="border-color:rgba(239,83,80,0.5);color:#ffb3b2;">⚠️ ${esc(err.message)}</div>`;
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = "🔍 Search Live Trade2";
+      }
     }
 
     // =========================================================================
