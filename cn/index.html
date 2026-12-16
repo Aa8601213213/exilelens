@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-  <title>流放慧眼 AI (ExileLens) —《流放之路2》云端黄装防卖亏估价 &amp; 国际服大白话中文搜装</title>
-  <meta name="description" content="美国原生云专线直连《流放2》国际服官方集市，自动剔除黑商1崇高钓鱼假单，4句大白话算清黄装真实神圣价与做装期望，支持大白话中文一键直达国际服英文集市。">
+  <title>流放慧眼 AI (ExileLens) —《流放之路2》国服 / 台服 / 国际服 通用 · AI 黄装防卖亏估价 &amp; 大白话中文搜装</title>
+  <meta name="description" content="《流放之路2》国服 / 台服 / 国际服 通用 AI 黄装防卖亏估价 & 大白话中文搜装工具，兼容腾讯 WeGame 国服简体、台服繁体与国际服英文装备文本，自动剔除黑商1崇高钓鱼假单，一键直达国际服与台服繁体官方集市。">
   <link rel="icon" href="../icon.svg" type="image/svg+xml">
   <link rel="manifest" href="../manifest.json">
   <meta name="theme-color" content="#0b0d13">
@@ -499,17 +499,26 @@
       font-size: 0.82rem;
       font-weight: 800;
     }
+    .trade-jump-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+    @media (max-width: 860px) {
+      .trade-jump-row { justify-content: flex-start; }
+    }
     .btn-trade-jump {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 11px 20px;
+      gap: 7px;
+      padding: 10px 16px;
       border-radius: 10px;
       background: linear-gradient(135deg, #2563eb, #1d4ed8);
-      border: 1px solid rgba(147, 197, 253, 0.4);
+      border: 1px solid rgba(147, 197, 253, 0.45);
       color: #ffffff;
       font-weight: 800;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       box-shadow: 0 6px 20px rgba(37, 99, 235, 0.35);
       transition: transform 0.15s, box-shadow 0.15s;
     }
@@ -517,6 +526,14 @@
       transform: translateY(-1px);
       box-shadow: 0 8px 25px rgba(59, 130, 246, 0.55);
       text-decoration: none;
+    }
+    .btn-trade-jump.tw {
+      background: linear-gradient(135deg, #0d9488, #0f766e);
+      border-color: rgba(110, 231, 183, 0.48);
+      box-shadow: 0 6px 20px rgba(13, 148, 136, 0.32);
+    }
+    .btn-trade-jump.tw:hover {
+      box-shadow: 0 8px 25px rgba(20, 184, 166, 0.52);
     }
 
     .result-grid {
@@ -951,31 +968,44 @@
       float: right;
     }
 
+    .paywall-402-banner {
+      margin: 12px 0 4px;
+      padding: 13px 16px;
+      border-radius: 12px;
+      background: linear-gradient(90deg, rgba(245, 217, 130, 0.22), rgba(52, 211, 153, 0.16));
+      border: 1.5px solid #f5d982;
+      color: #fff8dc;
+      font-size: 1.02rem;
+      font-weight: 900;
+      line-height: 1.45;
+      text-align: center;
+      box-shadow: 0 6px 22px rgba(212, 175, 55, 0.22);
+    }
     .pay-qr-box {
       display: grid;
-      grid-template-columns: 200px 1fr;
-      gap: 20px;
+      grid-template-columns: 260px 1fr;
+      gap: 22px;
       align-items: center;
-      background: rgba(8, 10, 16, 0.85);
-      border: 1px solid var(--border-gold);
+      background: rgba(8, 10, 16, 0.9);
+      border: 1.5px solid rgba(245, 217, 130, 0.5);
       border-radius: 14px;
       padding: 18px;
       margin-bottom: 18px;
     }
-    @media (max-width: 580px) {
+    @media (max-width: 620px) {
       .pay-qr-box { grid-template-columns: 1fr; text-align: center; }
     }
     .qr-frame {
-      width: 186px;
-      height: 186px;
+      width: 248px;
+      height: 248px;
       margin: 0 auto;
       background: #ffffff;
-      padding: 10px;
-      border-radius: 12px;
+      padding: 12px;
+      border-radius: 14px;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.65), 0 0 0 3px rgba(245, 217, 130, 0.35);
     }
     .redeem-box {
       background: rgba(212, 175, 55, 0.07);
@@ -1049,17 +1079,17 @@
         <img src="../icon.svg" alt="流放慧眼 AI" class="brand-logo">
         <div>
           <span class="brand-title">流放慧眼 AI · ExileLens</span>
-          <span class="brand-sub">《流放2》云端黄装防卖亏鉴宝 &amp; 国际服中文直搜</span>
+          <span class="brand-sub">国服 / 台服 / 国际服 通用 · AI 黄装防卖亏估价 &amp; 大白话中文搜装</span>
         </div>
       </div>
 
       <div class="status-strip">
-        <span class="live-pill" title="洛杉矶云节点实时直连 pathofexile.com/trade2">
+        <span class="live-pill" title="兼容腾讯 WeGame 国服简体、台服繁体、国际服英文装备文本">
           <span class="live-dot"></span>
-          国际服实时集市 + 黑商 1E 钓鱼单自动剔除
+          国服 / 台服 / 国际服 通用 + 黑商 1E 钓鱼单自动剔除
         </span>
         <span id="quotaBadge" class="quota-pill">🎁 免费试用：剩余 10 / 10 次</span>
-        <button type="button" class="btn-unlock-top" onclick="openUnlockModal('199')">⚡ 解锁畅查 / 兑换卡密</button>
+        <button type="button" class="btn-unlock-top" onclick="openUnlockModal('99')">⚡ 解锁畅查 / 兑换卡密</button>
         <a href="../" class="lang-switch" title="Switch to English Console &amp; PC Camera Edition">EN / 主机拍屏版</a>
       </div>
     </div>
@@ -1068,9 +1098,9 @@
   <!-- ===== Main Container ===== -->
   <main class="container">
     <section class="hero">
-      <div class="hero-eyebrow">🛡️ 告别 1 崇高石黑商脚本骗局 · 新设备默认免费送 10 次真查价</div>
+      <div class="hero-eyebrow">🛡️ 国服 / 台服 / 国际服 通用 · AI 黄装防卖亏估价 &amp; 大白话中文搜装</div>
       <h1>黄装别再当废铁卖亏！1.5 秒算清真实神圣价</h1>
-      <p>直连《流放之路2》国际服实时在售池，<strong>自动剔除前排 1E 钓鱼假单</strong>，红黄绿逐条评级词缀含金量，4 句大白话告诉你<strong>值多少、谁在买、要不要继续砸石头做装</strong>。</p>
+      <p>完美支持<strong>腾讯 WeGame 国服简体、台服繁体、国际服英文</strong>装备文本，实时比对官方集市在售池并<strong>自动剔除前排 1E 钓鱼假单</strong>，红黄绿逐条评级词缀含金量，4 句大白话告诉你<strong>值多少、谁在买、要不要继续砸石头做装</strong>。</p>
       <div style="margin:14px auto 0;max-width:860px;background:linear-gradient(90deg,rgba(224,79,79,0.14),rgba(212,175,55,0.18),rgba(52,211,153,0.14));border:1px solid rgba(245,217,130,0.38);border-radius:12px;padding:9px 16px;font-size:0.86rem;color:#fff4ce;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;">
         <span>🔥 <strong>真实防卖亏实录</strong>：集市前 3 单黑商全挂 <code style="color:#ff9494;">1 崇高石</code> 压价钓鱼</span>
         <span>➔</span>
@@ -1084,18 +1114,18 @@
         <div class="tab-buttons">
           <button type="button" id="tabBtnAppraise" class="tab-btn active" onclick="switchTab('appraise')">
             🔍 黄装防卖亏 AI 估价
-            <span class="tab-badge">防 1E 钓鱼</span>
+            <span class="tab-badge">国服/台服/国际服通用</span>
           </button>
           <button type="button" id="tabBtnSearch" class="tab-btn" onclick="switchTab('search')">
-            🌐 国际服大白话中文搜装
-            <span class="tab-badge" style="background:rgba(52,211,153,0.18);color:#6ee7b7;border-color:rgba(52,211,153,0.4);">1.5秒直达</span>
+            🌐 大白话中文搜装
+            <span class="tab-badge" style="background:rgba(52,211,153,0.18);color:#6ee7b7;border-color:rgba(52,211,153,0.4);">国际服+台服双直达</span>
           </button>
         </div>
 
         <div class="league-bar">
           <label for="leagueSelect">当前交易赛季：</label>
           <select id="leagueSelect" class="league-select">
-            <option value="Dawn of the Hunt">Dawn of the Hunt (当前赛季)</option>
+            <option value="Conquerors of Wraeclast">Conquerors of Wraeclast (瓦尔克拉斯征服者)</option>
             <option value="Standard">Standard (永久标准)</option>
           </select>
         </div>
@@ -1115,7 +1145,7 @@
         </div>
 
         <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:12px;padding:8px 12px;background:rgba(52,211,153,0.07);border:1px dashed rgba(52,211,153,0.35);border-radius:10px;font-size:0.81rem;">
-          <span style="color:#6ee7b7;font-weight:800;">🌐 没复制装备？直接点大白话搜国际服真单：</span>
+          <span style="color:#6ee7b7;font-weight:800;">🌐 没复制装备？直接点大白话一键搜集市真单：</span>
           <button type="button" class="btn-sample" style="padding:4px 10px;font-size:0.78rem;" onclick="jumpToNlSearch('30移速双抗鞋')">🥾 双抗鞋</button>
           <button type="button" class="btn-sample" style="padding:4px 10px;font-size:0.78rem;" onclick="jumpToNlSearch('高护盾精魂胸甲')">🛡️ 精魂胸甲</button>
           <button type="button" class="btn-sample" style="padding:4px 10px;font-size:0.78rem;" onclick="jumpToNlSearch('5神圣以内高暴击物理弓')">🏹 物理弓</button>
@@ -1124,10 +1154,10 @@
           <button type="button" class="btn-sample" style="padding:4px 10px;font-size:0.78rem;" onclick="jumpToNlSearch('高血混沌抗双抗戒')">💍 双抗戒</button>
         </div>
 
-        <textarea id="itemTextInput" class="item-textarea" placeholder="在《流放之路2》游戏内鼠标指着装备按 Ctrl+C（支持国服/汉化中文文本 或 国际服英文原文），然后点上方【一键读取剪贴板】或在此 Ctrl+V 粘贴...&#10;&#10;示例格式：&#10;稀有度: 稀有&#10;风暴之弦 专家双弦弓&#10;--------&#10;物理伤害提高 148%&#10;附加 28 - 52 物理伤害&#10;暴击率提高 +4.1%&#10;暴击伤害加成 +35%&#10;攻击速度提高 16%&#10;投射物技能等级 +2"></textarea>
+        <textarea id="itemTextInput" class="item-textarea" placeholder="在《流放之路2》游戏内鼠标指着装备按 Ctrl+C（完美兼容腾讯 WeGame 国服简体、台服繁体、国际服英文文本），然后点上方【一键读取剪贴板】或在此 Ctrl+V 粘贴...&#10;&#10;示例格式（国服/台服/国际服通用）：&#10;稀有度：稀有&#10;风暴之弦 专家细杖&#10;--------&#10;暴击几率：11.20%&#10;--------&#10;该装备附加 148% 物理伤害&#10;附加 28 - 52 物理伤害&#10;暴击几率 +3.8%&#10;暴击伤害加成 +35%&#10;攻击速度提高 16%&#10;已污染"></textarea>
 
         <div class="action-row">
-          <span class="hint-text">💡 仅在成功查出真实集市结果后扣 1 次额度，报错或空输入绝不扣次。</span>
+          <span class="hint-text">💡 仅在成功查出有效集市结果后扣 1 次额度，搜空、报错或内置样例绝不扣次。</span>
           <div class="btn-group-right">
             <button type="button" class="btn-ghost" onclick="clearAppraise()">清空</button>
             <button type="button" id="btnRunAppraise" class="btn-primary-gold" onclick="runAppraise()">
@@ -1140,12 +1170,12 @@
         <div id="appraiseResult" class="result-box" style="display:none;"></div>
       </div>
 
-      <!-- ===== TAB 2: 国际服大白话中文搜装 ===== -->
+      <!-- ===== TAB 2: 大白话中文搜装 ===== -->
       <div id="paneSearch" class="tab-pane">
         <div class="nl-search-bar">
           <input type="text" id="nlQueryInput" class="nl-input" placeholder="直接输大白话需求，如：5神圣以内高暴击大弓 / 30移速双抗高血鞋..." onkeydown="if(event.key==='Enter') runNlSearch()">
           <button type="button" id="btnRunSearch" class="btn-primary-gold" onclick="runNlSearch()">
-            🔍 1.5 秒搜国际服真单
+            🔍 1.5 秒大白话搜真单
           </button>
         </div>
 
@@ -1199,7 +1229,7 @@
             <ul class="tier-features">
               <li>30 天不限次畅查（每日 300 次保护上限）</li>
               <li>6 词缀黄装智能降维匹配真实成交区间</li>
-              <li>国际服大白话中文一键生成英文集市链接</li>
+              <li>大白话中文一键直达国际服 / 台服繁体集市</li>
               <li>支持绑定自己 2 台电脑（家里+笔记本通用）</li>
             </ul>
           </div>
@@ -1229,20 +1259,23 @@
   <div id="unlockModal" class="modal-backdrop" onclick="if(event.target===this) closeUnlockModal()">
     <div class="modal-card">
       <button type="button" class="modal-close" onclick="closeUnlockModal()" aria-label="关闭">×</button>
-      <h3 style="font-size:1.28rem;color:#fff4ce;">⚡ 解锁流放慧眼 AI 云端畅查 &amp; 卡密激活</h3>
-      <p id="modalQuotaBanner" style="font-size:0.85rem;color:var(--text-secondary);margin-top:4px;">
-        选择下方任一卡种，微信/支付宝扫码付款后页面当场自动显示卡密，粘贴到下方即可秒激活！
+      <h3 id="modalMainHeadline" style="font-size:1.3rem;color:#fff4ce;">⚡ 已免费帮你鉴定 10 次，3.3 元再享 200 次估价，防卖亏 1 件即回本</h3>
+      <div id="paywall402Hero" class="paywall-402-banner">
+        🔥 已免费帮你鉴定 10 次，3.3 元再享 200 次估价，防卖亏 1 件即回本！
+      </div>
+      <p id="modalQuotaBanner" style="font-size:0.85rem;color:var(--text-secondary);margin-top:8px;">
+        无需切换，直接用微信 / 支付宝扫下方大码付款后页面当场自动显示卡密，粘贴到下方秒激活！
       </p>
 
       <div class="modal-tier-tabs">
-        <button type="button" id="mOpt99" class="m-tier-opt" onclick="selectModalTier('99')">
-          <div style="font-weight:800;font-size:0.92rem;color:#fff2c6;">体验卡 · ¥3.3</div>
-          <div style="font-size:0.78rem;color:var(--text-secondary);margin-top:3px;">200 次鉴宝+中文搜装 (90天)</div>
+        <button type="button" id="mOpt99" class="m-tier-opt selected" onclick="selectModalTier('99')">
+          <span class="t-tag">超值首选</span>
+          <div style="font-weight:800;font-size:0.95rem;color:#fff2c6;">体验卡 · ¥3.3</div>
+          <div style="font-size:0.78rem;color:#6ee7b7;margin-top:3px;">200 次估价+搜装 (防卖亏1件回本)</div>
         </button>
-        <button type="button" id="mOpt199" class="m-tier-opt selected" onclick="selectModalTier('199')">
-          <span class="t-tag">主推</span>
+        <button type="button" id="mOpt199" class="m-tier-opt" onclick="selectModalTier('199')">
           <div style="font-weight:800;font-size:0.92rem;color:#fff2c6;">黄金月卡 · ¥6.6</div>
-          <div style="font-size:0.78rem;color:#6ee7b7;margin-top:3px;">30天畅查 · 折每天仅2毛钱</div>
+          <div style="font-size:0.78rem;color:var(--text-secondary);margin-top:3px;">30天畅查 · 折每天仅2毛钱</div>
         </button>
         <button type="button" id="mOpt399" class="m-tier-opt" onclick="selectModalTier('399')">
           <div style="font-weight:800;font-size:0.92rem;color:#fff2c6;">赛季卡 · ¥13.3</div>
@@ -1253,20 +1286,20 @@
       <div class="pay-qr-box">
         <div>
           <div id="qrContainer" class="qr-frame"></div>
-          <div style="text-align:center;font-size:0.74rem;color:var(--text-secondary);margin-top:7px;">微信 / 支付宝手机扫码秒发码</div>
+          <div style="text-align:center;font-size:0.8rem;font-weight:800;color:#ffe38f;margin-top:8px;">📱 微信 / 支付宝扫码 3 秒自动发码</div>
         </div>
         <div>
-          <div id="selTierTitle" style="font-size:1.1rem;font-weight:900;color:var(--gold-bright);margin-bottom:6px;">
-            👑 畅刷黄金月卡 — ¥6.6（30 天畅查）
+          <div id="selTierTitle" style="font-size:1.15rem;font-weight:900;color:var(--gold-bright);margin-bottom:6px;">
+            ⚡ 破冰体验卡 — ¥3.3（再享 200 次估价 · 防卖亏 1 件即回本）
           </div>
-          <p id="selTierDesc" style="font-size:0.85rem;color:#d3d9e6;margin-bottom:14px;">
-            少卖亏一件高暴双弦弓或高盾抗性鞋，直接赚回十张月卡！付款后面包多自动弹出 `CLD199-...` 卡密，无需等待人工发货。
+          <p id="selTierDesc" style="font-size:0.87rem;color:#d3d9e6;margin-bottom:14px;">
+            已免费帮你鉴定 10 次，3.3 元再享 200 次估价，防卖亏 1 件即回本！支持绑定 2 台本人设备，付款后面包多自动弹出 `CLD99-...` 卡密，无需人工等待。
           </p>
           <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
-            <a id="btnOpenBuyLink" href="#" target="_blank" rel="noopener" class="btn-primary-gold" style="text-decoration:none;padding:10px 20px;font-size:0.9rem;">
-              💳 一键打开购买发卡页 ↗
+            <a id="btnOpenBuyLink" href="https://mbd.pub/o/bread/YZaXlZhpZA==" target="_blank" rel="noopener" class="btn-primary-gold" style="text-decoration:none;padding:11px 22px;font-size:0.93rem;">
+              💳 一键打开 ¥3.3 自动发卡页 ↗
             </a>
-            <span id="buyLinkHint" style="font-size:0.76rem;color:var(--text-muted);">电脑端可直接点此跳转支付宝/微信扫码</span>
+            <span id="buyLinkHint" style="font-size:0.77rem;color:var(--text-muted);">电脑端也可直接点此打开支付页扫码</span>
           </div>
         </div>
       </div>
@@ -1363,11 +1396,11 @@
       mbd_99: "https://mbd.pub/o/bread/YZaXlZhpZA==",
       mbd_199: "https://mbd.pub/o/bread/YZaXlZhpZg==",
       mbd_399: "https://mbd.pub/o/bread/YZaXlZhpZw==",
-      fallback_mbd: "https://mbd.pub/o/bread/YZaXlZhpZg==",
-      league: "Dawn of the Hunt",
+      fallback_mbd: "https://mbd.pub/o/bread/YZaXlZhpZA==",
+      league: "Conquerors of Wraeclast",
       support_email: "a29198147@gmail.com"
     };
-    let CURRENT_MODAL_TIER = "199";
+    let CURRENT_MODAL_TIER = "99";
     let LAST_QUOTA_REM = 10;
     let LAST_QUOTA_IS_VIP = false;
 
@@ -1715,11 +1748,14 @@
           sel.innerHTML = "";
           cfg.leagues.forEach((lg, idx) => {
             const id = typeof lg === "string" ? lg : (lg.id || lg.name);
-            const label = typeof lg === "string" ? lg : (lg.label_cn || lg.text || lg.label || lg.name || lg.id);
+            let label = typeof lg === "string" ? lg : (lg.label_cn || lg.text || lg.label || lg.name || lg.id);
             if (id) {
+              if (id === "Conquerors of Wraeclast" && !String(label).includes("Conquerors of Wraeclast")) {
+                label = `Conquerors of Wraeclast (${label})`;
+              }
               const opt = document.createElement("option");
               opt.value = id;
-              opt.textContent = idx === 0 && !String(label).includes("(") ? `${label} (当前赛季)` : label;
+              opt.textContent = idx === 0 && !String(label).includes("(") ? `${label} (瓦尔克拉斯征服者)` : label;
               sel.appendChild(opt);
             }
           });
@@ -1729,7 +1765,7 @@
           if (![...sel.options].some(o => o.value === lg)) {
             const opt = document.createElement("option");
             opt.value = lg;
-            opt.textContent = `${lg} (当前赛季)`;
+            opt.textContent = lg === "Conquerors of Wraeclast" ? "Conquerors of Wraeclast (瓦尔克拉斯征服者)" : `${lg} (当前赛季)`;
             sel.insertBefore(opt, sel.firstChild);
           }
           sel.value = lg;
@@ -1784,7 +1820,7 @@
       const sample = SAMPLES[key];
       if (!sample) return;
       document.getElementById("itemTextInput").value = sample;
-      showToast("⚡ 0 扣次真机样例已填入，正在直连国际服去钓鱼估价...");
+      showToast("⚡ 0 扣次真机样例已填入，正在实时去钓鱼估价...");
       runAppraise(true);
     }
 
@@ -1836,7 +1872,7 @@
       const isBuiltinSample = Boolean(isSampleClick && (itemText === SAMPLES.bow || itemText === SAMPLES.boots));
 
       btn.disabled = true;
-      btn.innerHTML = '<span class="spinner"></span> 正在直连国际服剔除 1E 钓鱼单...';
+      btn.innerHTML = '<span class="spinner"></span> 正在实时比价并剔除 1E 钓鱼单...';
 
       try {
         const reqBody = JSON.stringify({
@@ -1868,7 +1904,8 @@
 
         if (res.status === 402 || res.status === 429 || data.error_code === "QUOTA_EXCEEDED" || data.error_code === "NO_QUOTA") {
           if (data.quota) applyQuotaState(data.quota);
-          openUnlockModal("199", data.message || "您的 10 次免费试用额度已用完！扫码解锁黄金月卡（折每天仅 2 毛钱）即可无限畅查。");
+          renderInline402Card(out);
+          openUnlockModal("99", "已免费帮你鉴定 10 次，3.3 元再享 200 次估价，防卖亏 1 件即回本", true);
           return;
         }
         if (!res.ok || data.ok === false) {
@@ -1955,6 +1992,7 @@
         (d.item_name || d.base_type ? `识别基底：${[d.item_name, d.base_type].filter(Boolean).join(" · ")}` : "基于国际服 P25 ~ P75 去极值真实挂单分布");
       const filteredCnt = d.filtered_count ?? d.price_fixers_filtered ?? d.scam_filtered_count ?? d.removed_fixers ?? 0;
       const tradeUrl = d.trade_url || d.official_url || d.search_url || d.trade2_url || "https://www.pathofexile.com/trade2";
+      const tradeUrlTw = d.trade_url_tw || (d.query_id ? `https://pathofexile.tw/trade2/search/poe2/${encodeURIComponent("瓦爾克拉斯征服者")}/${encodeURIComponent(d.query_id)}` : "https://pathofexile.tw/trade2");
       const mods = d.mod_ratings || d.mods || d.affixes || d.mod_breakdown || [];
       const advices = extractFourAdvice(d);
 
@@ -2015,9 +2053,14 @@
             <span class="scam-shield-pill">
               🛡️ 已自动识别并剔除 ${Number(filteredCnt)} 单黑商低价钓鱼假单
             </span>
-            <a href="${escapeAttr(tradeUrl)}" target="_blank" rel="noopener noreferrer" class="btn-trade-jump">
-              🔗 一键打开国际服集市同款在售单 ↗
-            </a>
+            <div class="trade-jump-row">
+              <a href="${escapeAttr(tradeUrl)}" target="_blank" rel="noopener noreferrer" class="btn-trade-jump">
+                🌐 直达国际服集市 ↗
+              </a>
+              <a href="${escapeAttr(tradeUrlTw)}" target="_blank" rel="noopener noreferrer" class="btn-trade-jump tw">
+                🏮 直达台服繁体集市 ↗
+              </a>
+            </div>
           </div>
         </div>
 
@@ -2059,7 +2102,7 @@
       const league = document.getElementById("leagueSelect").value;
 
       btn.disabled = true;
-      btn.innerHTML = '<span class="spinner"></span> 正在生成官方英文集市过滤并拉取真单...';
+      btn.innerHTML = '<span class="spinner"></span> 正在生成官方集市过滤并拉取真单...';
 
       try {
         let res = await apiFetch("/api/v1/nl-search", {
@@ -2088,7 +2131,8 @@
 
         if (res.status === 402 || res.status === 429 || data.error_code === "QUOTA_EXCEEDED" || data.error_code === "NO_QUOTA") {
           if (data.quota) applyQuotaState(data.quota);
-          openUnlockModal("199", data.message || "您的 10 次免费试用已用完！扫码解锁黄金月卡（折每天仅 2 毛钱）即可无限使用大白话中文直搜。");
+          renderInline402Card(out);
+          openUnlockModal("99", "已免费帮你鉴定 10 次，3.3 元再享 200 次估价，防卖亏 1 件即回本", true);
           return;
         }
         if (!res.ok || data.ok === false) {
@@ -2104,19 +2148,51 @@
         out.innerHTML = `<div class="sub-panel" style="border-color:rgba(224,79,79,0.5);color:#ffb3b3;">⚠️ ${escapeHtml(err.message || "搜装服务暂时繁忙")}</div>`;
       } finally {
         btn.disabled = false;
-        btn.innerHTML = "🔍 1.5 秒搜国际服真单";
+        btn.innerHTML = "🔍 1.5 秒大白话搜真单";
       }
     }
 
     function renderSearchResult(d, rawQuery) {
       const out = document.getElementById("searchResult");
       const tradeUrl = d.trade_url || d.search_url || d.official_url || d.url || "https://www.pathofexile.com/trade2";
+      const tradeUrlTw = d.trade_url_tw || (d.query_id ? `https://pathofexile.tw/trade2/search/poe2/${encodeURIComponent("瓦爾克拉斯征服者")}/${encodeURIComponent(d.query_id)}` : "https://pathofexile.tw/trade2");
+
+      if (d.no_affix_match === true || d.quota_deducted === false) {
+        const tipText = d.rewrite_suggestion || d.suggestion || d.message ||
+          `未识别到「${rawQuery}」对应的具体装备部位或词缀（暂不支持直接搜技能名或未收录暗金名），本次未扣除任何免费/卡密次数！`;
+        const examples = Array.isArray(d.rewrite_examples) && d.rewrite_examples.length > 0
+          ? d.rewrite_examples
+          : ["30移速双抗高血鞋", "5神圣以内高暴击物理弓", "高攻速暴击冰击杖", "加3电法杖", "高护盾精魂胸甲"];
+        out.style.display = "block";
+        out.innerHTML = `
+          <div style="padding:20px 22px;border-radius:14px;background:linear-gradient(135deg,rgba(16,185,129,0.14),rgba(13,25,24,0.96));border:1.5px solid rgba(52,211,153,0.55);color:#ecfdf5;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+              <span style="font-size:1.05rem;font-weight:900;color:#6ee7b7;">🌿 搜空友好保护：本次未扣任何次数（0 扣次）</span>
+              <span style="font-size:0.8rem;padding:4px 12px;border-radius:999px;background:rgba(52,211,153,0.18);border:1px solid rgba(52,211,153,0.45);color:#a7f3d0;font-weight:800;">剩余额度完好保留</span>
+            </div>
+            <p style="font-size:0.91rem;color:#d1fae5;line-height:1.65;margin-bottom:14px;">${escapeHtml(tipText)}</p>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:16px;">
+              <span style="font-size:0.82rem;font-weight:800;color:#fde68a;">💡 点一下直接按标准词缀搜：</span>
+              ${examples.map(ex => `<button type="button" class="capsule-btn" style="border-color:rgba(52,211,153,0.5);color:#ecfdf5;" onclick="pickCapsule('${escapeAttr(ex)}')">🔍 ${escapeHtml(ex)}</button>`).join("")}
+            </div>
+            <div class="trade-jump-row" style="justify-content:flex-start;">
+              <a href="${escapeAttr(tradeUrl)}" target="_blank" rel="noopener noreferrer" class="btn-trade-jump">
+                🌐 直达国际服集市 ↗
+              </a>
+              <a href="${escapeAttr(tradeUrlTw)}" target="_blank" rel="noopener noreferrer" class="btn-trade-jump tw">
+                🏮 直达台服繁体集市 ↗
+              </a>
+            </div>
+          </div>`;
+        return;
+      }
+
       const avgPrice = d.clean_avg_price || d.avg_price || d.real_price_range || d.price_summary || "已剔除钓鱼单";
       const filteredCnt = d.filtered_count ?? d.price_fixers_filtered ?? 0;
       const items = (d.items || d.listings || d.results || []).slice(0, 6);
       const parsedSummary = d.parsed_summary || d.filters_summary ||
         (typeof d.parsed_filters === "string" ? d.parsed_filters : "") ||
-        `已将「${rawQuery}」自动转换为国际服英文词缀权重与预算上限`;
+        `已将「${rawQuery}」自动转换为官方集市词缀权重与预算上限`;
 
       const cardsHtml = items.length > 0
         ? items.map((it, idx) => {
@@ -2162,25 +2238,30 @@
       out.innerHTML = `
         <div class="price-hero-card">
           <div>
-            <div class="price-label">🌐 国际服官方集市中文直搜已就绪 · 去钓鱼后参考均价</div>
+            <div class="price-label">🌐 官方集市中文直搜已就绪 · 去钓鱼后参考均价</div>
             <div class="price-value" style="font-size:1.65rem;">${escapeHtml(typeof avgPrice === "string" ? avgPrice : JSON.stringify(avgPrice))}</div>
             <div class="price-sub">${escapeHtml(parsedSummary)}</div>
           </div>
           <div class="anti-scam-badges">
             <span class="scam-shield-pill">🛡️ 已标记/剔除 ${Number(filteredCnt)} 单异常低价钓鱼单</span>
-            <a href="${escapeAttr(tradeUrl)}" target="_blank" rel="noopener noreferrer" class="btn-trade-jump">
-              🚀 一键打开国际服官方集市完整结果页 ↗
-            </a>
+            <div class="trade-jump-row">
+              <a href="${escapeAttr(tradeUrl)}" target="_blank" rel="noopener noreferrer" class="btn-trade-jump">
+                🌐 直达国际服集市 ↗
+              </a>
+              <a href="${escapeAttr(tradeUrlTw)}" target="_blank" rel="noopener noreferrer" class="btn-trade-jump tw">
+                🏮 直达台服繁体集市 ↗
+              </a>
+            </div>
           </div>
         </div>
 
         <div style="font-size:0.92rem;font-weight:800;color:var(--gold-bright);margin-bottom:4px;">
-          📦 前 ${items.length || 6} 件国际服实时在售装备（已自动翻译为中文词缀）：
+          📦 前 ${items.length || 6} 件实时在售装备（已自动翻译为简体中文词缀）：
         </div>
         <div class="cards-grid-6">${cardsHtml}</div>
         ${!LAST_QUOTA_IS_VIP ? `
         <div style="margin-top:16px;padding:12px 16px;border-radius:12px;background:linear-gradient(90deg,rgba(212,175,55,0.14),rgba(24,29,43,0.95));border:1px solid rgba(245,217,130,0.42);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
-          <div style="font-size:0.85rem;color:#fff2c6;">⚡ 剩余 <strong>${LAST_QUOTA_REM} / 10</strong> 次免费额度 · 想全天无限用中文直搜国际服好货？</div>
+          <div style="font-size:0.85rem;color:#fff2c6;">⚡ 剩余 <strong>${LAST_QUOTA_REM} / 10</strong> 次免费额度 · 3.3 元再享 200 次估价与搜装，防卖亏 1 件即回本！</div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <button type="button" class="btn-sample" onclick="openUnlockModal('99')">⚡ ¥3.3 体验卡(200次)</button>
             <button type="button" class="btn-unlock-top" onclick="openUnlockModal('199')">👑 ¥6.6 黄金月卡(30天畅查) ↗</button>
@@ -2192,31 +2273,79 @@
     // =========================================================================
     // 8. 云卡解锁弹窗 & 卡密绑定激活 (POST /api/v1/redeem)
     // =========================================================================
+    const MBD_33_DEFAULT = "https://mbd.pub/o/bread/YZaXlZhpZA==";
     const TIER_META = {
       "99": {
-        title: "⚡ 破冰体验卡 — ¥3.3（200 次鉴宝+中文搜装）",
-        desc: "90 天超长有效，支持绑定自己 2 台电脑。微信/支付宝付款后面包多当场弹出 CLD99-... 卡密，复制粘贴到下方秒激活！"
+        title: "⚡ 破冰体验卡 — ¥3.3（再享 200 次估价+中文搜装 · 防卖亏 1 件即回本）",
+        desc: "已免费帮你鉴定 10 次，3.3 元再享 200 次估价，防卖亏 1 件即回本！90 天超长有效，支持绑 2 台电脑，微信/支付宝扫码当场弹出 CLD99-... 卡密！",
+        btnLabel: "💳 一键打开 ¥3.3 自动发卡页 ↗"
       },
       "199": {
-        title: "👑 畅刷黄金月卡 — ¥6.6（30 天畅查 · 92%玩家首选）",
-        desc: "折合每天仅 2 毛钱，少卖亏一件极品黄装直接赚回十张卡！微信/支付宝付款后当场自动显示 CLD199-... 卡密。"
+        title: "👑 畅刷黄金月卡 — ¥6.6（30 天畅查 · 折每天仅 2 毛钱）",
+        desc: "少卖亏一件极品黄装直接赚回十张卡！30 天不限次畅查，微信/支付宝付款后当场自动显示 CLD199-... 卡密。",
+        btnLabel: "💳 一键打开 ¥6.6 自动发卡页 ↗"
       },
       "399": {
         title: "🏆 赛季毕业通行证 — ¥13.3（120 天全赛季 · 绑 2 台电脑）",
-        desc: "120 天全赛季高配畅查（家里+网吧/笔记本双机绑定），付款后当场自动显示 CLD399-... 卡密。"
+        desc: "120 天全赛季高配畅查（家里+网吧/笔记本双机绑定），付款后当场自动显示 CLD399-... 卡密。",
+        btnLabel: "💳 一键打开 ¥13.3 自动发卡页 ↗"
       }
     };
 
-    function openUnlockModal(tier = "199", bannerMsg = "") {
-      CURRENT_MODAL_TIER = tier;
-      if (bannerMsg) {
-        const b = document.getElementById("modalQuotaBanner");
-        b.style.color = "#ffdf8e";
-        b.textContent = bannerMsg;
+    function renderInline402Card(containerEl) {
+      if (!containerEl) return;
+      const buy33 = PUBLIC_CONFIG.mbd_99 || MBD_33_DEFAULT;
+      containerEl.style.display = "block";
+      containerEl.innerHTML = `
+        <div style="padding:22px;border-radius:16px;background:linear-gradient(135deg,rgba(36,28,12,0.96),rgba(14,18,28,0.98));border:2px solid #f5d982;box-shadow:0 16px 45px rgba(0,0,0,0.65);">
+          <div style="font-size:1.18rem;font-weight:900;color:#fff4ce;margin-bottom:14px;text-align:center;">
+            🔥 已免费帮你鉴定 10 次，3.3 元再享 200 次估价，防卖亏 1 件即回本
+          </div>
+          <div class="pay-qr-box" style="margin-bottom:12px;">
+            <div>
+              <div class="qr-frame">${generateQrSvg(buy33, 224)}</div>
+              <div style="text-align:center;font-size:0.8rem;font-weight:800;color:#ffe38f;margin-top:8px;">📱 微信 / 支付宝直接扫大码 · 秒发卡密</div>
+            </div>
+            <div>
+              <div style="font-size:1.08rem;font-weight:900;color:#f5d982;margin-bottom:8px;">⚡ ¥3.3 破冰体验卡（200 次全功能 · 90 天有效）</div>
+              <p style="font-size:0.88rem;color:#e2e8f0;line-height:1.6;margin-bottom:14px;">
+                支持国服 / 台服 / 国际服黄装去钓鱼 AI 估价与大白话搜装，可绑 2 台设备。扫码付款后面包多页面当场自动显示卡密，复制后点击下方按钮即可秒激活！
+              </p>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                <a href="${escapeAttr(buy33)}" target="_blank" rel="noopener" class="btn-primary-gold" style="text-decoration:none;padding:11px 20px;font-size:0.9rem;">
+                  💳 打开 ¥3.3 自动发卡页 ↗
+                </a>
+                <button type="button" class="btn-clipboard" onclick="openUnlockModal('99', '已免费帮你鉴定 10 次，3.3 元再享 200 次估价，防卖亏 1 件即回本', true)">
+                  🔑 输入卡密立即激活
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>`;
+    }
+
+    function openUnlockModal(tier = "99", bannerMsg = "", isPaywall402 = false) {
+      CURRENT_MODAL_TIER = tier || "99";
+      const heroEl = document.getElementById("paywall402Hero");
+      const headlineEl = document.getElementById("modalMainHeadline");
+      const b = document.getElementById("modalQuotaBanner");
+      if (isPaywall402 || LAST_QUOTA_REM <= 0) {
+        if (heroEl) {
+          heroEl.style.display = "block";
+          heroEl.textContent = "🔥 已免费帮你鉴定 10 次，3.3 元再享 200 次估价，防卖亏 1 件即回本";
+        }
+        if (headlineEl) headlineEl.textContent = "⚡ 已免费帮你鉴定 10 次，3.3 元再享 200 次估价，防卖亏 1 件即回本";
+      } else {
+        if (heroEl) heroEl.style.display = "block";
+        if (headlineEl) headlineEl.textContent = "⚡ 解锁流放慧眼 AI 云端畅查 & 卡密秒激活";
       }
+      if (bannerMsg && b) {
+        b.style.color = "#ffdf8e";
+        b.textContent = bannerMsg + "（直接用微信/支付宝扫下方 3.3 元大码付款，当场自动弹出卡密！）";
+      }
+      selectModalTier(CURRENT_MODAL_TIER);
       document.getElementById("unlockModal").classList.add("open");
       fetchPublicConfig();
-      selectModalTier(tier);
     }
 
     function closeUnlockModal() {
@@ -2232,35 +2361,32 @@
     }
 
     function renderModalTierDetails() {
-      const meta = TIER_META[CURRENT_MODAL_TIER] || TIER_META["199"];
+      const meta = TIER_META[CURRENT_MODAL_TIER] || TIER_META["99"];
       document.getElementById("selTierTitle").textContent = meta.title;
       document.getElementById("selTierDesc").textContent = meta.desc;
 
       const urlMap = {
-        "99": PUBLIC_CONFIG.mbd_99 || PUBLIC_CONFIG.fallback_mbd,
+        "99": PUBLIC_CONFIG.mbd_99 || MBD_33_DEFAULT,
         "199": PUBLIC_CONFIG.mbd_199 || PUBLIC_CONFIG.fallback_mbd,
         "399": PUBLIC_CONFIG.mbd_399 || PUBLIC_CONFIG.fallback_mbd
       };
-      const buyUrl = urlMap[CURRENT_MODAL_TIER] || "";
+      const buyUrl = urlMap[CURRENT_MODAL_TIER] || MBD_33_DEFAULT;
       const qrEl = document.getElementById("qrContainer");
       const btnLink = document.getElementById("btnOpenBuyLink");
       const hintEl = document.getElementById("buyLinkHint");
 
       if (buyUrl && /^https?:\/\//i.test(buyUrl)) {
-        qrEl.innerHTML = generateQrSvg(buyUrl, 166);
+        qrEl.innerHTML = generateQrSvg(buyUrl, 224);
         btnLink.href = buyUrl;
+        btnLink.textContent = meta.btnLabel || "💳 一键打开购买发卡页 ↗";
         btnLink.onclick = null;
-        hintEl.textContent = "微信 / 支付宝付款后页面自动显示卡密";
+        hintEl.textContent = "微信 / 支付宝付款后页面当场自动显示卡密";
       } else {
         const fallbackMail = `mailto:${PUBLIC_CONFIG.support_email}?subject=${encodeURIComponent("获取流放慧眼AI激活卡密")}`;
-        qrEl.innerHTML = generateQrSvg(window.location.href.split("#")[0] + "#pricingSection", 166);
-        btnLink.href = fallbackMail;
-        btnLink.onclick = (e) => {
-          e.preventDefault();
-          fetchPublicConfig();
-          showToast("正在同步最新自动发卡通道，若已有卡密请直接在下方输入框激活！");
-        };
-        hintEl.textContent = "发卡通道同步中，已有卡密可直接在下方兑换激活";
+        qrEl.innerHTML = generateQrSvg(MBD_33_DEFAULT, 224);
+        btnLink.href = MBD_33_DEFAULT;
+        btnLink.onclick = null;
+        hintEl.textContent = "微信 / 支付宝付款后页面当场自动显示卡密";
       }
     }
 
