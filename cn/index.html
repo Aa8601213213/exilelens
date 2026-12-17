@@ -1333,6 +1333,9 @@
       <a href="../refund.html">退款保障 (Refund)</a> &nbsp;·&nbsp;
       客服邮箱：<a href="mailto:a29198147@gmail.com">a29198147@gmail.com</a>
     </p>
+    <p style="margin-top:9px;">
+      <button type="button" id="btnUsageDigestToggle" onclick="toggleUsageDigest()" style="background:rgba(255,255,255,0.03);border:1px solid rgba(52,211,153,0.36);color:#a7f3d0;padding:3px 11px;border-radius:999px;font-size:0.75rem;transition:all 0.15s;" title="仅统计功能按钮点击次数用于精简冷门按钮，不含任何账号、角色或装备原文">匿名功能热度统计：开启</button>
+    </p>
   </footer>
 
   <script>
@@ -1777,7 +1780,7 @@
 
     async function refreshQuota() {
       try {
-        const res = await apiFetch(`/api/v1/quota?device_fp=${encodeURIComponent(DEVICE_FP)}`, {
+        const res = await apiFetch(`/api/v1/quota?device_fp=${encodeURIComponent(DEVICE_FP)}&lang=zh`, {
           headers: { "X-Device-FP": DEVICE_FP }
         });
         if (!res.ok) return;
@@ -1906,7 +1909,7 @@
         if (res.status === 402 || res.status === 429 || data.error_code === "QUOTA_EXCEEDED" || data.error_code === "NO_QUOTA") {
           if (data.quota) applyQuotaState(data.quota);
           renderInline402Card(out);
-          openUnlockModal("99", "已免费帮你鉴定 10 次，3.3 元再享 200 次估价，防卖亏 1 件即回本", true);
+          openUnlockModal("99", "已免费帮你鉴定 10 次，3.3 元再享 200 次估价，防卖亏 1 件即回本", true, true);
           return;
         }
         if (!res.ok || data.ok === false) {
@@ -2268,7 +2271,7 @@
         if (res.status === 402 || res.status === 429 || data.error_code === "QUOTA_EXCEEDED" || data.error_code === "NO_QUOTA") {
           if (data.quota) applyQuotaState(data.quota);
           renderInline402Card(out);
-          openUnlockModal("99", "已免费帮你鉴定 10 次，3.3 元再享 200 次估价，防卖亏 1 件即回本", true);
+          openUnlockModal("99", "已免费帮你鉴定 10 次，3.3 元再享 200 次估价，防卖亏 1 件即回本", true, true);
           return;
         }
         if (!res.ok || data.ok === false) {
@@ -2462,7 +2465,10 @@
         </div>`;
     }
 
-    function openUnlockModal(tier = "99", bannerMsg = "", isPaywall402 = false) {
+    function openUnlockModal(tier = "99", bannerMsg = "", isPaywall402 = false, isAuto402 = false) {
+      if (!isAuto402) {
+        recordWebUsage("web_paywall_open");
+      }
       CURRENT_MODAL_TIER = tier || "99";
       const heroEl = document.getElementById("paywall402Hero");
       const headlineEl = document.getElementById("modalMainHeadline");
@@ -2487,7 +2493,10 @@
     }
 
     function closeUnlockModal() {
-      document.getElementById("unlockModal").classList.remove("open");
+      const modalEl = document.getElementById("unlockModal");
+      const wasOpen = modalEl && modalEl.classList.contains("open");
+      if (modalEl) modalEl.classList.remove("open");
+      if (wasOpen) flushUsageDigest();
     }
 
     function selectModalTier(tier) {
@@ -2607,13 +2616,108 @@
       return escapeHtml(clean);
     }
 
+    // =========================================================================
+    // 10. 透明匿名功能热度统计开关与顺风车异步汇总 (默认开启，可随时一键关闭)
+    // =========================================================================
+    const USAGE_OPT_KEY = "exilelens_usage_opt_v1";
+    const USAGE_DAY_KEY = "exilelens_usage_day_v1";
+    let USAGE_COUNTS = {};
+
+    function isUsageDigestOn() {
+      try {
+        return localStorage.getItem(USAGE_OPT_KEY) !== "0";
+      } catch (_) {
+        return true;
+      }
+    }
+
+    function renderUsageToggleBtn() {
+      const btn = document.getElementById("btnUsageDigestToggle");
+      if (!btn) return;
+      const on = isUsageDigestOn();
+      btn.textContent = on ? "匿名功能热度统计：开启" : "匿名功能热度统计：已关闭";
+      btn.style.borderColor = on ? "rgba(52, 211, 153, 0.36)" : "rgba(255, 255, 255, 0.14)";
+      btn.style.color = on ? "#a7f3d0" : "var(--text-muted)";
+    }
+
+    function toggleUsageDigest() {
+      const nextOn = !isUsageDigestOn();
+      try {
+        localStorage.setItem(USAGE_OPT_KEY, nextOn ? "1" : "0");
+      } catch (_) {}
+      if (!nextOn) {
+        USAGE_COUNTS = {};
+      }
+      renderUsageToggleBtn();
+      showToast(nextOn ? "已开启匿名功能热度统计（仅记纯数字点击次数，不含任何账号或装备文本）" : "已关闭匿名功能热度统计");
+    }
+
+    function recordWebUsage(featureKey) {
+      if (!isUsageDigestOn() || !featureKey) return;
+      USAGE_COUNTS[featureKey] = Math.min(500, (USAGE_COUNTS[featureKey] || 0) + 1);
+    }
+
+    function markDailyWebActive() {
+      if (!isUsageDigestOn()) return;
+      const dayStr = new Date().toISOString().slice(0, 10);
+      try {
+        if (localStorage.getItem(USAGE_DAY_KEY) === dayStr) return;
+        localStorage.setItem(USAGE_DAY_KEY, dayStr);
+      } catch (_) {}
+      recordWebUsage("client_active");
+    }
+
+    async function flushUsageDigest() {
+      if (!isUsageDigestOn()) {
+        USAGE_COUNTS = {};
+        return;
+      }
+      const keys = Object.keys(USAGE_COUNTS);
+      if (keys.length === 0) return;
+      const snapshot = {};
+      keys.forEach(k => { snapshot[k] = USAGE_COUNTS[k]; });
+      USAGE_COUNTS = {};
+      const dayStr = new Date().toISOString().slice(0, 10);
+      const bodyStr = JSON.stringify({
+        client: "web_cn",
+        device_fp: DEVICE_FP || "fp_web_anon",
+        day: dayStr,
+        counts: snapshot
+      });
+      let timer = null;
+      try {
+        await ensureGatewayReady();
+        const gateway = (isStaticPagesHost() && API_BASE) ? API_BASE : "";
+        const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+        if (ctrl) timer = setTimeout(() => ctrl.abort(), 1800);
+        await fetch(gateway + "/api/v1/usage-digest", {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=UTF-8" },
+          body: bodyStr,
+          keepalive: true,
+          signal: ctrl ? ctrl.signal : undefined
+        });
+      } catch (_) {
+      } finally {
+        if (timer) clearTimeout(timer);
+      }
+    }
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "hidden") {
+        flushUsageDigest();
+      }
+    });
+
     // PWA Service Worker & Boot
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => navigator.serviceWorker.register("../sw.js").catch(() => {}));
     }
     ensureGatewayReady();
     (async function boot() {
+      renderUsageToggleBtn();
       await initDeviceFp();
+      markDailyWebActive();
       await Promise.all([fetchPublicConfig(), refreshQuota()]);
     })();
   </script>
