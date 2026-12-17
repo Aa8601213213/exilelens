@@ -180,6 +180,55 @@
       color: var(--gold-bright);
     }
 
+    /* ===== Lightweight Qiyou Accelerator Welfare Strip (Directly Below Topbar) ===== */
+    .accel-welfare-bar {
+      background: linear-gradient(90deg, rgba(14, 21, 34, 0.95), rgba(20, 29, 43, 0.97), rgba(14, 21, 34, 0.95));
+      border-bottom: 1px solid rgba(52, 211, 153, 0.24);
+    }
+    .accel-welfare-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 7px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.82rem;
+      color: #dbe6f5;
+    }
+    .accel-code-tag {
+      display: inline-block;
+      padding: 1px 8px;
+      margin: 0 2px;
+      border-radius: 6px;
+      background: rgba(245, 217, 130, 0.16);
+      border: 1px solid rgba(245, 217, 130, 0.48);
+      color: var(--gold-bright);
+      font-family: "JetBrains Mono", Consolas, monospace;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+    }
+    .btn-accel-copy {
+      background: rgba(52, 211, 153, 0.14);
+      border: 1px solid rgba(52, 211, 153, 0.48);
+      color: #6ee7b7;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.79rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.15s;
+    }
+    .btn-accel-copy:hover {
+      background: rgba(52, 211, 153, 0.26);
+      border-color: #6ee7b7;
+      color: #ecfdf5;
+      transform: translateY(-1px);
+    }
+
     /* ===== Hero Header ===== */
     .container {
       max-width: 1140px;
@@ -1095,6 +1144,14 @@
       </div>
     </div>
   </header>
+
+  <!-- ===== Qiyou Accelerator Welfare Strip (CN Only, Directly Below Topbar) ===== -->
+  <div class="accel-welfare-bar" role="region" aria-label="外服降延迟福利">
+    <div class="accel-welfare-inner">
+      <span>⚡ 外服降延迟福利：奇游加速器口令 <code class="accel-code-tag">cPqjH6</code> 免费领 3 天加速时长（奇游客户端「卡包-卡券兑换」输入）</span>
+      <button type="button" id="btnCopyAccelPromo" class="btn-accel-copy" onclick="copyAccelPromoCode()">📋 一键复制口令</button>
+    </div>
+  </div>
 
   <!-- ===== Main Container ===== -->
   <main class="container">
@@ -2655,6 +2712,43 @@
     function recordWebUsage(featureKey) {
       if (!isUsageDigestOn() || !featureKey) return;
       USAGE_COUNTS[featureKey] = Math.min(500, (USAGE_COUNTS[featureKey] || 0) + 1);
+    }
+
+    let accelBtnResetTimer = null;
+    async function copyAccelPromoCode() {
+      const code = "cPqjH6";
+      let copied = false;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(code);
+          copied = true;
+        }
+      } catch (_) {}
+      if (!copied) {
+        try {
+          const ta = document.createElement("textarea");
+          ta.value = code;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          ta.style.left = "-9999px";
+          document.body.appendChild(ta);
+          ta.select();
+          copied = document.execCommand("copy");
+          document.body.removeChild(ta);
+        } catch (_) {}
+      }
+      const btn = document.getElementById("btnCopyAccelPromo");
+      if (btn) {
+        btn.textContent = "✅ 已复制 cPqjH6";
+        clearTimeout(accelBtnResetTimer);
+        accelBtnResetTimer = setTimeout(() => {
+          btn.textContent = "📋 一键复制口令";
+        }, 2400);
+      }
+      showToast("✅ 已复制口令 cPqjH6，打开奇游→卡包→卡券兑换即可免费领 3 天");
+      recordWebUsage("web_accel_copy");
+      flushUsageDigest();
     }
 
     function markDailyWebActive() {
