@@ -994,6 +994,7 @@
     }
     @media (max-width: 620px) {
       .pay-qr-box { grid-template-columns: 1fr; text-align: center; }
+      .zero-quota-grid { grid-template-columns: 1fr !important; text-align: center; }
     }
     .qr-frame {
       width: 248px;
@@ -1862,7 +1863,7 @@
     // =========================================================================
     async function runAppraise(isSampleClick = false) {
       const itemText = document.getElementById("itemTextInput").value.trim();
-      if (!itemText || itemText.length < 8) {
+      if (!itemText) {
         showToast("请先粘贴游戏内 Ctrl+C 装备文本，或点击上方【0扣次秒试】按钮！");
         return;
       }
@@ -1985,8 +1986,141 @@
       ];
     }
 
+    function isFreeQuotaExhaustedNow(d) {
+      const q = (d && typeof d === "object" && d.quota && typeof d.quota === "object") ? d.quota : null;
+      const isVip = q
+        ? Boolean(q.is_vip || (q.tier && q.tier !== "free") || (q.plan_type && q.plan_type !== "free"))
+        : Boolean(LAST_QUOTA_IS_VIP);
+      if (isVip) return false;
+      const remaining = q
+        ? Number(q.remaining ?? q.remaining_quota ?? q.free_remaining ?? LAST_QUOTA_REM)
+        : Number(LAST_QUOTA_REM);
+      return remaining === 0 || remaining <= 0;
+    }
+
+    function buildZeroQuotaInlineQrCard(slotKey) {
+      const buy33 = PUBLIC_CONFIG.mbd_99 || MBD_33_DEFAULT || "https://mbd.pub/o/bread/YZaXlZhpZA==";
+      const buy66 = PUBLIC_CONFIG.mbd_199 || "https://mbd.pub/o/bread/YZaXlZhpZg==";
+      const qr200Svg = generateQrSvg(buy33, 200);
+      return `
+        <div id="zeroQuotaCard_${slotKey}" style="margin-top:18px;padding:20px 22px;border-radius:16px;background:linear-gradient(135deg,rgba(40,29,11,0.97),rgba(14,18,28,0.99));border:2px solid #f5d982;box-shadow:0 14px 40px rgba(0,0,0,0.65),0 0 24px rgba(212,175,55,0.22);">
+          <div style="font-size:1.12rem;font-weight:900;color:#fff4ce;margin-bottom:14px;text-align:center;line-height:1.45;">
+            🎉 今日 10 次免费额度刚好用满！扫码 3.3 元再领 200 次，防卖亏 1 件即回本数十倍
+          </div>
+          <div style="display:grid;grid-template-columns:228px 1fr;gap:20px;align-items:center;" class="zero-quota-grid">
+            <div style="text-align:center;">
+              <div style="width:220px;height:220px;margin:0 auto;padding:10px;background:#ffffff;border-radius:14px;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 26px rgba(0,0,0,0.65),0 0 0 3px rgba(245,217,130,0.38);">
+                ${qr200Svg}
+              </div>
+              <div style="font-size:0.8rem;font-weight:800;color:#6ee7b7;margin-top:8px;">📱 微信 / 支付宝扫 200px 大码 · 3 秒自动弹卡密</div>
+            </div>
+            <div>
+              <div style="font-size:1.03rem;font-weight:900;color:#f5d982;margin-bottom:6px;">
+                ⚡ ¥3.3 鉴宝体验卡（立享 200 次估价 + 大白话搜装 · 90 天有效）
+              </div>
+              <p style="font-size:0.86rem;color:#d6deeb;line-height:1.58;margin-bottom:12px;">
+                无需跳转重查，手机直接扫码支付 <strong style="color:#ffe28a;">3.3 元</strong> 后面包多页面当场自动弹出 <code style="color:#6ee7b7;">CLD99-...</code> 卡密，粘贴到下方一键激活框即可继续畅查（支持绑 2 台设备）！
+              </p>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:13px;">
+                <a href="${escapeAttr(buy33)}" target="_blank" rel="noopener noreferrer" class="btn-primary-gold" style="text-decoration:none;padding:9px 18px;font-size:0.88rem;">
+                  💳 电脑端直达 ¥3.3 自动发卡页 ↗
+                </a>
+                <a href="${escapeAttr(buy66)}" target="_blank" rel="noopener noreferrer" class="btn-sample" style="text-decoration:none;padding:8px 14px;font-size:0.82rem;">
+                  👑 高频首选：¥6.6 黄金月卡 (30天畅查) ↗
+                </a>
+              </div>
+              <div style="padding:12px 14px;border-radius:11px;background:rgba(212,175,55,0.09);border:1px solid rgba(245,217,130,0.38);">
+                <div style="font-size:0.82rem;font-weight:800;color:#fff2c6;margin-bottom:7px;">🔑 一键贴卡秒激活（付款后复制卡密粘入下方即刻生效）：</div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <input type="text" id="inlineRedeemInput_${slotKey}" class="redeem-input" style="padding:9px 12px;font-size:0.88rem;min-width:190px;" placeholder="粘贴卡密，如 CLD99-XXXX-XXXX-XXXX" onkeydown="if(event.key==='Enter') submitInlineRedeem('${slotKey}')">
+                  <button type="button" class="btn-clipboard" style="padding:9px 13px;font-size:0.83rem;" onclick="pasteAndInlineRedeem('${slotKey}')">📋 贴卡激活</button>
+                  <button type="button" id="inlineRedeemBtn_${slotKey}" class="btn-primary-gold" style="padding:9px 18px;font-size:0.88rem;" onclick="submitInlineRedeem('${slotKey}')">✨ 立即激活</button>
+                </div>
+                <div id="inlineRedeemMsg_${slotKey}" style="font-size:0.82rem;margin-top:7px;display:none;"></div>
+              </div>
+            </div>
+          </div>
+        </div>`;
+    }
+
+    async function pasteAndInlineRedeem(slotKey) {
+      const inp = document.getElementById("inlineRedeemInput_" + slotKey);
+      if (!inp) return;
+      try {
+        const txt = await navigator.clipboard.readText();
+        if (txt && txt.trim()) {
+          inp.value = txt.trim().toUpperCase();
+          await submitInlineRedeem(slotKey);
+          return;
+        }
+      } catch (_) {}
+      inp.focus();
+      showToast("请在激活框内按 Ctrl+V 粘贴卡密后点击【立即激活】！");
+    }
+
+    async function submitInlineRedeem(slotKey) {
+      const inp = document.getElementById("inlineRedeemInput_" + slotKey);
+      const btn = document.getElementById("inlineRedeemBtn_" + slotKey);
+      const msgEl = document.getElementById("inlineRedeemMsg_" + slotKey);
+      if (!inp || !btn || !msgEl) return;
+      const code = inp.value.trim().toUpperCase();
+      if (!code) {
+        showToast("请先粘贴面包多发卡页显示的卡密！");
+        inp.focus();
+        return;
+      }
+      btn.disabled = true;
+      btn.textContent = "激活中...";
+      msgEl.style.display = "none";
+      try {
+        const res = await apiFetch("/api/v1/redeem", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "X-Device-FP": DEVICE_FP },
+          body: JSON.stringify({ card_code: code, device_fp: DEVICE_FP })
+        });
+        const data = await res.json().catch(() => ({}));
+        msgEl.style.display = "block";
+        if (!res.ok || data.ok === false) {
+          msgEl.style.color = "#ff9494";
+          msgEl.textContent = "❌ " + (data.message || data.detail || "卡密无效或已绑满 2 台设备");
+          return;
+        }
+        inp.value = "";
+        applyQuotaState(data.quota || data);
+        msgEl.style.color = "#6ee7b7";
+        msgEl.textContent = "✅ " + (data.message || "激活成功！200+ 次畅查额度已即刻到账！");
+        showToast("🎉 卡密激活成功！畅查额度已即刻生效！");
+      } catch (_) {
+        msgEl.style.display = "block";
+        msgEl.style.color = "#ff9494";
+        msgEl.textContent = "❌ 网络连接异常，请重试一次";
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "✨ 立即激活";
+      }
+    }
+
     function renderAppraiseResult(d) {
       const out = document.getElementById("appraiseResult");
+      if (d && (d.invalid_item === true || (d.no_affix_match === true && !d.is_sample) || (d.quota_deducted === false && !d.is_sample))) {
+        const tipText = d.message || d.suggestion ||
+          "未识别为有效的《流放之路2》装备属性文本，本次未扣除任何免费/卡密次数（0 扣次）！请在游戏内鼠标指着装备按 Ctrl+C 复制后粘贴。";
+        out.style.display = "block";
+        out.innerHTML = `
+          <div style="padding:20px 22px;border-radius:14px;background:linear-gradient(135deg,rgba(16,185,129,0.14),rgba(13,25,24,0.96));border:1.5px solid rgba(52,211,153,0.55);color:#ecfdf5;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+              <span style="font-size:1.05rem;font-weight:900;color:#6ee7b7;">🛡️ 非装备文本免扣保护：本次未扣任何次数（0 扣次）</span>
+              <span style="font-size:0.8rem;padding:4px 12px;border-radius:999px;background:rgba(52,211,153,0.18);border:1px solid rgba(52,211,153,0.45);color:#a7f3d0;font-weight:800;">剩余额度完好保留</span>
+            </div>
+            <p style="font-size:0.91rem;color:#d1fae5;line-height:1.65;margin-bottom:14px;">${escapeHtml(tipText)}</p>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <span style="font-size:0.82rem;font-weight:800;color:#fde68a;">⚡ 没开游戏？点此 0 扣次直接看真黄装鉴宝报告：</span>
+              <button type="button" class="btn-sample" onclick="loadSampleAndRun('bow')">🏹 0扣次秒试：极品双暴物理双弦弓</button>
+              <button type="button" class="btn-sample" onclick="loadSampleAndRun('boots')">🥾 0扣次秒试：35移速高盾三抗鞋</button>
+            </div>
+          </div>`;
+        return;
+      }
       const priceStr = formatPriceRange(d);
       const subPrice = d.price_subtext || d.secondary_price || d.Reference_note ||
         (d.item_name || d.base_type ? `识别基底：${[d.item_name, d.base_type].filter(Boolean).join(" · ")}` : "基于国际服 P25 ~ P75 去极值真实挂单分布");
@@ -2028,17 +2162,19 @@
           </div>`
         : "";
 
-      const upsellStripHtml = !LAST_QUOTA_IS_VIP
-        ? `<div style="margin-top:16px;padding:13px 16px;border-radius:12px;background:linear-gradient(90deg,rgba(212,175,55,0.14),rgba(24,29,43,0.95));border:1px solid rgba(245,217,130,0.42);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
-            <div style="font-size:0.86rem;color:#fff2c6;">
-              ⚡ 今日免费额度剩余 <strong>${LAST_QUOTA_REM} / 10</strong> 次 · 少卖亏 1 件好胚子就赚回十张月卡（微信/支付宝扫码 3 秒自动发码）
-            </div>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <button type="button" class="btn-sample" onclick="openUnlockModal('99')">⚡ ¥3.3 体验卡 (200次)</button>
-              <button type="button" class="btn-unlock-top" onclick="openUnlockModal('199')">👑 ¥6.6 解锁30天畅查 ↗</button>
-            </div>
-          </div>`
-        : "";
+      const upsellStripHtml = isFreeQuotaExhaustedNow(d)
+        ? buildZeroQuotaInlineQrCard("appraise")
+        : (!LAST_QUOTA_IS_VIP
+          ? `<div style="margin-top:16px;padding:13px 16px;border-radius:12px;background:linear-gradient(90deg,rgba(212,175,55,0.14),rgba(24,29,43,0.95));border:1px solid rgba(245,217,130,0.42);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+              <div style="font-size:0.86rem;color:#fff2c6;">
+                ⚡ 今日免费额度剩余 <strong>${LAST_QUOTA_REM} / 10</strong> 次 · 少卖亏 1 件好胚子就赚回十张月卡（微信/支付宝扫码 3 秒自动发码）
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" class="btn-sample" onclick="openUnlockModal('99')">⚡ ¥3.3 体验卡 (200次)</button>
+                <button type="button" class="btn-unlock-top" onclick="openUnlockModal('199')">👑 ¥6.6 解锁30天畅查 ↗</button>
+              </div>
+            </div>`
+          : "");
 
       out.style.display = "block";
       out.innerHTML = `
@@ -2259,14 +2395,16 @@
           📦 前 ${items.length || 6} 件实时在售装备（已自动翻译为简体中文词缀）：
         </div>
         <div class="cards-grid-6">${cardsHtml}</div>
-        ${!LAST_QUOTA_IS_VIP ? `
+        ${isFreeQuotaExhaustedNow(d)
+          ? buildZeroQuotaInlineQrCard("search")
+          : (!LAST_QUOTA_IS_VIP ? `
         <div style="margin-top:16px;padding:12px 16px;border-radius:12px;background:linear-gradient(90deg,rgba(212,175,55,0.14),rgba(24,29,43,0.95));border:1px solid rgba(245,217,130,0.42);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
           <div style="font-size:0.85rem;color:#fff2c6;">⚡ 剩余 <strong>${LAST_QUOTA_REM} / 10</strong> 次免费额度 · 3.3 元再享 200 次估价与搜装，防卖亏 1 件即回本！</div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <button type="button" class="btn-sample" onclick="openUnlockModal('99')">⚡ ¥3.3 体验卡(200次)</button>
             <button type="button" class="btn-unlock-top" onclick="openUnlockModal('199')">👑 ¥6.6 黄金月卡(30天畅查) ↗</button>
           </div>
-        </div>` : ""}
+        </div>` : "")}
       `;
     }
 
